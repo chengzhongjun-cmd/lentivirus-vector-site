@@ -174,6 +174,15 @@ export default function LentivirusVectorMVP() {
       ],
       insights: [
         {
+          "title": "Beyond Functional Titer: Linking Targeted LVV Quality to Tissue-Level Pharmacodynamics and Clinical Outcomes",
+          "tag": "CMC Strategy",
+          "link": "/articles/beyond-functional-titer",
+          "status": "live",
+          "readTime": "6 min read",
+          "publishedAt": "2026-12-11",
+          "summary": "A scientific perspective connecting targeted LVV quality, cellular pharmacology, tissue-level B-cell depletion and clinical outcomes."
+        },
+        {
           title: "In Vivo CAR-T Clinical Update 2026: CD19/CD20 and BCMA Results",
           tag: "Market Intelligence",
           link: "/articles/in-vivo-car-t-clinical-results-2026",
@@ -373,6 +382,15 @@ export default function LentivirusVectorMVP() {
         { risk: "分析方法成熟度不足", score: "高", impact: "可比性与放行信心" },
       ],
       insights: [
+        {
+          "title": "超越功能滴度：连接靶向LVV质量、组织药效与临床结局（英文）",
+          "tag": "CMC 策略",
+          "link": "/articles/beyond-functional-titer",
+          "status": "live",
+          "readTime": "6 分钟阅读",
+          "publishedAt": "2026-12-11",
+          "summary": "从靶向慢病毒载体质量出发，探讨CAR-T细胞药理学、组织层面B细胞清除及临床结局之间的关系。"
+        },
         {
           title: "2026 体内 CAR-T 临床进展：CD19/CD20 与 BCMA（英文）",
           tag: "市场情报",
