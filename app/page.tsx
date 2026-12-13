@@ -174,6 +174,15 @@ export default function LentivirusVectorMVP() {
       ],
       insights: [
         {
+          "title": "Beyond Functional Titer: The Evolution of Lentiviral Vector Upstream Manufacturing in the Era of In Vivo CAR-T",
+          "tag": "LVV Manufacturing · USP",
+          "link": "/articles/lvv-upstream-manufacturing",
+          "status": "live",
+          "readTime": "5 min read",
+          "publishedAt": "2026-12-13",
+          "summary": "A literature-based perspective on suspension production, stable producer cells, intensified manufacturing and product-quality considerations for in vivo CAR-T."
+        },
+        {
           "title": "Beyond Functional Titer: Linking Targeted LVV Quality to Tissue-Level Pharmacodynamics and Clinical Outcomes",
           "tag": "CMC Strategy",
           "link": "/articles/beyond-functional-titer",
@@ -383,6 +392,15 @@ export default function LentivirusVectorMVP() {
       ],
       insights: [
         {
+          "title": "超越功能滴度：体内 CAR-T 时代慢病毒载体上游制造的演进（英文）",
+          "tag": "LVV 制造 · USP",
+          "link": "/articles/lvv-upstream-manufacturing",
+          "status": "live",
+          "readTime": "5 分钟阅读",
+          "publishedAt": "2026-12-13",
+          "summary": "基于公开文献，探讨悬浮生产、稳定生产细胞、强化制造与体内 CAR-T 的载体质量要求。"
+        },
+        {
           "title": "超越功能滴度：连接靶向LVV质量、组织药效与临床结局（英文）",
           "tag": "CMC 策略",
           "link": "/articles/beyond-functional-titer",
@@ -566,10 +584,11 @@ export default function LentivirusVectorMVP() {
         <div className="mx-auto max-w-7xl">
           <h2 className="mb-8 text-3xl font-bold tracking-tight">{t.expertise.title}</h2>
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {t.expertise.items.map(([name, detail]) => (
+            {t.expertise.items.map(([name, detail], index) => (
               <div key={name} className="rounded-2xl border bg-white p-6">
                 <h3 className="mb-3 text-xl font-semibold">{name}</h3>
                 <p className="leading-relaxed text-slate-600">{detail}</p>
+                {index === 0 && <a href="/articles/lvv-upstream-manufacturing" className="mt-4 inline-block text-sm font-semibold text-teal-800 underline underline-offset-4">{lang === "en" ? "Read: Beyond Functional Titer — LVV Upstream Manufacturing" : "阅读：超越功能滴度——慢病毒载体上游制造（英文）"} <span aria-hidden="true">→</span></a>}
               </div>
             ))}
           </div>
