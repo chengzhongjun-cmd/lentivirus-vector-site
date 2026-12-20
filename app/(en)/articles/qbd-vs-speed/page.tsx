@@ -1,4 +1,6 @@
+import { ArticleIntro, ArticleEnd } from "@/components/ArticleExtras";
 export const metadata = {
+    alternates: {canonical: "/articles/qbd-vs-speed"},
     title: "QbD vs. Speed: Finding the Phase I/II CMC Sweet Spot",
     description:
       "A decision-focused analysis of QbD, speed-to-clinic, CMC strategy, CAR-T manufacturing, lentiviral vector manufacturing, and Phase I/II CGT industrialization.",
@@ -10,15 +12,14 @@ export const metadata = {
   
     return (
       <main className="max-w-5xl mx-auto px-6 py-20">
-        <h1 className="text-6xl font-bold leading-tight tracking-tight text-slate-950 mb-8">
+        <h1 className="text-4xl md:text-6xl font-bold leading-tight tracking-tight text-slate-950 mb-8">
           QbD vs. Speed: Finding the Phase I/II CMC Sweet Spot
         </h1>
   
-        <p className="text-slate-500 text-lg mb-16">
-          Published by LentivirusVector.com | {readTime} min read
-        </p>
+        
   
-        <article className="max-w-none space-y-8 text-lg leading-8 text-slate-800">
+        <ArticleIntro slug="qbd-vs-speed" sections={[{"id": "section-1", "title": "What QbD Actually Means in a CAR-T and LVV Context"}, {"id": "section-2", "title": "What Speed Actually Means — And What It Costs"}, {"id": "section-3", "title": "The Deliberate Choice: A Framework for Phase I/II CMC Strategy"}, {"id": "section-4", "title": "Final Thoughts: The Choice Is Yours to Make"}]} />
+<article className="max-w-none space-y-8 text-lg leading-8 text-slate-800">
           <p className="italic text-xl text-slate-600">
             A decision-focused analysis combining process science, manufacturing
             risk, business feasibility, and execution lessons for CAR-T and
@@ -50,7 +51,7 @@ export const metadata = {
             is that they never made a deliberate choice at all.
           </p>
   
-          <h2 className="pt-10 text-4xl font-bold tracking-tight text-slate-950">
+          <h2 id="section-1" className="pt-10 text-4xl font-bold tracking-tight text-slate-950">
             What QbD Actually Means in a CAR-T and LVV Context
           </h2>
   
@@ -98,7 +99,7 @@ export const metadata = {
             </div>
           </section>
   
-          <h2 className="pt-10 text-4xl font-bold tracking-tight text-slate-950">
+          <h2 id="section-2" className="pt-10 text-4xl font-bold tracking-tight text-slate-950">
             What Speed Actually Means — And What It Costs
           </h2>
   
@@ -115,7 +116,7 @@ export const metadata = {
             the first failed batch, and at the first regulatory question.
           </p>
   
-          <h2 className="pt-10 text-4xl font-bold tracking-tight text-slate-950">
+          <h2 id="section-3" className="pt-10 text-4xl font-bold tracking-tight text-slate-950">
             The Deliberate Choice: A Framework for Phase I/II CMC Strategy
           </h2>
   
@@ -174,7 +175,7 @@ export const metadata = {
             </div>
           </section>
   
-          <h2 className="pt-10 text-4xl font-bold tracking-tight text-slate-950">
+          <h2 id="section-4" className="pt-10 text-4xl font-bold tracking-tight text-slate-950">
             Final Thoughts: The Choice Is Yours to Make
           </h2>
   
@@ -192,6 +193,7 @@ export const metadata = {
             They fail because leadership never chose.
           </blockquote>
         </article>
+<ArticleEnd slug="qbd-vs-speed" />
       </main>
     );
   }

@@ -34,3 +34,17 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+
+## Publication workflow
+
+- The English homepage is `/`; Chinese homepage is `/zh`. The five English article URLs are unchanged. Chinese article routes provide labeled executive summaries rather than claiming full translation.
+- Article metadata, RSS and related links are maintained in `lib/editorial.ts`. Preserve real publication dates and source citations; do not invent missing dates or references.
+- Set the server environment variable `COLLABORATION_EMAIL` to a monitored, approved inbox before deploying the collaboration flow. Without it the form clearly offers only a local copy of an inquiry draft. The existing Kit newsletter endpoint is unchanged and does not receive collaboration inquiries.
+- The free checklist is an editable CSV under `public/toolkit/`; the other tools have previews and inquiry routes. The risk tool is a transparent educational evidence-gap heuristic, not a validated risk model.
+- The clinical tracker is seeded from the existing 2026 clinical article; verify disclosures and update manually before describing it as current. Add data and dated source links together.
+- Review the privacy notice, terms and editorial policy against actual operating practices, and add verified LinkedIn/contact details as available.
+
+## Deployment verification
+
+Run `npm ci`, `npm run build`, then `npm start`. Check English/Chinese pages, all article URLs, anchors, kit form behavior, and the configured collaboration inbox on a real deployment. Submit the sitemap at https://lentivirusvector.com/sitemap.xml in Search Console. Verify that www redirects permanently to the apex in hosting configuration and request indexing. Sitemap and canonicals do not guarantee indexing.

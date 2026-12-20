@@ -1,3 +1,4 @@
+import { ArticleIntro, ArticleEnd } from "@/components/ArticleExtras";
 const articleText = `The Cost of Failure: How Poor Tech Transfer Destroys CAR-T Startups
 Published by LentivirusVector.com
 
@@ -81,6 +82,7 @@ const readTime = Math.ceil(
 );
 
 export const metadata = {
+    alternates: {canonical: "/articles/tech-transfer-destroys-car-t-startups"},
     title: "The Cost of Failure: How Poor Tech Transfer Destroys CAR-T Startups",
     description:
       "Industry analysis of tech transfer risk, LVV industrialization, and operational failure modes in CAR-T manufacturing.",
@@ -90,15 +92,14 @@ export const metadata = {
     return (
       <main className="max-w-4xl mx-auto px-6 py-20">
   
-        <h1 className="text-6xl font-bold leading-tight tracking-tight text-slate-950 mb-8">
+        <h1 className="text-4xl md:text-6xl font-bold leading-tight tracking-tight text-slate-950 mb-8">
           The Cost of Failure: How Poor Tech Transfer Destroys CAR-T Startups
         </h1>
   
-        <p className="text-slate-500 text-lg mb-16">
-          Published by LentivirusVector.com | {readTime} minute read
-        </p>
         
-        <article className="max-w-none space-y-8 text-lg leading-8 text-slate-800">
+        
+        <ArticleIntro slug="tech-transfer-destroys-car-t-startups" sections={[{"id": "section-1", "title": "Tech Transfer Failure Map"}, {"id": "section-2", "title": "The Hidden Illusion of Early-Stage CAR-T Development"}, {"id": "section-3", "title": "Why Tech Transfer Fails in CAR-T and LVV Programs"}, {"id": "section-4", "title": "CAR-T / LVV Tech Transfer Risk Matrix"}, {"id": "section-5", "title": "The Real Competitive Advantage in Cell and Gene Therapy"}, {"id": "section-6", "title": "AI Will Reshape Tech Transfer — But Will Not Replace Judgment"}, {"id": "section-7", "title": "What Operational Maturity Actually Looks Like"}, {"id": "section-8", "title": "Final Thoughts"}]} />
+<article className="max-w-none space-y-8 text-lg leading-8 text-slate-800">
   <p>
     The cell and gene therapy industry is extraordinarily good at celebrating
     scientific achievement. Breakthrough therapy designations, accelerated
@@ -135,7 +136,7 @@ export const metadata = {
     “it works reliably at scale” is brutally exposed.
   </p>
   <section className="my-14 rounded-3xl border bg-slate-50 p-8 shadow-sm">
-  <h2 className="mb-6 text-2xl font-bold text-slate-950">
+  <h2 id="section-1" className="mb-6 text-2xl font-bold text-slate-950">
     Tech Transfer Failure Map
   </h2>
 
@@ -154,7 +155,7 @@ export const metadata = {
     ))}
   </div>
 </section>
-  <h2 className="pt-10 text-4xl font-bold tracking-tight text-slate-950">
+  <h2 id="section-2" className="pt-10 text-4xl font-bold tracking-tight text-slate-950">
     The Hidden Illusion of Early-Stage CAR-T Development
   </h2>
 
@@ -192,11 +193,11 @@ export const metadata = {
     survives industrialization.
   </blockquote>
 
-  <h2 className="pt-10 text-4xl font-bold tracking-tight text-slate-950">
+  <h2 id="section-3" className="pt-10 text-4xl font-bold tracking-tight text-slate-950">
     Why Tech Transfer Fails in CAR-T and LVV Programs
   </h2>
   <section className="my-12 rounded-3xl border bg-white p-8 shadow-sm">
-  <h2 className="mb-6 text-2xl font-bold text-slate-950">
+  <h2 id="section-4" className="mb-6 text-2xl font-bold text-slate-950">
     CAR-T / LVV Tech Transfer Risk Matrix
   </h2>
 
@@ -362,7 +363,7 @@ export const metadata = {
     strategic decisions are made reactively rather than proactively.
   </p>
 
-  <h2 className="pt-10 text-4xl font-bold tracking-tight text-slate-950">
+  <h2 id="section-5" className="pt-10 text-4xl font-bold tracking-tight text-slate-950">
     The Real Competitive Advantage in Cell and Gene Therapy
   </h2>
 
@@ -393,7 +394,7 @@ export const metadata = {
     Industrialization, in other words, becomes strategy.
   </blockquote>
 
-  <h2 className="pt-10 text-4xl font-bold tracking-tight text-slate-950">
+  <h2 id="section-6" className="pt-10 text-4xl font-bold tracking-tight text-slate-950">
     AI Will Reshape Tech Transfer — But Will Not Replace Judgment
   </h2>
 
@@ -422,7 +423,7 @@ export const metadata = {
     cross-functional alignment.
   </p>
 
-  <h2 className="pt-10 text-4xl font-bold tracking-tight text-slate-950">
+  <h2 id="section-7" className="pt-10 text-4xl font-bold tracking-tight text-slate-950">
     What Operational Maturity Actually Looks Like
   </h2>
 
@@ -446,7 +447,7 @@ export const metadata = {
     discovering them expensively.
   </p>
 
-  <h2 className="pt-10 text-4xl font-bold tracking-tight text-slate-950">
+  <h2 id="section-8" className="pt-10 text-4xl font-bold tracking-tight text-slate-950">
     Final Thoughts
   </h2>
 
@@ -473,6 +474,7 @@ export const metadata = {
     operational execution in the cell and gene therapy industry.
   </p>
 </article>
+<ArticleEnd slug="tech-transfer-destroys-car-t-startups" />
        
       </main>
     );
