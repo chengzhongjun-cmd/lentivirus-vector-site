@@ -175,6 +175,7 @@ export default function HomePage({lang}: {lang: Lang}) {
         { risk: "Analytical method maturity", score: "High", impact: "Comparability and release confidence" },
       ],
       insights: [
+        {"title":"Lentiviral Vector Downstream Purification: From Conventional Capture to Next-Generation Platforms","tag":"LVV Manufacturing · DSP","link":"/articles/lvv-downstream-purification-platforms","status":"live","readTime":"16 min read","publishedAt":"2026-12-20","summary":"An evidence-based comparison of conventional and emerging LVV purification platforms, functional recovery, impurity clearance and in vivo CAR-T quality considerations."},
         {
           "title": "LVV Upstream Manufacturing in the Era of In Vivo CAR-T",
           "tag": "LVV Manufacturing · USP",
@@ -395,6 +396,7 @@ export default function HomePage({lang}: {lang: Lang}) {
         { risk: "分析方法成熟度不足", score: "高", impact: "可比性与放行信心" },
       ],
       insights: [
+        {"title":"慢病毒载体下游纯化：从传统捕获到新一代纯化平台（中文摘要）","tag":"LVV 制造 · DSP","link":"/articles/lvv-downstream-purification-platforms","status":"live","readTime":"1 分钟阅读","publishedAt":"2026-12-20","summary":"比较传统与新一代慢病毒载体下游纯化技术、功能回收、杂质清除以及体内 CAR-T 的载体质量要求。"},
         {
           "title": "体内 CAR-T 时代的慢病毒载体上游制造（中文摘要）",
           "tag": "LVV 制造 · USP",
@@ -558,7 +560,7 @@ export default function HomePage({lang}: {lang: Lang}) {
               <div key={name} className="rounded-2xl border bg-white p-6">
                 <h3 className="mb-3 text-xl font-semibold">{name}</h3>
                 <p className="leading-relaxed text-slate-600">{detail}</p>
-                {index === 1 ? <p className="mt-4 text-sm font-semibold text-slate-600">{lang === "en" ? "Dedicated DSP article coming soon" : "下游工艺专题即将发布"}</p> : <a href={localArticle(["/articles/lvv-upstream-manufacturing", "", "/articles/qbd-vs-speed", "/articles/tech-transfer-destroys-car-t-startups", "/articles/in-vivo-car-t-clinical-results-2026"][index])} className="mt-4 inline-block font-semibold text-teal-800 underline">{lang === "en" ? "Read related analysis" : "阅读相关分析"}</a>}
+                <a href={localArticle(["/articles/lvv-upstream-manufacturing", "/articles/lvv-downstream-purification-platforms", "/articles/qbd-vs-speed", "/articles/tech-transfer-destroys-car-t-startups", "/articles/in-vivo-car-t-clinical-results-2026"][index])} className="mt-4 inline-block font-semibold text-teal-800 underline">{lang === "en" ? "Read related analysis" : "阅读相关分析"}</a>
               </div>
             ))}
           </div>
