@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 import NewsletterSignup from "@/components/NewsletterSignup";
+import RiskScoring from "@/components/RiskScoring";
+import Toolbox from "@/components/Toolbox";
 
 type Lang = "en" | "zh";
 
@@ -28,8 +30,8 @@ function validateInsights(insights: readonly Insight[]) {
   );
 }
 
-export default function LentivirusVectorMVP() {
-  const [lang, setLang] = useState<Lang>("en");
+export default function HomePage({lang}: {lang: Lang}) {
+  const localArticle = (path: string) => lang === "zh" ? "/zh" + path : path;
   const [query, setQuery] = useState("");
 
   const copy = {
@@ -174,7 +176,7 @@ export default function LentivirusVectorMVP() {
       ],
       insights: [
         {
-          "title": "Beyond Functional Titer: The Evolution of Lentiviral Vector Upstream Manufacturing in the Era of In Vivo CAR-T",
+          "title": "LVV Upstream Manufacturing in the Era of In Vivo CAR-T",
           "tag": "LVV Manufacturing · USP",
           "link": "/articles/lvv-upstream-manufacturing",
           "status": "live",
@@ -206,6 +208,7 @@ export default function LentivirusVectorMVP() {
           link: "/articles/tech-transfer-destroys-car-t-startups",
           status: "live",
           readTime: "12 min read",
+          summary: "Why tacit process knowledge, receiving-site readiness and weak transfer governance can turn promising CAR-T science into costly execution failures.",
         },
         {
           title: "QbD vs. Speed: Finding the Phase I/II CMC Sweet Spot",
@@ -213,6 +216,7 @@ export default function LentivirusVectorMVP() {
           link: "/articles/qbd-vs-speed",
           status: "live",
           readTime: "18 min read",
+          summary: "A framework for prioritizing phase-appropriate process understanding and control without slowing early clinical access unnecessarily.",
         },
         {
           title: "Why LVV Remains the Backbone for In Vivo CAR-T",
@@ -392,7 +396,7 @@ export default function LentivirusVectorMVP() {
       ],
       insights: [
         {
-          "title": "超越功能滴度：体内 CAR-T 时代慢病毒载体上游制造的演进（英文）",
+          "title": "体内 CAR-T 时代的慢病毒载体上游制造（中文摘要）",
           "tag": "LVV 制造 · USP",
           "link": "/articles/lvv-upstream-manufacturing",
           "status": "live",
@@ -401,7 +405,7 @@ export default function LentivirusVectorMVP() {
           "summary": "基于公开文献，探讨悬浮生产、稳定生产细胞、强化制造与体内 CAR-T 的载体质量要求。"
         },
         {
-          "title": "超越功能滴度：连接靶向LVV质量、组织药效与临床结局（英文）",
+          "title": "超越功能滴度：连接靶向LVV质量、组织药效与临床结局（中文摘要）",
           "tag": "CMC 策略",
           "link": "/articles/beyond-functional-titer",
           "status": "live",
@@ -410,7 +414,7 @@ export default function LentivirusVectorMVP() {
           "summary": "从靶向慢病毒载体质量出发，探讨CAR-T细胞药理学、组织层面B细胞清除及临床结局之间的关系。"
         },
         {
-          title: "2026 体内 CAR-T 临床进展：CD19/CD20 与 BCMA（英文）",
+          title: "2026 体内 CAR-T 临床进展：CD19/CD20 与 BCMA（中文摘要）",
           tag: "市场情报",
           link: "/articles/in-vivo-car-t-clinical-results-2026",
           status: "live",
@@ -419,18 +423,20 @@ export default function LentivirusVectorMVP() {
           summary: "比较 CD19/CD20 与 BCMA 体内 CAR-T 临床数据、Kelonia 三个剂量组、缓解持续时间及慢病毒载体效力的启示。",
         },
         {
-          title: "失败的成本：糟糕的技术转移如何摧毁 CAR-T 创业公司",
+          title: "失败的成本：糟糕的技术转移如何摧毁 CAR-T 创业公司（中文摘要）",
           tag: "技术转移",
           link: "/articles/tech-transfer-destroys-car-t-startups",
           status: "live",
           readTime: "12 分钟阅读",
+          summary: "解析隐性工艺知识、接收方准备度和转移治理不足如何造成昂贵的执行失败。",
         },
         {
-          title: "QbD 与速度：I/II 期 CMC 的最佳平衡点",
+          title: "QbD 与速度：I/II 期 CMC 的最佳平衡点（中文摘要）",
           tag: "CMC 策略",
           link: "/articles/qbd-vs-speed",
           status: "live",
           readTime: "18 分钟阅读",
+          summary: "探讨如何以阶段适宜的工艺理解和控制策略平衡临床开发速度。",
         },
         {
           title: "为什么 LVV 仍然是体内 CAR-T 的关键基础设施",
@@ -492,42 +498,6 @@ export default function LentivirusVectorMVP() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-950">
-      <header className="sticky top-0 z-50 border-b bg-white/85 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-          <div className="font-bold tracking-tight">LentivirusVector.com</div>
-          <nav className="hidden gap-6 text-sm text-slate-600 md:flex">
-            <a href="#blog" className="hover:text-slate-950">
-              {t.nav.intelligence}
-            </a>
-            <a href="#lifecycle" className="hover:text-slate-950">
-              {t.nav.lifecycle}
-            </a>
-            <a href="#toolbox" className="hover:text-slate-950">
-              {t.nav.toolbox}
-            </a>
-            <a href="#perspective" className="hover:text-slate-950">
-              {t.nav.perspective}
-            </a>
-            <a href="#collaborate" className="hover:text-slate-950">{t.nav.collaboration}</a>
-            
-          </nav>
-          <div className="flex items-center gap-3">
-            <button
-              onClick={() => setLang(lang === "en" ? "zh" : "en")}
-              className="rounded-full border bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50"
-            >
-              {lang === "en" ? "中文" : "English"}
-            </button>
-            <a
-              href="#newsletter"
-              className="hidden rounded-full bg-slate-950 px-5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-slate-800 sm:block"
-            >
-              {t.nav.book}
-            </a>
-          </div>
-        </div>
-      </header>
-
       <section className="bg-white px-6 py-10 md:py-16">
         <div className="mx-auto max-w-7xl">
           <div className="mb-8 border-b border-slate-200 pb-6">
@@ -538,10 +508,10 @@ export default function LentivirusVectorMVP() {
           {featuredArticle && <article className="grid overflow-hidden rounded-3xl bg-slate-950 text-white md:grid-cols-[1.25fr_0.75fr]">
             <div className="p-7 md:p-12">
               <div className="flex flex-wrap items-center gap-3 text-sm text-teal-200"><span className="font-semibold uppercase tracking-wide">{lang === "en" ? "Latest article" : "最新文章"}</span><span aria-hidden="true">·</span><time dateTime={featuredArticle.publishedAt}>{featuredArticle.publishedAt}</time><span>{featuredArticle.readTime}</span></div>
-              <h2 className="mt-5 text-3xl font-bold leading-tight tracking-tight md:text-5xl"><a href={featuredArticle.link} className="hover:underline">{featuredArticle.title}</a></h2>
+              <h2 className="mt-5 text-3xl font-bold leading-tight tracking-tight md:text-5xl"><a href={localArticle(featuredArticle.link)} className="hover:underline">{featuredArticle.title}</a></h2>
               <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-300">{featuredArticle.summary ?? t.insightBody}</p>
               <div className="mt-7 flex flex-wrap gap-3">
-                <a href={featuredArticle.link} className="rounded-xl bg-white px-5 py-3 font-semibold text-slate-950 hover:bg-teal-50">{t.labels.read}</a>
+                <a href={localArticle(featuredArticle.link)} className="rounded-xl bg-white px-5 py-3 font-semibold text-slate-950 hover:bg-teal-50">{t.labels.read}</a>
                 <a href="#newsletter" className="rounded-xl border border-slate-500 px-5 py-3 font-semibold hover:bg-slate-800">{lang === "en" ? "Subscribe for updates" : "订阅更新"}</a>
               </div>
             </div>
@@ -568,12 +538,12 @@ export default function LentivirusVectorMVP() {
             <div><h2 className="text-3xl font-bold tracking-tight">{lang === "en" ? "More articles" : "更多文章"}</h2><p className="mt-2 text-slate-600">{t.blogSubtitle}</p></div>
             <input type="search" value={query} onChange={e => setQuery(e.target.value)} aria-label={t.labels.search} className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 sm:w-72" placeholder={t.labels.search}/>
           </div>
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 md:grid-cols-2">
             {secondaryArticles.map(insight => <article key={insight.link} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
               <p className="text-xs font-semibold uppercase tracking-wide text-teal-700">{insight.tag} · {insight.readTime}</p>
-              <h3 className="mt-3 text-xl font-bold leading-snug"><a href={insight.link} className="hover:underline">{insight.title}</a></h3>
+              <h3 className="mt-3 text-xl font-bold leading-snug"><a href={localArticle(insight.link)} className="hover:underline">{insight.title}</a></h3>
               <p className="my-4 text-sm leading-6 text-slate-600">{insight.summary ?? t.insightBody}</p>
-              <a href={insight.link} className="mt-auto font-semibold text-teal-800 hover:underline">{t.labels.read}</a>
+              <a href={localArticle(insight.link)} className="mt-auto font-semibold text-teal-800 hover:underline">{t.labels.read}</a>
             </article>)}
           </div>
           {secondaryArticles.length === 0 && <p className="py-6 text-slate-600">{lang === "en" ? "No matching articles." : "没有匹配文章。"}</p>}
@@ -588,7 +558,7 @@ export default function LentivirusVectorMVP() {
               <div key={name} className="rounded-2xl border bg-white p-6">
                 <h3 className="mb-3 text-xl font-semibold">{name}</h3>
                 <p className="leading-relaxed text-slate-600">{detail}</p>
-                {index === 0 && <a href="/articles/lvv-upstream-manufacturing" className="mt-4 inline-block text-sm font-semibold text-teal-800 underline underline-offset-4">{lang === "en" ? "Read: Beyond Functional Titer — LVV Upstream Manufacturing" : "阅读：超越功能滴度——慢病毒载体上游制造（英文）"} <span aria-hidden="true">→</span></a>}
+                {index === 1 ? <p className="mt-4 text-sm font-semibold text-slate-600">{lang === "en" ? "Dedicated DSP article coming soon" : "下游工艺专题即将发布"}</p> : <a href={localArticle(["/articles/lvv-upstream-manufacturing", "", "/articles/qbd-vs-speed", "/articles/tech-transfer-destroys-car-t-startups", "/articles/in-vivo-car-t-clinical-results-2026"][index])} className="mt-4 inline-block font-semibold text-teal-800 underline">{lang === "en" ? "Read related analysis" : "阅读相关分析"}</a>}
               </div>
             ))}
           </div>
@@ -600,11 +570,11 @@ export default function LentivirusVectorMVP() {
           <h2 className="mb-3 text-3xl font-bold">{t.collaboration.title}</h2>
           <p className="mb-8 max-w-3xl text-slate-600">{t.collaboration.subtitle}</p>
           <div className="grid gap-6 md:grid-cols-3">
-            {t.collaboration.cards.map(([name, detail]) => (
-              <div key={name} className="rounded-2xl border bg-slate-50 p-7">
+            {t.collaboration.cards.map(([name, detail], index) => (
+              <div key={name} className="flex flex-col rounded-2xl border bg-slate-50 p-7">
                 <h3 className="mb-3 text-xl font-semibold">{name}</h3>
                 <p className="leading-relaxed text-slate-600">{detail}</p>
-                <a className="mt-5 inline-block font-semibold text-cyan-800 underline underline-offset-4" href="#newsletter">{t.collaboration.action}</a>
+                <a className="mt-auto pt-5 inline-block font-semibold text-cyan-800 underline underline-offset-4" href={`/collaborate?type=${["biotech","supplier","research"][index]}`}>{t.collaboration.action}</a>
               </div>
             ))}
           </div>
@@ -673,53 +643,9 @@ export default function LentivirusVectorMVP() {
           <div>
             <h2 className="mb-4 text-4xl font-bold tracking-tight">{t.toolboxTitle}</h2>
             <p className="mb-8 text-lg leading-relaxed text-slate-600">{t.toolboxBody}</p>
-            <div className="space-y-4">
-              {t.toolbox.map((tool) => (
-                <div key={tool} className="flex items-center justify-between rounded-2xl border bg-white p-5 shadow-sm">
-                  <span className="font-medium">{tool}</span>
-                  <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
-                    {t.labels.gated}
-                  </span>
-                </div>
-              ))}
-            </div>
+            <Toolbox lang={lang} titles={t.toolbox} />
           </div>
-
-          <div className="rounded-3xl border bg-white p-8 shadow-xl">
-            <div className="mb-6 flex items-center justify-between">
-              <h3 className="text-2xl font-bold">{t.riskTitle}</h3>
-              <span className="rounded-full bg-cyan-50 px-3 py-1 text-sm font-semibold text-cyan-700">
-                {t.labels.prototype}
-              </span>
-            </div>
-            <div className="overflow-hidden rounded-2xl border">
-              <table className="w-full text-left text-sm">
-                <thead className="bg-slate-100 text-slate-700">
-                  <tr>
-                    <th className="p-4">{t.labels.riskFactor}</th>
-                    <th className="p-4">{t.labels.score}</th>
-                    <th className="p-4">{t.labels.impact}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {t.riskRows.map((row) => (
-                    <tr key={row.risk} className="border-t bg-white">
-                      <td className="p-4 font-medium">{row.risk}</td>
-                      <td className="p-4">
-                        <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold">
-                          {row.score}
-                        </span>
-                      </td>
-                      <td className="p-4 text-slate-600">{row.impact}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <a href="#newsletter" className="mt-6 block w-full rounded-2xl bg-slate-950 px-6 py-4 text-center font-semibold text-white hover:bg-slate-800">
-              {t.labels.requestMatrix}
-            </a>
-          </div>
+          <RiskScoring lang={lang} />
         </div>
       </section>
 
@@ -754,7 +680,8 @@ export default function LentivirusVectorMVP() {
           </div>
         </div>
       </section>
-      <NewsletterSignup />
+      <NewsletterSignup lang={lang} />
       </div>
   );
 }
+
