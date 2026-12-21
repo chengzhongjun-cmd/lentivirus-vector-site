@@ -175,6 +175,7 @@ export default function HomePage({lang}: {lang: Lang}) {
         { risk: "Analytical method maturity", score: "High", impact: "Comparability and release confidence" },
       ],
       insights: [
+        {"title":"Lentiviral Vector Manufacturing: A Comprehensive Guide for Cell and Gene Therapy Professionals","tag":"Manufacturing Intelligence","link":"/articles/lentiviral-vector-manufacturing","status":"live","readTime":"8 min read","publishedAt":"2026-12-20","summary":"Explore lentiviral vector manufacturing, CMC strategy, regulatory expectations, manufacturing costs and the emerging in vivo CAR-T landscape."},
         {"title":"Lentiviral Vector Downstream Purification: From Conventional Capture to Next-Generation Platforms","tag":"LVV Manufacturing · DSP","link":"/articles/lvv-downstream-purification-platforms","status":"live","readTime":"16 min read","publishedAt":"2026-12-20","summary":"An evidence-based comparison of conventional and emerging LVV purification platforms, functional recovery, impurity clearance and in vivo CAR-T quality considerations."},
         {
           "title": "LVV Upstream Manufacturing in the Era of In Vivo CAR-T",
@@ -396,6 +397,7 @@ export default function HomePage({lang}: {lang: Lang}) {
         { risk: "分析方法成熟度不足", score: "高", impact: "可比性与放行信心" },
       ],
       insights: [
+        {"title":"慢病毒载体制造：细胞与基因治疗专业人士综合指南（中文摘要）","tag":"制造洞察","link":"/articles/lentiviral-vector-manufacturing","status":"live","readTime":"1 分钟阅读","publishedAt":"2026-12-20","summary":"慢病毒载体制造关系到临床供应、产品质量和商业化成本。本文比较体外与体内 CAR-T 的供应模式，分析自建产能与委托生产的取舍，并讨论技术转移、监管要求以及人工智能在知识管理中的作用。评估制造能力时，应结合数据来源、产品开发阶段与长期供应表现，谨慎解读单项指标。"},
         {"title":"慢病毒载体下游纯化：从传统捕获到新一代纯化平台（中文摘要）","tag":"LVV 制造 · DSP","link":"/articles/lvv-downstream-purification-platforms","status":"live","readTime":"1 分钟阅读","publishedAt":"2026-12-20","summary":"比较传统与新一代慢病毒载体下游纯化技术、功能回收、杂质清除以及体内 CAR-T 的载体质量要求。"},
         {
           "title": "体内 CAR-T 时代的慢病毒载体上游制造（中文摘要）",
