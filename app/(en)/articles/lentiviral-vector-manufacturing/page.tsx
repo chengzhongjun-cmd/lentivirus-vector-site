@@ -1,4 +1,4 @@
-import { ArticleIntro, ArticleEnd } from "@/components/ArticleExtras";
+import Link from "next/link";
 import { findArticle } from "@/lib/editorial";
 
 const slug = "lentiviral-vector-manufacturing";
@@ -21,12 +21,16 @@ export const metadata = {
 function Comparison({ rows }: { rows: string[][] }) {
   const [header, ...body] = rows;
   return (
-    <div className="my-7 overflow-x-auto rounded-xl border border-slate-200">
+    <div className="my-7 overflow-x-auto rounded-xl border border-slate-200 [overflow-wrap:anywhere]">
       <table className="m-0 w-full text-left text-sm leading-6">
         <thead className="bg-slate-900">
           <tr>
             {header.map((h) => (
-              <th className="p-3 text-white" scope="col" key={h}>
+              <th
+                className="bg-slate-900 p-2 text-white sm:p-4"
+                scope="col"
+                key={h}
+              >
                 {h}
               </th>
             ))}
@@ -37,12 +41,12 @@ function Comparison({ rows }: { rows: string[][] }) {
             <tr className="even:bg-slate-50" key={label}>
               <th
                 scope="row"
-                className="p-3 align-top font-semibold text-slate-900"
+                className="p-2 sm:p-4 align-top font-semibold text-slate-900"
               >
                 {label}
               </th>
               {cells.map((c, i) => (
-                <td className="p-3 align-top" key={i}>
+                <td className="p-2 sm:p-4 align-top" key={i}>
                   {c}
                 </td>
               ))}
@@ -54,6 +58,11 @@ function Comparison({ rows }: { rows: string[][] }) {
   );
 }
 
+const sources = [
+  "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/chemistry-manufacturing-and-control-cmc-information-human-gene-therapy-investigational-new-drug",
+  "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/considerations-development-chimeric-antigen-receptor-car-t-cell-products",
+  "https://www.ema.europa.eu/en/scientific-guidelines/ich-q5e-biotechnological-biological-products-subject-changes-their-manufacturing-process-comparability-biotechnological-biological-products",
+];
 const sections = [
   {
     id: "summary",
@@ -277,12 +286,6 @@ const sections = [
           product, development history, regulatory pathway and applicable
           jurisdiction.
         </p>
-        <p>
-          <strong>Related reading:</strong>{" "}
-          <a href="/articles/qbd-vs-speed">
-            QbD vs. Speed: Finding the Phase I/II CMC Sweet Spot
-          </a>
-        </p>
       </>
     ),
   },
@@ -326,7 +329,14 @@ const sections = [
           The FDA’s guidance on human gene therapy IND submissions emphasizes
           the importance of CMC information supporting product safety, identity,
           quality, purity and strength, including potency.{" "}
-          <a href="#ref-1">[1]</a>
+          <a
+            href={sources[0]}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open reference 1 in a new tab"
+          >
+            <sup>[1]</sup>
+          </a>
         </p>
         <p>
           For industry observers, this provides an important reminder that
@@ -395,10 +405,6 @@ const sections = [
           The potential commercial advantages of in vivo CAR-T are substantial.
           However, clinical durability, safety, manufacturing consistency and
           regulatory acceptance remain important uncertainties.
-        </p>
-        <p>
-          <strong>Related resource:</strong>{" "}
-          <a href="/tracker">In Vivo CAR-T Clinical &amp; Platform Tracker</a>
         </p>
       </>
     ),
@@ -556,12 +562,6 @@ const sections = [
           expenditure and reduced confidence among investors and commercial
           partners.
         </p>
-        <p>
-          <strong>Related reading:</strong>{" "}
-          <a href="/articles/tech-transfer-destroys-car-t-startups">
-            The Cost of Failure: How Poor Tech Transfer Destroys CAR-T Startups
-          </a>
-        </p>
       </>
     ),
   },
@@ -596,13 +596,28 @@ const sections = [
           FDA’s January 2024 final CAR-T guidance addresses considerations
           relevant to the development of CAR-T cell products. Emerging
           therapeutic modalities may require additional product-specific
-          regulatory discussions. <a href="#ref-2">[2]</a>
+          regulatory discussions.{" "}
+          <a
+            href={sources[1]}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open reference 2 in a new tab"
+          >
+            <sup>[2]</sup>
+          </a>
         </p>
         <p>
           ICH Q5E establishes a framework for evaluating the comparability of
           biological products following manufacturing changes, with emphasis on
           potential implications for quality, safety and efficacy.{" "}
-          <a href="#ref-3">[3]</a>
+          <a
+            href={sources[2]}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open reference 3 in a new tab"
+          >
+            <sup>[3]</sup>
+          </a>
         </p>
         <p>
           For development organizations, regulatory strategy should remain
@@ -698,18 +713,18 @@ const sections = [
       <>
         <ol>
           <li id="ref-1">
-            <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/chemistry-manufacturing-and-control-cmc-information-human-gene-therapy-investigational-new-drug">
+            <a href={sources[0]} target="_blank" rel="noopener noreferrer">
               FDA — Chemistry, Manufacturing, and Control Information for Human
               Gene Therapy INDs
             </a>
           </li>
           <li id="ref-2">
-            <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/considerations-development-chimeric-antigen-receptor-car-t-cell-products">
+            <a href={sources[1]} target="_blank" rel="noopener noreferrer">
               FDA — Considerations for the Development of CAR-T Cell Products
             </a>
           </li>
           <li id="ref-3">
-            <a href="https://www.ema.europa.eu/en/documents/scientific-guideline/ich-q-5-e-comparability-biotechnologicalbiological-products-step-5_en.pdf">
+            <a href={sources[2]} target="_blank" rel="noopener noreferrer">
               ICH Q5E — Comparability of Biotechnological/Biological Products
             </a>
           </li>
@@ -722,29 +737,174 @@ const sections = [
     ),
   },
 ];
+
+const reading: Record<string, string[]> = {
+  landscape: [
+    "lvv-upstream-manufacturing",
+    "lvv-downstream-purification-platforms",
+  ],
+  maturity: ["qbd-vs-speed"],
+  quality: ["beyond-functional-titer"],
+  "car-t": ["in-vivo-car-t-clinical-results-2026", "tracker"],
+  transfer: ["tech-transfer-destroys-car-t-startups"],
+};
+const labels = [
+  "Executive summary",
+  "What is an LVV?",
+  "Why manufacturing matters",
+  "Industry landscape",
+  "Clinical development",
+  "Product quality",
+  "Ex vivo vs. in vivo CAR-T",
+  "Manufacturing economics",
+  "In-house vs. CDMO",
+  "Technology transfer",
+  "Regulatory considerations",
+  "AI in manufacturing",
+  "Conclusion",
+  "References",
+];
+function Contents() {
+  return (
+    <nav
+      aria-label="In this guide"
+      className="border-l border-slate-200 pl-4 text-sm"
+    >
+      {sections.map(({ id }, i) => (
+        <a
+          key={id}
+          href={"#" + id}
+          className="flex gap-2 py-1.5 text-slate-700 hover:text-teal-800 hover:underline"
+        >
+          <span
+            aria-hidden="true"
+            className="w-5 shrink-0 font-mono text-xs leading-5 text-teal-700"
+          >
+            {i > 0 && i < 12 ? String(i).padStart(2, "0") : "•"}
+          </span>
+          {labels[i]}
+        </a>
+      ))}
+    </nav>
+  );
+}
+function FurtherReading({ id }: { id: string }) {
+  if (!reading[id]) return null;
+  return (
+    <aside className="mt-6 rounded-xl border border-teal-100 bg-teal-50/60 px-5 py-4">
+      <p className="text-xs font-bold uppercase tracking-widest text-teal-800">
+        Related reading
+      </p>
+      {reading[id].map((key) => {
+        const item =
+          key === "tracker"
+            ? { title: "In Vivo CAR-T Clinical & Platform Tracker" }
+            : findArticle(key)!;
+        return (
+          <Link
+            key={key}
+            href={key === "tracker" ? "/tracker" : "/articles/" + key}
+            className="flex items-center justify-between gap-4 border-b border-teal-100 py-3 font-semibold leading-6 text-teal-900 last:border-0 last:pb-1 hover:text-teal-700"
+          >
+            <span className="underline decoration-teal-600 underline-offset-4">
+              {item.title}
+            </span>
+            <span aria-hidden="true">→</span>
+          </Link>
+        );
+      })}
+    </aside>
+  );
+}
 export default function Page() {
   return (
-    <main className="mx-auto w-full max-w-4xl px-5 py-12 sm:px-8">
+    <main
+      id="guide-top"
+      className="mx-auto w-full max-w-6xl px-5 py-10 sm:px-8 sm:py-14"
+    >
       <article>
-        <h1 className="text-3xl font-bold leading-tight tracking-tight text-slate-950 sm:text-5xl">
-          {article.title}
-        </h1>
-        <p className="mt-5 text-xl leading-8 text-slate-600">
-          From clinical development to commercial manufacturing, understanding
-          the scientific, regulatory and economic challenges shaping the next
-          generation of gene delivery.
-        </p>
-        <p className="mt-3 text-sm font-medium text-teal-800">8 min read</p>
-        <ArticleIntro slug={slug} sections={sections} />
-        <div className="prose prose-slate max-w-none prose-a:text-teal-800 prose-headings:tracking-tight sm:prose-lg">
-          {sections.map(({ id, title, content }) => (
-            <section key={id}>
-              <h2 id={id}>{title}</h2>
-              {content}
-            </section>
-          ))}
+        <div className="border-b border-slate-200 pb-8">
+          <div className="flex flex-wrap items-center justify-between gap-3 text-sm font-semibold text-teal-800">
+            <span className="border-l-4 border-teal-600 pl-3 text-xs uppercase tracking-widest">
+              {article.category}
+            </span>
+            <Link href={"/zh" + url} className="underline underline-offset-4">
+              中文摘要
+            </Link>
+          </div>
+          <h1 className="mt-6 text-balance text-3xl font-bold leading-tight tracking-tight text-slate-950 sm:text-5xl">
+            {article.title}
+          </h1>
+          <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-600 sm:text-xl">
+            From clinical development to commercial manufacturing, understanding
+            the scientific, regulatory and economic challenges shaping the next
+            generation of gene delivery.
+          </p>
+          <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-600">
+            <Link
+              href="/about"
+              className="font-semibold text-teal-800 underline underline-offset-4"
+            >
+              LentivirusVector.com editorial team
+            </Link>
+            <time dateTime={article.date ?? undefined}>December 20, 2026</time>
+            <span>8 min read</span>
+          </div>
         </div>
-        <ArticleEnd slug={slug} />
+        <details className="mt-5 rounded-lg bg-slate-50 p-4 lg:hidden">
+          <summary className="cursor-pointer font-semibold text-teal-900">
+            In this guide
+          </summary>
+          <div className="mt-3">
+            <Contents />
+          </div>
+        </details>
+        <div className="grid items-start gap-10 pt-7 lg:grid-cols-[15rem_minmax(0,1fr)] lg:pt-10">
+          <div className="sticky top-28 hidden max-h-[calc(100vh-8rem)] overflow-y-auto lg:block">
+            <p className="mb-4 text-xs font-bold uppercase tracking-widest text-slate-600">
+              In this guide
+            </p>
+            <Contents />
+          </div>
+          <div className="min-w-0 max-w-3xl">
+            {sections.map(({ id, title, content }, i) => (
+              <section key={id} className="mb-9 border-b border-slate-200 pb-9">
+                <h2
+                  id={id}
+                  className="mb-5 flex items-start gap-3 text-2xl font-bold leading-tight tracking-tight text-slate-950 sm:text-3xl"
+                >
+                  {i > 0 && i < 12 && (
+                    <span className="mt-1 rounded-md bg-teal-800 px-2 py-1 font-mono text-base text-white">
+                      {String(i).padStart(2, "0")}
+                    </span>
+                  )}
+                  <span>{title.replace(/^\d+\. /, "")}</span>
+                </h2>
+                <div className="space-y-4 text-base leading-7 text-slate-700 sm:text-lg sm:leading-8 [&_h3]:pt-3 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-slate-900 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_li]:mb-2 [&_li::marker]:text-teal-700 [&_a]:font-semibold [&_a]:text-teal-800 [&_a]:underline [&_a]:underline-offset-4 hover:[&_a]:text-teal-600">
+                  {content}
+                </div>
+                <FurtherReading id={id} />
+              </section>
+            ))}
+            <div className="flex flex-wrap items-center gap-5 text-sm font-semibold text-teal-800">
+              <Link
+                href="/#newsletter"
+                className="rounded-lg bg-slate-900 px-4 py-3 text-white"
+              >
+                Subscribe for new analyses
+              </Link>
+              <Link href="/#toolbox" className="underline">
+                CMC toolbox
+              </Link>
+              <Link href="/collaborate" className="underline">
+                Contact the team
+              </Link>
+              <a href="#guide-top" className="underline">
+                Back to top ↑
+              </a>
+            </div>
+          </div>
+        </div>
       </article>
     </main>
   );
