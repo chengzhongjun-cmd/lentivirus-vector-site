@@ -13,6 +13,7 @@ export default function PublicationChrome({ lang, children }: { lang: "en" | "zh
     [home + "#expertise", zh ? "技术领域" : "Technical focus"],
     [home + "#toolbox", zh ? "工具箱" : "Toolbox"],
     ["/tracker", zh ? "临床追踪（英文）" : "Clinical tracker"],
+    ["/directory/lentiviral-vector-cdmo", zh ? "CDMO目录（英文）" : "CDMO directory"],
     ["/collaborate", zh ? "合作（英文）" : "Collaborate"],
     ["/about", zh ? "关于我们（英文）" : "About"],
   ];

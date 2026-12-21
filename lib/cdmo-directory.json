@@ -1,0 +1,649 @@
+{
+  "as_of": "2026-12-21",
+  "title": "U.S. lentiviral vector CDMO catalog",
+  "scope": "U.S. operating footprint, regardless of parent domicile. Locations refer to the evidence reviewed and may include announced activity. One entry per organization, not per plant. Only Site is counted in the main commercial total.",
+  "definitions": {
+    "Site": "Named U.S. site linked to commercial LVV work. Includes 15 site or service disclosures and 4 entries supported by team experience, announced scope or transfer evidence. Counted once per organization.",
+    "Network": "LVV service and U.S. presence documented. The specific U.S. production location remains unconfirmed.",
+    "Institution": "Academic or nonprofit center with a clinical or manufacturing role. External access varies.",
+    "Research": "Research core with no verified clinical contract offering in this review.",
+    "Review": "Related business with insufficient evidence of current U.S. third-party LVV production.",
+    "Historical": "Earlier listing affected by a sale, closure, strategy change or transaction issue."
+  },
+  "method": "Review of the 40 organizations in the December 20 snapshot. Of 71 distinct original URLs, 67 returned content and four were inaccessible during review. Four new sources replace those links across the catalog. Company statements are evidence of reported scope. They do not confirm current production, capacity, regulatory standing or acceptance of new work. No direct company confirmations.",
+  "records": [
+    {
+      "category": "Site",
+      "organization": "Andelyn Biosciences",
+      "location": "Columbus",
+      "states": [
+        "OH"
+      ],
+      "aliases": "Andelyn Corporate Center",
+      "evidence": "The site page names LVV. A separate company announcement identifies Andelyn as a CDMO.",
+      "sources": [
+        "https://www.andelynbio.com/facilities/andelyn-corporate-center",
+        "https://www.andelynbio.com/news-media/andelyn-biosciences-launches-lvv-curator-platform"
+      ],
+      "previous_category": "Site",
+      "support": "Site or service disclosure"
+    },
+    {
+      "category": "Site",
+      "organization": "Artis BioSolutions",
+      "location": "Watertown",
+      "states": [
+        "MA"
+      ],
+      "aliases": "Landmark Bio",
+      "evidence": "Artis identifies Watertown as the former Landmark Bio facility. Both brands document LVV work.",
+      "sources": [
+        "https://artisbiosolutions.com/about/",
+        "https://artisbiosolutions.com/lvv-delivery/",
+        "https://landmarkbio.com/wp-content/uploads/2024/10/POSTmarkTM-LVV.pdf#page=1"
+      ],
+      "previous_category": "Site",
+      "support": "Site or service disclosure"
+    },
+    {
+      "category": "Site",
+      "organization": "Ascend Advanced Therapies",
+      "location": "Rockville",
+      "states": [
+        "MD"
+      ],
+      "aliases": "ABL, Inc.",
+      "evidence": "Ascend credits ABL with LVV experience and places that team in Rockville. Current third-party LVV runs there are unconfirmed.",
+      "sources": [
+        "https://www.ascend-adv.com/our-expertise/scalable-manufacturing/",
+        "https://www.ascend-adv.com/about-us/locations/"
+      ],
+      "previous_category": "Site",
+      "support": "Team experience"
+    },
+    {
+      "category": "Site",
+      "organization": "Catalent Gene Therapy",
+      "location": "Harmans / BWI",
+      "states": [
+        "MD"
+      ],
+      "aliases": "Catalent",
+      "evidence": "The Harmans facility lists lentiviral vectors among the modalities it supports.",
+      "sources": [
+        "https://www.catalent.com/locations/harmans-bwi-united-states"
+      ],
+      "previous_category": "Site",
+      "support": "Site or service disclosure"
+    },
+    {
+      "category": "Site",
+      "organization": "ElevateBio BaseCamp",
+      "location": "Waltham",
+      "states": [
+        "MA"
+      ],
+      "aliases": "ElevateBio",
+      "evidence": "The Waltham facility page names LVV and the BaseCamp announcement describes the offering.",
+      "sources": [
+        "https://elevate.bio/manufacturing-discovery-services/cgmp-manufacturing/",
+        "https://elevate.bio/press-releases/elevatebio-basecamp-unveils-its-lentipeak-lentiviral-vector-platform/"
+      ],
+      "previous_category": "Site",
+      "support": "Site or service disclosure"
+    },
+    {
+      "category": "Site",
+      "organization": "GeneFab",
+      "location": "Alameda",
+      "states": [
+        "CA"
+      ],
+      "aliases": "GeneFab",
+      "evidence": "GeneFab explicitly assigns manufacturing to Alameda and R&D to South San Francisco. Only Alameda is listed as a manufacturing site.",
+      "sources": [
+        "https://www.genefab.com/in-vivo-lentiviral-manufacturing/",
+        "https://www.genefab.com/contact.html"
+      ],
+      "previous_category": "Site",
+      "support": "Site or service disclosure"
+    },
+    {
+      "category": "Site",
+      "organization": "Genezen",
+      "location": "Fishers",
+      "states": [
+        "IN"
+      ],
+      "aliases": "Genezen Laboratories",
+      "evidence": "Genezen links LVV to Fishers in the Indianapolis area. Its 2025 update identifies Lexington, Massachusetts, with AAV.",
+      "sources": [
+        "https://www.genezen.com/genezen-delivers-next-phase-cgmp-production-facility-expansion/",
+        "https://www.genezen.com/about-us/",
+        "https://www.genezen.com/insights/one-year-strong-reflecting-on-growth-momentum-and-whats-ahead-at-genezen/"
+      ],
+      "previous_category": "Site",
+      "support": "Site or service disclosure"
+    },
+    {
+      "category": "Site",
+      "organization": "Lonza",
+      "location": "Houston",
+      "states": [
+        "TX"
+      ],
+      "aliases": "Lonza Group",
+      "evidence": "Lonza highlights Houston on its LVV service page. The pending Carlsbad transaction is tracked under Merck.",
+      "sources": [
+        "https://www.lonza.com/specialized-modalities/cell-and-gene/viral-vectors/lentiviral-vector",
+        "https://www.lonza.com/news/2026-11-03-07-00"
+      ],
+      "previous_category": "Site",
+      "support": "Site or service disclosure"
+    },
+    {
+      "category": "Site",
+      "organization": "Matica Biotechnology",
+      "location": "College Station",
+      "states": [
+        "TX"
+      ],
+      "aliases": "Matica Bio",
+      "evidence": "The company describes College Station as a facility for lentivirus and AAV products.",
+      "sources": [
+        "https://www.maticabio.com/news-events/newsroom/matica-biotechnology-inc-appoints-yun-jeong-song-as-new-ceo/",
+        "https://www.maticabio.com/news-events/newsroom/matica-biotechnology-inc-announces-master-research-agreement-with-texas-am/"
+      ],
+      "previous_category": "Site",
+      "support": "Site or service disclosure"
+    },
+    {
+      "category": "Site",
+      "organization": "MilliporeSigma",
+      "location": "Carlsbad",
+      "states": [
+        "CA"
+      ],
+      "aliases": "Merck KGaA, Darmstadt, Germany / SAFC",
+      "evidence": "Carlsbad is listed under MilliporeSigma. Lonza’s Nov 3, 2026 announcement projects a mid-2027 closing subject to conditions. Check ownership again after closing.",
+      "sources": [
+        "https://www.merckmillipore.com/LV/en/services/contract-manufacturing/viral-vector-manufacturing",
+        "https://www.lonza.com/~/media/0873B7B861124C94BDDF8D69BE2D1191#page=10",
+        "https://www.lonza.com/news/2026-11-03-07-00"
+      ],
+      "previous_category": "Site",
+      "support": "Site or service disclosure"
+    },
+    {
+      "category": "Site",
+      "organization": "Miltenyi Bioindustry",
+      "location": "Gaithersburg",
+      "states": [
+        "MD"
+      ],
+      "aliases": "Lentigen Technology",
+      "evidence": "The North American facility listing explicitly names LVV manufacturing in Gaithersburg.",
+      "sources": [
+        "https://www.miltenyibioindustry.com/en/global-facilities.html"
+      ],
+      "previous_category": "Site",
+      "support": "Site or service disclosure"
+    },
+    {
+      "category": "Site",
+      "organization": "Minaris Advanced Therapies",
+      "location": "Philadelphia",
+      "states": [
+        "PA"
+      ],
+      "aliases": "Minaris Viral Vectors / WuXi Advanced Therapies",
+      "evidence": "The Philadelphia center lists LVV. Former WuXi Advanced Therapies operations are part of Minaris.",
+      "sources": [
+        "https://minaris.com/viral-vector-cdmo-services-overview/",
+        "https://minaris.com/minaris-adds-viral-vectors-business-unit/",
+        "https://minaris.com/minaris-advanced-therapies-launch/"
+      ],
+      "previous_category": "Site",
+      "support": "Site or service disclosure"
+    },
+    {
+      "category": "Site",
+      "organization": "OXB",
+      "location": "Bedford / Durham",
+      "states": [
+        "MA",
+        "NC"
+      ],
+      "aliases": "Oxford Biomedica / OXB US",
+      "evidence": "Bedford completed an LVV platform transfer in 2024. A February 2026 supply agreement names Durham for future manufacturing. Counted once.",
+      "sources": [
+        "https://oxb.com/news/oxb-completes-acquisition-of-remaining-stake-in-us-subsidiary/",
+        "https://oxb.com/news/oxb-signs-new-multi-year-commercial-supply-agreement-with-bristol-myers-squibb/",
+        "https://oxb.com/company/facilities/"
+      ],
+      "previous_category": "Site",
+      "support": "Transfer and supply agreement"
+    },
+    {
+      "category": "Site",
+      "organization": "ProBio",
+      "location": "Hopewell",
+      "states": [
+        "NJ"
+      ],
+      "aliases": "GenScript ProBio / Princeton West",
+      "evidence": "The June 2025 opening announcement lists LVV among the intended platforms at Hopewell. Current utilization is undisclosed.",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/probio-opens-flagship-us-plasmid--viral-vector-manufacturing-facility-in-hopewell-new-jersey-to-advance-cell-and-gene-therapy-302493024.html"
+      ],
+      "previous_category": "Site",
+      "support": "Announced facility scope"
+    },
+    {
+      "category": "Site",
+      "organization": "Rose BioSolutions",
+      "location": "Rockville",
+      "states": [
+        "MD"
+      ],
+      "aliases": "Rose Bio / Charles River CDMO",
+      "evidence": "Rose identifies Rockville for LVV. GI Partners announced the completed acquisition and formation of Rose on May 7, 2026.",
+      "sources": [
+        "https://www.rosebiosolutions.com/cdmo",
+        "https://www.gipartners.com/news/gi-partners-completes-acquisition-of-the-cdmo-and-cell-solutions-businesses-from-charles-river-laboratories-and-forms-rose-biosolutions",
+        "https://www.criver.com/resources/info-pi-cdmo-rockville-maryland-facility-virtual-tour"
+      ],
+      "previous_category": "Site",
+      "support": "Site or service disclosure"
+    },
+    {
+      "category": "Site",
+      "organization": "Thermo Fisher Scientific",
+      "location": "Plainville",
+      "states": [
+        "MA"
+      ],
+      "aliases": "Patheon",
+      "evidence": "The Plainville facility page explicitly includes lentivirus in its viral vector services.",
+      "sources": [
+        "https://www.patheon.com/us/en/site-locations/plainville-ma.html",
+        "https://www.patheon.com/us/en/our-capabilities/advanced-therapies/viral-vector-manufacturing-services/lentiviral.html"
+      ],
+      "previous_category": "Site",
+      "support": "Site or service disclosure"
+    },
+    {
+      "category": "Network",
+      "organization": "FUJIFILM Biotechnologies",
+      "location": "College Station",
+      "states": [
+        "TX"
+      ],
+      "aliases": "FUJIFILM Diosynth Biotechnologies",
+      "evidence": "The global service page lists lentivirus and links to College Station. The Texas facility page does not specify LVV. Excluded from the site count.",
+      "sources": [
+        "https://fujifilmbiotechnologies.fujifilm.com/capabilities/advanced-therapies/cgmp-drug-substance-manufacturing/",
+        "https://fujifilmbiotechnologies.fujifilm.com/cdmo-facilities/usa/college-station/"
+      ],
+      "previous_category": "Network",
+      "support": "Outside site count"
+    },
+    {
+      "category": "Site",
+      "organization": "SK pharmteco",
+      "location": "King of Prussia",
+      "states": [
+        "PA"
+      ],
+      "aliases": "SKPT / Center for Breakthrough Medicines",
+      "evidence": "SK reports lentiviral experience in King of Prussia. This is evidence of site experience. Current production was not confirmed.",
+      "sources": [
+        "https://www.skpharmteco.com/viral-vectors/",
+        "https://www.skpharmteco.com/viral-vector-manufacturing-services/"
+      ],
+      "previous_category": "Site",
+      "support": "Site experience"
+    },
+    {
+      "category": "Site",
+      "organization": "Vector BioMed",
+      "location": "Gaithersburg",
+      "states": [
+        "MD"
+      ],
+      "aliases": "Vector BioMed, Inc.",
+      "evidence": "A company presentation hosted by California’s CIRM identifies the Gaithersburg facility and the LVV manufacturing business together on slide 2.",
+      "sources": [
+        "https://www.cirm.ca.gov/wp-content/uploads/2025/03/CIRM_VectorBioMed-deck.pdf#page=2",
+        "https://vectorbiomed.com/vector-biomed-expands-lentiverse-platform-and-unveils-new-brand-identity-to-close-the-gap-between-cgt-innovation-and-patient-access/",
+        "https://vectorbiomed.com/resource/vector-biomed-brings-affordable-car-t-cell-therapies-in-india/"
+      ],
+      "previous_category": "Network",
+      "support": "Site or service disclosure"
+    },
+    {
+      "category": "Site",
+      "organization": "Expression Manufacturing LLC",
+      "location": "West Chester",
+      "states": [
+        "OH"
+      ],
+      "aliases": "Expression Therapeutics / Cincinnati area",
+      "evidence": "The joint WACKER announcement identifies Expression Manufacturing as the vector partner and West Chester facility operator. Expression Therapeutics is the parent.",
+      "sources": [
+        "https://www.wacker.com/cms/media/en/documents/pressrelease-pdf/pm2025/wacker_biotech_expression_manufacturing.pdf#page=1",
+        "https://www.expressiontherapeutics.com/manufacturing",
+        "https://www.expressiontherapeutics.com/"
+      ],
+      "previous_category": "Review",
+      "support": "Site or service disclosure"
+    },
+    {
+      "category": "Review",
+      "organization": "PackGene Biotech",
+      "location": "Houston",
+      "states": [
+        "TX"
+      ],
+      "aliases": "PackGene",
+      "evidence": "The company mentions Houston and lentivirus packaging. Clinical LVV contract manufacturing at this site remains unclear.",
+      "sources": [
+        "https://www.packgene.com/about-us/"
+      ],
+      "previous_category": "Review",
+      "support": "Outside site count"
+    },
+    {
+      "category": "Review",
+      "organization": "Northway Biotech",
+      "location": "Waltham",
+      "states": [
+        "MA"
+      ],
+      "aliases": "Northway",
+      "evidence": "The company offers LVV, but its facility directory assigns gene therapy to Vilnius and lists Waltham under biologics.",
+      "sources": [
+        "https://www.northwaybiotech.com/facilities/",
+        "https://www.northwaybiotech.com/offerings/viral-vector-development-manufacturing/"
+      ],
+      "previous_category": "Review",
+      "support": "Outside site count"
+    },
+    {
+      "category": "Review",
+      "organization": "Avid Bioservices",
+      "location": "Costa Mesa",
+      "states": [
+        "CA"
+      ],
+      "aliases": "Avid",
+      "evidence": "Older materials discuss viral vectors. The 2026 opening emphasizes early development. Current U.S. LVV production was not established.",
+      "sources": [
+        "https://avidbio.com/about/news/avid-bioservices-announces-grand-opening-of-new-early-phase-center-of-excellence-in-costa-mesa-california/",
+        "https://avidbio.com/us-based-cdmo-biologics-facilities/",
+        "https://avidbio.com/wp-content/uploads/2023/03/AvidBio_Customer_Centric_Approach_To_CellGene_Therapy_MFG.pdf#page=3"
+      ],
+      "previous_category": "Review",
+      "support": "Outside site count"
+    },
+    {
+      "category": "Review",
+      "organization": "Forge Biologics",
+      "location": "Grove City",
+      "states": [
+        "OH"
+      ],
+      "aliases": "Forge",
+      "evidence": "The lentivirus reference concerns fill and finish. That alone does not establish an LVV manufacturing business.",
+      "sources": [
+        "https://forgebiologics.com/aav-manufacturing/"
+      ],
+      "previous_category": "Review",
+      "support": "Outside site count"
+    },
+    {
+      "category": "Review",
+      "organization": "WACKER Biotech",
+      "location": "San Diego",
+      "states": [
+        "CA"
+      ],
+      "aliases": "WACKER",
+      "evidence": "In the May 2025 partnership WACKER supplies plasmid DNA. Expression Manufacturing handles vectors in Ohio. The partnership does not establish San Diego LVV manufacturing.",
+      "sources": [
+        "https://www.wacker.com/h/medias/1017-EN.pdf#page=4",
+        "https://www.wacker.com/cms/media/en/documents/pressrelease-pdf/pm2025/wacker_biotech_expression_manufacturing.pdf#page=1"
+      ],
+      "previous_category": "Review",
+      "support": "Outside site count"
+    },
+    {
+      "category": "Review",
+      "organization": "Excellos",
+      "location": "San Diego",
+      "states": [
+        "CA"
+      ],
+      "aliases": "Excellos",
+      "evidence": "A publication describes modified cells. Using a vector in cell manufacturing is insufficient evidence of manufacturing the vector.",
+      "sources": [
+        "https://excellos.com/wp-content/uploads/2023/08/Isolation_expansion_transduction_and_production_final.pdf#page=4"
+      ],
+      "previous_category": "Review",
+      "support": "Outside site count"
+    },
+    {
+      "category": "Historical",
+      "organization": "AGC Biologics",
+      "location": "Longmont",
+      "states": [
+        "CO"
+      ],
+      "aliases": "AGC",
+      "evidence": "October 2026 reporting describes the sale of the Longmont facility and an equipment auction. This finding applies to that site only.",
+      "sources": [
+        "https://www.longmontleader.com/local-news/thousands-of-assets-at-former-agc-biologics-longmont-plant-headed-to-auction-12867844"
+      ],
+      "previous_category": "Historical",
+      "support": "Outside site count"
+    },
+    {
+      "category": "Historical",
+      "organization": "iVexSol",
+      "location": "Lexington",
+      "states": [
+        "MA"
+      ],
+      "aliases": "iVexSol",
+      "evidence": "A local ecosystem profile documents the location. PitchBook lists the company as out of business. Legal status was not independently checked.",
+      "sources": [
+        "https://mbi.bio/company/ivexsol/",
+        "https://pitchbook.com/profiles/company/315322-21"
+      ],
+      "previous_category": "Historical",
+      "support": "Outside site count"
+    },
+    {
+      "category": "Historical",
+      "organization": "Resilience",
+      "location": "U.S. site unconfirmed",
+      "states": [],
+      "aliases": "National Resilience",
+      "evidence": "The September 2026 corporate update describes a shift to biologics and sterile drug products. The earlier Allston listing lacked current evidence of LVV contract work.",
+      "sources": [
+        "https://resilience.com/blog/resilience-further-advances-north-american-manufacturing-strategy-transformation?hs_amp=true"
+      ],
+      "previous_category": "Historical",
+      "support": "Outside site count"
+    },
+    {
+      "category": "Historical",
+      "organization": "uBriGene",
+      "location": "Worcester",
+      "states": [
+        "MA"
+      ],
+      "aliases": "Mustang Bio transaction",
+      "evidence": "A later SEC filing describes the requirement to abandon the original Worcester deal. The earlier announcement is insufficient evidence of a current U.S. LVV site.",
+      "sources": [
+        "https://www.fortressbiotech.com/investors/sec-filings/all-sec-filings/content/0001104659-26-037874/0001104659-26-037874.pdf#page=123",
+        "https://www.ubrigene.com/news-events/targets-north-american-growth-with-major-acquisition/",
+        "https://www.ubrigene.com/news-events/lvv-turbo-lvv-gmp-manufacturing-platform/"
+      ],
+      "previous_category": "Historical",
+      "support": "Outside site count"
+    },
+    {
+      "category": "Institution",
+      "organization": "Cincinnati Children’s",
+      "location": "Cincinnati",
+      "states": [
+        "OH"
+      ],
+      "aliases": "Applied Gene and Cell Therapy Center",
+      "evidence": "The services page explicitly lists lentiviral vector production.",
+      "sources": [
+        "https://www.cincinnatichildrens.org/research/divisions/a/applied-gene-cell-therapy/services",
+        "https://www.cincinnatichildrens.org/research/divisions/a/applied-gene-cell-therapy"
+      ],
+      "previous_category": "Institution",
+      "support": "Institutional program"
+    },
+    {
+      "category": "Institution",
+      "organization": "Children’s Hospital of Philadelphia",
+      "location": "Philadelphia",
+      "states": [
+        "PA"
+      ],
+      "aliases": "CHOP Clinical Vector Core",
+      "evidence": "Penn lists CHOP as a distinct clinical vector core offering LV production.",
+      "sources": [
+        "https://www.med.upenn.edu/clinicalresearch/clinical-research-cores/"
+      ],
+      "previous_category": "Institution",
+      "support": "Institutional program"
+    },
+    {
+      "category": "Institution",
+      "organization": "City of Hope",
+      "location": "Duarte",
+      "states": [
+        "CA"
+      ],
+      "aliases": "Center for Bioinnovation and Manufacturing",
+      "evidence": "City of Hope lists lentivirus in its institutional manufacturing materials and describes external collaborations. Scope of commercial access is unclear.",
+      "sources": [
+        "https://www.cityofhope.org/research/center-for-bioinnovation-and-manufacturing",
+        "https://www.cityofhope.org/sites/www/files/2025-06/2025-06-13-COH-Manufacturing.pdf#page=1"
+      ],
+      "previous_category": "Institution",
+      "support": "Institutional program"
+    },
+    {
+      "category": "Institution",
+      "organization": "Indiana University School of Medicine",
+      "location": "Indianapolis",
+      "states": [
+        "IN"
+      ],
+      "aliases": "Cell and Gene Therapy Manufacturing and Testing",
+      "evidence": "Indiana University explicitly reports LVV manufacturing for academic and commercial sponsors. Kept separate under university ownership.",
+      "sources": [
+        "https://medicine.iu.edu/genetics/diagnostics-therapeutics/cell-gene-therapy"
+      ],
+      "previous_category": "Institution",
+      "support": "Industry services stated"
+    },
+    {
+      "category": "Institution",
+      "organization": "Roswell Park Comprehensive Cancer Center",
+      "location": "Buffalo",
+      "states": [
+        "NY"
+      ],
+      "aliases": "GEM Facility",
+      "evidence": "Roswell Park explicitly offers LVV CDMO services. It stays in the institutional group to avoid mixing ownership categories.",
+      "sources": [
+        "https://www.roswellpark.org/gmp/capabilities/viral-vector-production"
+      ],
+      "previous_category": "Institution",
+      "support": "Industry services stated"
+    },
+    {
+      "category": "Institution",
+      "organization": "University of Pennsylvania",
+      "location": "Philadelphia",
+      "states": [
+        "PA"
+      ],
+      "aliases": "Penn Medicine / CAROT",
+      "evidence": "Penn lists its own clinical vector core separately from CHOP.",
+      "sources": [
+        "https://www.med.upenn.edu/clinicalresearch/clinical-research-cores/"
+      ],
+      "previous_category": "Institution",
+      "support": "Institutional program"
+    },
+    {
+      "category": "Institution",
+      "organization": "University of Wisconsin–Madison",
+      "location": "Madison",
+      "states": [
+        "WI"
+      ],
+      "aliases": "Waisman Biomanufacturing",
+      "evidence": "Waisman lists lentivirus among its products for clinical applications.",
+      "sources": [
+        "https://www.waisman.wisc.edu/waisman-biomanufacturing/products/"
+      ],
+      "previous_category": "Institution",
+      "support": "Institutional program"
+    },
+    {
+      "category": "Research",
+      "organization": "Boston Children’s Hospital",
+      "location": "Boston",
+      "states": [
+        "MA"
+      ],
+      "aliases": "Viral Core",
+      "evidence": "Custom production for investigators. Commercial clinical services were not established.",
+      "sources": [
+        "https://research.childrenshospital.org/resources/cores/viral-core/services"
+      ],
+      "previous_category": "Research",
+      "support": "Outside site count"
+    },
+    {
+      "category": "Research",
+      "organization": "Fred Hutch Cancer Center",
+      "location": "Seattle",
+      "states": [
+        "WA"
+      ],
+      "aliases": "Fred Hutch Vector Core",
+      "evidence": "Research group describes vector production for investigators. External clinical manufacturing was not established.",
+      "sources": [
+        "https://research.fredhutch.org/kiem/en/research.html"
+      ],
+      "previous_category": "Research",
+      "support": "Outside site count"
+    },
+    {
+      "category": "Research",
+      "organization": "UC Davis Health",
+      "location": "Sacramento",
+      "states": [
+        "CA"
+      ],
+      "aliases": "University of California, Davis / Vector Core",
+      "evidence": "The core lists lentivirus work. Clinical contract manufacturing was not established.",
+      "sources": [
+        "https://health.ucdavis.edu/stemcellresearch/cores/vector_core.html"
+      ],
+      "previous_category": "Research",
+      "support": "Outside site count"
+    }
+  ]
+}
