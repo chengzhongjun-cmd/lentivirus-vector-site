@@ -40,7 +40,8 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 - The English homepage is `/`; Chinese homepage is `/zh`. The five English article URLs are unchanged. Chinese article routes provide labeled executive summaries rather than claiming full translation.
 - Article metadata, RSS and related links are maintained in `lib/editorial.ts`. Preserve real publication dates and source citations; do not invent missing dates or references.
-- Set the server environment variable `COLLABORATION_EMAIL` to a monitored, approved inbox before deploying the collaboration flow. Without it the form clearly offers only a local copy of an inquiry draft. The existing Kit newsletter endpoint is unchanged and does not receive collaboration inquiries.
+- Set three server-only environment variables in Vercel for Production and redeploy. COLLABORATION_EMAIL is the private receiving mailbox. COLLABORATION_FROM is a bare sender address on a Resend-verified domain. RESEND_API_KEY is a sending-only key for that domain. Never prefix these with NEXT_PUBLIC_ or commit values. Without all three, /collaborate stays in local draft mode.
+- Verify /collaborate?type=supplier and /collaborate?type=toolkit&resource=1. With permission, submit one non-sensitive test, check the receiving inbox and verify Reply-To. Success indicates provider acceptance only. Identical submissions use the same idempotency key. Configure a shared firewall rate limit for POST /api/collaborate in addition to per-instance limits. Kit remains separate.
 - The free checklist is an editable CSV under `public/toolkit/`; the other tools have previews and inquiry routes. The risk tool is a transparent educational evidence-gap heuristic, not a validated risk model.
 - The clinical tracker is seeded from the existing 2026 clinical article; verify disclosures and update manually before describing it as current. Add data and dated source links together.
 - Review the privacy notice, terms and editorial policy against actual operating practices, and add verified LinkedIn/contact details as available.
@@ -48,3 +49,4 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 ## Deployment verification
 
 Run `npm ci`, `npm run build`, then `npm start`. Check English/Chinese pages, all article URLs, anchors, kit form behavior, and the configured collaboration inbox on a real deployment. Submit the sitemap at https://lentivirusvector.com/sitemap.xml in Search Console. Verify that www redirects permanently to the apex in hosting configuration and request indexing. Sitemap and canonicals do not guarantee indexing.
+

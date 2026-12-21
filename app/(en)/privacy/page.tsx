@@ -1,2 +1,56 @@
-export const metadata={title:"Privacy | LentivirusVector.com",alternates:{canonical:"/privacy"}};
-export default function Page(){return <main className="mx-auto max-w-3xl px-6 py-16 space-y-6 leading-relaxed"><h1 className="text-4xl font-bold">Privacy notice</h1><p>The newsletter form submits your email address to Kit (ConvertKit) for subscription management. You can unsubscribe using the link in newsletter emails. Kit independently handles its platform data according to its own <a className="underline" href="https://kit.com/privacy">privacy policy</a>.</p><p>The collaboration form prepares an email or copies a draft locally; it does not send inquiries to the newsletter or store completed forms on this site. If you send an email, the recipient and email provider will receive its contents. Do not include confidential or sensitive information.</p><h2 className="text-2xl font-semibold">Optional website analytics</h2><p>If you allow analytics, Google Analytics 4 uses cookies and similar identifiers to measure visits, pages viewed, approximate geography, device information, referral sources, and engagement. Google processes this information as described in its <a className="underline" href="https://policies.google.com/privacy">privacy policy</a>. Advertising personalization and Google signals are disabled in our tag configuration. You may decline analytics or change your choice at any time using Analytics preferences in the footer. Withdrawal stops future site analytics collection; it does not automatically delete previously collected data.</p><p>Hosting and external services may process technical request information. For questions or requests regarding your data, use the <a className="underline" href="/collaborate?type=editorial">contact pathway</a>.</p></main>}
+export const metadata = {
+  title: "Privacy | LentivirusVector.com",
+  alternates: { canonical: "/privacy" },
+};
+export default function Page() {
+  return (
+    <main className="mx-auto max-w-3xl px-6 py-16 space-y-6 leading-relaxed">
+      <h1 className="text-4xl font-bold">Privacy notice</h1>
+      <p>
+        The newsletter form submits your email address to Kit (ConvertKit) for
+        subscription management. You can unsubscribe using the link in
+        newsletter emails. Kit independently handles its platform data according
+        to its own{" "}
+        <a className="underline" href="https://kit.com/privacy">
+          privacy policy
+        </a>
+        .
+      </p>
+      <p>
+        When you select “Send inquiry”, our server forwards your contact
+        details, inquiry type and message to the editorial inbox through{" "}
+        <a className="underline" href="https://resend.com/legal/privacy-policy">
+          Resend
+        </a>
+        . The email service and receiving mailbox process the message. The site
+        does not save it in a separate submissions database or subscribe you to
+        the newsletter. We use temporary request counters to limit spam. “Copy
+        draft” only copies text on your device. Please omit confidential,
+        sensitive and patient information.
+      </p>
+      <h2 className="text-2xl font-semibold">Optional website analytics</h2>
+      <p>
+        If you allow analytics, Google Analytics 4 uses cookies and similar
+        identifiers to measure visits, pages viewed, approximate geography,
+        device information, referral sources, and engagement. Google processes
+        this information as described in its{" "}
+        <a className="underline" href="https://policies.google.com/privacy">
+          privacy policy
+        </a>
+        . Advertising personalization and Google signals are disabled in our tag
+        configuration. You may decline analytics or change your choice at any
+        time using Analytics preferences in the footer. Withdrawal stops future
+        site analytics collection; it does not automatically delete previously
+        collected data.
+      </p>
+      <p>
+        Hosting and external services may process technical request information.
+        For questions or requests regarding your data, use the{" "}
+        <a className="underline" href="/collaborate?type=editorial">
+          contact pathway
+        </a>
+        .
+      </p>
+    </main>
+  );
+}
