@@ -1,9 +1,12 @@
 "use client";
-import { useState, type FormEvent } from "react";
+import { useSyncExternalStore, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { topics, resources, parseInquiry } from "@/lib/inquiry";
 
+const subscribe = () => () => {};
+
 export default function InquiryForm({ enabled }: { enabled: boolean }) {
+  const ready = useSyncExternalStore(subscribe, () => true, () => false);
   const params = useSearchParams();
   const type =
     topics.find(([id]) => id === params.get("type"))?.[0] ?? "biotech";
@@ -22,24 +25,29 @@ export default function InquiryForm({ enabled }: { enabled: boolean }) {
     event.preventDefault();
     if (busy) return;
     const data = Object.fromEntries(new FormData(event.currentTarget));
-    const inquiry = parseInquiry(data);
-    if (!inquiry) {
+    if (!enabled) {
+      const topic = topics.find(([id]) => id === data.type)?.[1];
+      const draft = [topic, String(data.message).trim()].join("\n\n");
+      if (!String(data.message).trim()) {
+        setStatus("Enter a message to copy.");
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(draft);
+        setStatus("Draft copied to your device. Nothing was sent.");
+      } catch {
+        setManual(draft);
+        setStatus("Select and copy the draft below. Nothing was sent.");
+      }
+      return;
+    }
+    if (!parseInquiry(data)) {
       setStatus("Check your name, email address and message, then try again.");
       return;
     }
     setBusy(true);
     setStatus("");
     try {
-      if (!enabled) {
-        try {
-          await navigator.clipboard.writeText(inquiry.text);
-          setStatus("Draft copied. Nothing was sent.");
-        } catch {
-          setManual(inquiry.text);
-          setStatus("Select and copy the text below. Nothing was sent.");
-        }
-        return;
-      }
       const response = await fetch("/api/collaborate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -56,6 +64,10 @@ export default function InquiryForm({ enabled }: { enabled: boolean }) {
       }
       if (response.status === 400) {
         setStatus("Please check your entries and try again.");
+        return;
+      }
+      if (response.status === 503) {
+        setStatus("Sending is temporarily unavailable. Copy your message before leaving this page.");
         return;
       }
       throw Error();
@@ -90,21 +102,21 @@ export default function InquiryForm({ enabled }: { enabled: boolean }) {
     <form
       key={type + initial}
       method="post"
+      action="/api/collaborate"
       onSubmit={submit}
       onChange={() => {
         setStatus("");
         setManual("");
       }}
-      className="mt-7 rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-7"
+      className="min-w-0 rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-7"
     >
-      {!enabled && (
-        <p className="mb-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">
-          Online submissions are temporarily unavailable. You can prepare and
-          copy a draft here. It stays in your browser until you copy it.
-        </p>
-      )}
+      <h2 className="mb-2 text-xl font-bold text-slate-950">{enabled ? "Send an inquiry" : "Prepare a draft"}</h2>
+      <p className="mb-5 text-sm leading-6 text-slate-700">
+        {enabled ? "The editorial team will use your email address to reply." : "Online submissions are closed for now. You can copy a draft to your device and return later to send it. This page does not save drafts."}
+      </p>
+      <noscript>Enable JavaScript to use this form.</noscript>
       <fieldset
-        disabled={busy}
+        disabled={!ready || busy}
         className="space-y-5 font-semibold text-slate-800"
       >
         <label className="block">
@@ -117,6 +129,7 @@ export default function InquiryForm({ enabled }: { enabled: boolean }) {
             ))}
           </select>
         </label>
+        {enabled && <>
         <div className="grid gap-5 sm:grid-cols-2">
           <label>
             Name
@@ -157,6 +170,7 @@ export default function InquiryForm({ enabled }: { enabled: boolean }) {
           autoComplete="off"
           className="hidden"
         />
+        </>}
         <label className="block">
           What would you like to discuss?
           <textarea
@@ -180,9 +194,9 @@ export default function InquiryForm({ enabled }: { enabled: boolean }) {
         </p>
         <button
           type="submit"
-          className="rounded-lg bg-teal-800 px-6 py-3 text-white hover:bg-teal-900 disabled:opacity-60"
+          className="cursor-pointer rounded-lg bg-teal-800 px-6 py-3 text-white hover:bg-teal-900 disabled:opacity-60"
         >
-          {busy ? "Working…" : enabled ? "Send inquiry" : "Copy draft"}
+          {busy ? "Sending…" : enabled ? "Send inquiry" : "Copy draft"}
         </button>
       </fieldset>
       <p className="mt-3 text-sm text-slate-800" role="status">

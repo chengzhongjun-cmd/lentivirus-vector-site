@@ -1,6 +1,8 @@
 export const topics = [
   ["biotech", "CDMO / biotech"],
   ["supplier", "Supplier / technology provider"],
+  ["sponsorship", "Sponsorship"],
+  ["directory", "CDMO directory update"],
   ["research", "Research / strategic partner"],
   ["toolkit", "Educational toolkit"],
   ["editorial", "Editorial / correction"],
