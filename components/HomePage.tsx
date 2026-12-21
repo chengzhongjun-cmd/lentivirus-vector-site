@@ -70,11 +70,12 @@ export default function HomePage({lang}: {lang: Lang}) {
       expertise: {
         title: "Technical Focus: From Process Development to Manufacturing Readiness",
         items: [
-          ["USP", "Suspension cell culture, transient transfection, harvest strategy, scale-sensitive process variables."],
-          ["DSP", "Clarification, nuclease treatment, chromatography, UF/DF, filtration, and recovery / impurity trade-offs."],
-          ["CMC & PPQ", "Risk-based process characterization, analytical readiness, control strategy, comparability, and validation planning."],
-          ["Tech Transfer", "Knowledge transfer packages, equipment fit, CDMO alignment, gap assessments, and receiving-site readiness."],
-          ["In-Vivo CAR-T", "Targeted-vector considerations, scalable purification, product-quality attributes, and emerging manufacturing challenges."],
+          ["USP", "Suspension cell culture, transient transfection, harvest strategy, scale-sensitive process variables.", "/articles/lvv-upstream-manufacturing"],
+          ["DSP", "Clarification, nuclease treatment, chromatography, UF/DF, filtration, and recovery / impurity trade-offs.", "/articles/lvv-downstream-purification-platforms"],
+          ["Analytical Development", "What do functional titer and potency measurements tell us about lentiviral vector quality? Explore assay variability and the limits of comparisons across studies.", "/articles/beyond-functional-titer"],
+          ["CMC & PPQ", "Risk-based process characterization, analytical readiness, control strategy, comparability, and validation planning.", "/articles/qbd-vs-speed"],
+          ["Tech Transfer", "Knowledge transfer packages, equipment fit, CDMO alignment, gap assessments, and receiving-site readiness.", "/articles/tech-transfer-destroys-car-t-startups"],
+          ["In-Vivo CAR-T", "Targeted-vector considerations, scalable purification, product-quality attributes, and emerging manufacturing challenges.", "/articles/in-vivo-car-t-clinical-results-2026"],
         ],
       },
       gapSteps: [
@@ -292,11 +293,12 @@ export default function HomePage({lang}: {lang: Lang}) {
       expertise: {
         title: "专业技术领域：从工艺开发到生产准备",
         items: [
-          ["上游 USP", "悬浮培养、瞬时转染、收获策略及与规模相关的关键工艺变量。"],
-          ["下游 DSP", "澄清、核酸酶处理、层析、超滤/透析过滤及过滤回收率与杂质控制。"],
-          ["CMC 与 PPQ", "基于风险的工艺表征、分析方法准备度、控制策略、可比性和验证规划。"],
-          ["技术转移", "技术转移包、设备适配、CDMO 协同、差距分析及接收方准备度。"],
-          ["体内 CAR-T", "靶向载体、可放大纯化、产品质量属性及新兴制造挑战。"],
+          ["上游 USP", "悬浮培养、瞬时转染、收获策略及与规模相关的关键工艺变量。", "/articles/lvv-upstream-manufacturing"],
+          ["下游 DSP", "澄清、核酸酶处理、层析、超滤/透析过滤及过滤回收率与杂质控制。", "/articles/lvv-downstream-purification-platforms"],
+          ["分析方法开发", "功能滴度和效价检测能反映慢病毒载体的哪些质量特征？了解检测结果的变异性，以及不同研究之间的数据可比性。", "/articles/beyond-functional-titer"],
+          ["CMC 与 PPQ", "基于风险的工艺表征、分析方法准备度、控制策略、可比性和验证规划。", "/articles/qbd-vs-speed"],
+          ["技术转移", "技术转移包、设备适配、CDMO 协同、差距分析及接收方准备度。", "/articles/tech-transfer-destroys-car-t-startups"],
+          ["体内 CAR-T", "靶向载体、可放大纯化、产品质量属性及新兴制造挑战。", "/articles/in-vivo-car-t-clinical-results-2026"],
         ],
       },
       gapSteps: [
@@ -494,7 +496,7 @@ export default function HomePage({lang}: {lang: Lang}) {
       <div className="min-h-screen bg-slate-50 p-8 text-slate-950">
         <h1 className="mb-4 text-3xl font-bold">Configuration Error</h1>
         <p className="text-lg text-slate-700">
-          One or more article cards are missing a valid link. Each article must include a link starting with "/".
+          One or more article cards are missing a valid link. Each article must include a link starting with &quot;/&quot;.
         </p>
       </div>
     );
@@ -558,11 +560,11 @@ export default function HomePage({lang}: {lang: Lang}) {
         <div className="mx-auto max-w-7xl">
           <h2 className="mb-8 text-3xl font-bold tracking-tight">{t.expertise.title}</h2>
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {t.expertise.items.map(([name, detail], index) => (
-              <div key={name} className="rounded-2xl border bg-white p-6">
+            {t.expertise.items.map(([name, detail, path]) => (
+              <div key={name} className="flex flex-col rounded-2xl border bg-white p-6">
                 <h3 className="mb-3 text-xl font-semibold">{name}</h3>
-                <p className="leading-relaxed text-slate-600">{detail}</p>
-                <a href={localArticle(["/articles/lvv-upstream-manufacturing", "/articles/lvv-downstream-purification-platforms", "/articles/qbd-vs-speed", "/articles/tech-transfer-destroys-car-t-startups", "/articles/in-vivo-car-t-clinical-results-2026"][index])} className="mt-4 inline-block font-semibold text-teal-800 underline">{lang === "en" ? "Read related analysis" : "阅读相关分析"}</a>
+                <p className="grow leading-relaxed text-slate-600">{detail}</p>
+                <a href={localArticle(path)} aria-label={lang === "en" ? `Read related analysis for ${name}` : `阅读${name}相关分析`} className="mt-4 inline-block font-semibold text-teal-800 underline">{lang === "en" ? "Read related analysis" : "阅读相关分析"}</a>
               </div>
             ))}
           </div>
