@@ -5,7 +5,10 @@ import { topics, resources, parseInquiry } from "@/lib/inquiry";
 
 const subscribe = () => () => {};
 
-export default function InquiryForm({ enabled }: { enabled: boolean }) {
+export default function InquiryForm({ enabled: resendEnabled }: { enabled: boolean }) {
+  // Only the public browser form identifier belongs here.
+  const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim();
+  const enabled = Boolean(accessKey) || resendEnabled;
   const ready = useSyncExternalStore(subscribe, () => true, () => false);
   const params = useSearchParams();
   const type =
@@ -41,28 +44,40 @@ export default function InquiryForm({ enabled }: { enabled: boolean }) {
       }
       return;
     }
-    if (!parseInquiry(data)) {
+    const inquiry = parseInquiry(data);
+    if (!inquiry) {
       setStatus("Check your name, email address and message, then try again.");
       return;
     }
     setBusy(true);
     setStatus("");
     try {
-      const response = await fetch("/api/collaborate", {
+      const endpoint = accessKey ? "https://api.web3forms.com/submit" : "/api/collaborate";
+      const payload = accessKey ? {
+        access_key: accessKey,
+        subject: inquiry.subject,
+        name: String(data.name).trim(),
+        email: inquiry.email,
+        organization: String(data.org ?? "").trim(),
+        message: String(data.message).trim(),
+        botcheck: Boolean(data.website),
+      } : data;
+      const response = await fetch(endpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload),
         signal: AbortSignal.timeout(15000),
       });
-      if (response.ok && (await response.json()).ok === true) {
+      const result = response.ok ? await response.json() : null;
+      if (accessKey ? result?.success === true : result?.ok === true) {
         setSent(true);
         return;
       }
       if (response.status === 429) {
-        setStatus("Too many attempts. Wait one minute and try again.");
+        setStatus("Too many attempts. Please try again later.");
         return;
       }
-      if (response.status === 400) {
+      if (!accessKey && response.status === 400) {
         setStatus("Please check your entries and try again.");
         return;
       }
@@ -186,7 +201,7 @@ export default function InquiryForm({ enabled }: { enabled: boolean }) {
         <p className="text-sm font-normal leading-6 text-slate-600">
           Please omit confidential, proprietary and patient information.{" "}
           {enabled
-            ? "Your message goes to the editorial team via Resend. This does not subscribe you to the newsletter. "
+            ? `Your message goes to the editorial team via ${accessKey ? "Web3Forms" : "Resend"}. This does not subscribe you to the newsletter. `
             : ""}
           <a href="/privacy" className="text-teal-800 underline">
             Privacy notice
