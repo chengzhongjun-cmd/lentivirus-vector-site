@@ -85,6 +85,7 @@ export default function HomePage({lang}: {lang: Lang}) {
         "AI-CMC Documentation Workflow Template",
       ],
       insights: [
+        {"title":"Anito-cel vs. Carvykti: FDA Approval, Clinical Evidence and Sales Outlook","tag":"Clinical Intelligence","link":"/articles/anito-cel-vs-carvykti","status":"live","readTime":"4 min read","publishedAt":"2026-12-22","summary":"What supported FDA accelerated approval of Zenddmya? Compare the myeloma trials, neurological safety signals and treatment volumes behind a $2–4 billion annual sales scenario."},
         {"title":"Lentiviral Vector Manufacturing: A Comprehensive Guide for Cell and Gene Therapy Professionals","tag":"Manufacturing Intelligence","link":"/articles/lentiviral-vector-manufacturing","status":"live","readTime":"8 min read","publishedAt":"2026-12-20","summary":"Explore lentiviral vector manufacturing, CMC strategy, regulatory expectations, manufacturing costs and the emerging in vivo CAR-T landscape."},
         {"title":"Lentiviral Vector Downstream Purification: From Conventional Capture to Next-Generation Platforms","tag":"LVV Manufacturing · DSP","link":"/articles/lvv-downstream-purification-platforms","status":"live","readTime":"16 min read","publishedAt":"2026-12-20","summary":"An evidence-based comparison of conventional and emerging LVV purification platforms, functional recovery, impurity clearance and in vivo CAR-T quality considerations."},
         {
@@ -198,6 +199,7 @@ export default function HomePage({lang}: {lang: Lang}) {
         "AI-CMC 文件工作流模板",
       ],
       insights: [
+        {"title":"Anito-cel 与 Carvykti：FDA 批准依据、临床证据与销售前景（中文摘要）","tag":"临床洞察","link":"/articles/anito-cel-vs-carvykti","status":"live","readTime":"1 分钟阅读","publishedAt":"2026-12-22","summary":"两款 BCMA CAR-T 的适应证、缓解深度和神经系统安全性有何差异？从治疗人数看年销售额达到 20 亿至 40 亿美元的条件。"},
         {"title":"慢病毒载体制造：细胞与基因治疗专业人士综合指南（中文摘要）","tag":"制造洞察","link":"/articles/lentiviral-vector-manufacturing","status":"live","readTime":"1 分钟阅读","publishedAt":"2026-12-20","summary":"慢病毒载体制造关系到临床供应、产品质量和商业化成本。本文比较体外与体内 CAR-T 的供应模式，分析自建产能与委托生产的取舍，并讨论技术转移、监管要求以及人工智能在知识管理中的作用。评估制造能力时，应结合数据来源、产品开发阶段与长期供应表现，谨慎解读单项指标。"},
         {"title":"慢病毒载体下游纯化：从传统捕获到新一代纯化平台（中文摘要）","tag":"LVV 制造 · DSP","link":"/articles/lvv-downstream-purification-platforms","status":"live","readTime":"1 分钟阅读","publishedAt":"2026-12-20","summary":"比较传统与新一代慢病毒载体下游纯化技术、功能回收、杂质清除以及体内 CAR-T 的载体质量要求。"},
         {
