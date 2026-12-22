@@ -1,0 +1,78 @@
+.report {
+  max-width: 66rem;
+  margin: auto;
+  padding: clamp(2rem,5vw,4rem) clamp(1rem,4vw,2rem);
+  color: #102338;
+  --teal: #05695f;
+}
+.kicker, .contents strong, .outlook strong {
+  font: 700 .75rem/1.5 Arial,sans-serif;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+.kicker { display:flex; flex-wrap:wrap; gap:.5rem 1rem; align-items:center }
+.kicker span { font-weight:500; color:#495d71; border-left:1px solid #bacbd3; padding-left:1rem }
+.report h1 {
+  font: 700 clamp(2.1rem,5.9vw,4rem)/1.09 Georgia,serif;
+  letter-spacing:-.043em;
+  margin:1.1rem 0;
+  text-wrap:balance;
+}
+.report h1 span {
+  display:block;
+  font: 500 clamp(1.2rem,3.1vw,2rem)/1.25 Arial,sans-serif;
+  color:#40556a;
+  letter-spacing:-.025em;
+  margin-top:.65rem;
+}
+.byline { display:flex; flex-wrap:wrap; gap:.4rem 1.25rem; font-size:.875rem; color:#506377; align-items:center }
+.byline span { font-weight:600 }
+.byline a, .body a { color:var(--teal); text-decoration:underline; text-underline-offset:.18em; text-decoration-thickness:1px }
+.byline a:hover, .body a:hover { color:#003e39; text-decoration-thickness:2px }
+.lead { margin:1.75rem 0 2rem; border-left:3px solid #0c9386; padding-left:1.15rem; max-width:53rem; font: 400 clamp(1.15rem,2.2vw,1.38rem)/1.55 Georgia,serif; color:#253c52 }
+.layout { border-top:1px solid #ccd9df; padding-top:2rem; display:grid; gap:2rem; grid-template-columns:minmax(0,1fr); align-items:start }
+.contents { display:grid; gap:.75rem; grid-template-columns:repeat(2,minmax(0,1fr)); font-size:.88rem; line-height:1.4 }
+.contents strong { grid-column:1/-1 }
+.contents a { display:flex; gap:.55rem; color:#344d64 }
+.contents a:hover { text-decoration:underline }
+.contents span, .body h2 span { color:var(--teal); font:600 .8rem/1.6 Arial,sans-serif; font-variant-numeric:tabular-nums }
+.body { font-size:clamp(1.04rem,1.7vw,1.125rem); line-height:1.76; color:#273e52 }
+.body h2 { display:flex; gap:.8rem; color:#102338; font-size:clamp(1.45rem,3vw,1.9rem); font-weight:700; line-height:1.22; letter-spacing:-.03em; text-wrap:balance }
+.body h2 span { border-top:2px solid #138b80; padding-top:.17rem; margin-top:.15rem; letter-spacing:.04em }
+.body h2:not(:first-child) { border-top:1px solid #d6e0e5; margin-top:2.6rem; padding-top:2.2rem }
+.body p { margin-top:1.1em }
+.body strong { color:#102338 }
+.data { margin:1.65rem 0; border:1px solid #c9d9de; border-radius:.7rem; overflow:hidden }
+.data table { width:100%; table-layout:fixed; border-collapse:collapse; font-size:clamp(.81rem,1.6vw,1rem); line-height:1.45; font-variant-numeric:tabular-nums }
+.data caption { text-align:left; padding:.95rem 1rem; background:#102b40; color:white; font-weight:600; font-size:1rem }
+.data td, .data th { padding:.85rem .9rem; text-align:right; vertical-align:middle; overflow-wrap:break-word }
+.data th:first-child { width:43%; text-align:left }
+.data thead { background:#def2ef; color:#0b5854 }
+.data tbody th { font-weight:500 }
+.data tbody tr { border-top:1px solid #d7e2e7 }
+.data tbody tr:nth-child(even) { background:#f3f8fa }
+.data tbody td { font-weight:600; color:#132f48 }
+.note { background:#f1f6f8; padding:1rem 1.15rem; border-left:3px solid #7090a5; font-size:.94em }
+.outlook { padding:1.35rem; border-radius:.7rem; background:#e9f7f4 }
+.body .outlook strong { display:block; margin-bottom:.45rem; color:var(--teal) }
+@media(min-width:900px){
+  .layout { grid-template-columns:12.5rem minmax(0,1fr); gap:3rem }
+  .contents { position:sticky; top:8rem; grid-template-columns:1fr; gap:1.1rem; padding-top:.35rem }
+}
+@media(max-width:550px){
+  .data td,.data th { padding:.7rem .32rem }
+  .data th:first-child { width:39%; padding-left:.55rem }
+  .data caption { font-size:.92rem; padding:.8rem }
+  .byline span { width:100% }
+  .contents { font-size:.82rem }
+  .contents a { gap:.3rem }
+  .kicker { font-size:.67rem; letter-spacing:.06em; gap:.6rem }
+  .kicker span { padding-left:.6rem }
+}
+@media print {
+  .layout { display:block }
+  .data, .note, .outlook { break-inside:avoid }
+  .data caption { color:#102338 }
+  .body h2 { break-after:avoid }
+}
