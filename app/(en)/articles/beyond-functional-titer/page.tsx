@@ -1,10 +1,11 @@
+import { localizedUrls } from "@/lib/seo";
 import { ArticleIntro, ArticleEnd } from "@/components/ArticleExtras";
 import Link from "next/link";
 
 export const metadata = {
  title: "Beyond Functional Titer: Linking Targeted LVV Quality to Tissue-Level Pharmacodynamics and Clinical Outcomes",
  description: "A scientific perspective connecting targeted lentiviral vector quality, cellular pharmacology, tissue response and clinical outcomes.",
- alternates: {canonical: "https://lentivirusvector.com/articles/beyond-functional-titer"},
+ alternates: localizedUrls("/articles/beyond-functional-titer"),
 };
 
 const references = [

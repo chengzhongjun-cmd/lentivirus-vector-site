@@ -1,3 +1,4 @@
+import { localizedUrls } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArticleIntro, ArticleEnd } from "@/components/ArticleExtras";
@@ -8,8 +9,8 @@ const description = "An evidence-based comparison of lentiviral vector purificat
 export const metadata: Metadata = {
   title, description,
   authors: [{ name: "LentivirusVector.com Editorial Team" }],
-  alternates: { canonical: "https://lentivirusvector.com/articles/lvv-downstream-purification-platforms", languages: { en: "https://lentivirusvector.com/articles/lvv-downstream-purification-platforms", "zh-CN": "https://lentivirusvector.com/zh/articles/lvv-downstream-purification-platforms" } },
-  openGraph: { type: "article", title, description, publishedTime: "2026-12-20", url: "https://lentivirusvector.com/articles/lvv-downstream-purification-platforms" },
+  alternates: localizedUrls("/articles/lvv-downstream-purification-platforms"),
+  openGraph: { type: "article", title, description, publishedTime: "2026-12-20", url: "/articles/lvv-downstream-purification-platforms" },
 };
 
 export default function ArticlePage() {

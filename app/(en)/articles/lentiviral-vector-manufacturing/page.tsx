@@ -1,3 +1,4 @@
+import { localizedUrls } from "@/lib/seo";
 import Link from "next/link";
 import { findArticle } from "@/lib/editorial";
 
@@ -7,7 +8,7 @@ const url = "/articles/" + slug;
 export const metadata = {
   title: "Lentiviral Vector Manufacturing: A Comprehensive Guide",
   description: article.summary,
-  alternates: { canonical: url },
+  alternates: localizedUrls(url),
   openGraph: {
     type: "article",
     title: article.title,

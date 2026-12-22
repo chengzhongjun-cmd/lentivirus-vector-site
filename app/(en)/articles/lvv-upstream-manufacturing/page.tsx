@@ -1,3 +1,4 @@
+import { localizedUrls } from "@/lib/seo";
 import { ArticleIntro, ArticleEnd } from "@/components/ArticleExtras";
 import Link from "next/link";
 
@@ -5,7 +6,7 @@ const title = "Beyond Functional Titer: The Evolution of Lentiviral Vector Upstr
 export const metadata = {
   title,
   description: "A literature-based scientific perspective on LVV upstream manufacturing, stable producer cell platforms, process intensification and quality considerations for in vivo CAR-T.",
-  alternates: { canonical: "https://lentivirusvector.com/articles/lvv-upstream-manufacturing" },
+  alternates: localizedUrls("/articles/lvv-upstream-manufacturing"),
 };
 
 const references = [

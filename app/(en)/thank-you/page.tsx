@@ -1,3 +1,5 @@
+export const metadata = { robots: { index: false, follow: true } };
+
 export default function ThankYouPage() {
     return (
       <main className="flex min-h-screen items-center justify-center bg-slate-950 px-6 text-white">

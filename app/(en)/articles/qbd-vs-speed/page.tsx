@@ -1,6 +1,7 @@
+import { localizedUrls } from "@/lib/seo";
 import { ArticleIntro, ArticleEnd } from "@/components/ArticleExtras";
 export const metadata = {
-    alternates: {canonical: "/articles/qbd-vs-speed"},
+    alternates: localizedUrls("/articles/qbd-vs-speed"),
     title: "QbD vs. Speed: Finding the Phase I/II CMC Sweet Spot",
     description:
       "A decision-focused analysis of QbD, speed-to-clinic, CMC strategy, CAR-T manufacturing, lentiviral vector manufacturing, and Phase I/II CGT industrialization.",

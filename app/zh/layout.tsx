@@ -1,8 +1,9 @@
+import { SITE } from "@/lib/editorial";
 import type { Metadata } from "next";
 import PublicationChrome from "@/components/PublicationChrome";
 import "../globals.css";
 export const metadata: Metadata = {
-  metadataBase: new URL("https://lentivirusvector.com"),
+  metadataBase: new URL(SITE),
   title: "慢病毒载体 | 体内 CAR-T 与 CMC | LentivirusVector.com",
   description: "慢病毒载体制造、技术转移、CMC 与体内 CAR-T 的独立技术分析。",
 };

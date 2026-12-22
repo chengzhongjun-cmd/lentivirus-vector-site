@@ -1,10 +1,11 @@
+import { localizedUrls } from "@/lib/seo";
 import { ArticleIntro, ArticleEnd } from "@/components/ArticleExtras";
 import Link from "next/link";
 
 export const metadata = {
   title: "In Vivo CAR-T Clinical Results 2026: CD19/CD20 vs BCMA",
   description: "Clinical results from Legend, CARsgen, Kelonia and EsoBiotec, including vector dose, response durability, safety and lentiviral vector CMC implications.",
-  alternates: { canonical: "https://lentivirusvector.com/articles/in-vivo-car-t-clinical-results-2026" },
+  alternates: localizedUrls("/articles/in-vivo-car-t-clinical-results-2026"),
 };
 
 const cohorts = [

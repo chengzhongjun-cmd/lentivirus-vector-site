@@ -1,10 +1,19 @@
-import type {MetadataRoute} from "next";
-import {SITE,articles} from "@/lib/editorial";
-export default function sitemap():MetadataRoute.Sitemap {
- return [
- {url:SITE,alternates:{languages:{en:SITE,"zh-CN":SITE+"/zh"}}},
- {url:SITE+"/zh",alternates:{languages:{en:SITE,"zh-CN":SITE+"/zh"}}},
- ...["about","collaborate","tracker","directory/lentiviral-vector-cdmo","privacy","terms"].map(path=>({url:SITE+"/"+path})),
- ...articles.flatMap(a=>[{url:SITE+"/articles/"+a.slug,lastModified:a.date??undefined},{url:SITE+"/zh/articles/"+a.slug}]),
- ];
+import type { MetadataRoute } from "next";
+import { SITE, articles } from "@/lib/editorial";
+import { localizedUrls } from "@/lib/seo";
+
+function bilingual(path = "", date?: string | null) {
+  const { languages } = localizedUrls(path);
+  return [languages.en, languages["zh-CN"]].map(url => ({
+    url, alternates: { languages }, lastModified: url === languages.en ? date ?? undefined : undefined,
+  }));
+}
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  return [
+    ...bilingual(),
+    ...["about", "collaborate", "tracker", "directory/lentiviral-vector-cdmo", "privacy", "terms"]
+      .map(path => ({ url: SITE + "/" + path })),
+    ...articles.flatMap(article => bilingual("/articles/" + article.slug, article.date)),
+  ];
 }

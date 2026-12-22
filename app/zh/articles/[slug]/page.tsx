@@ -1,9 +1,10 @@
+import { localizedUrls } from "@/lib/seo";
 import {notFound} from "next/navigation";
 import {articles,findArticle} from "@/lib/editorial";
 export function generateStaticParams(){return articles.map(a=>({slug:a.slug}));}
 export async function generateMetadata({params}:{params:Promise<{slug:string}>}){
  const a=findArticle((await params).slug); if(!a)return {};
- return {title:a.zhTitle+" | 中文摘要",description:a.zhSummary,alternates:{canonical:"/zh/articles/"+a.slug}};
+ return {title:a.zhTitle+" | 中文摘要",description:a.zhSummary,alternates:localizedUrls("/articles/"+a.slug,true)};
 }
 export default async function Page({params}:{params:Promise<{slug:string}>}){
  const a=findArticle((await params).slug);if(!a)notFound();
