@@ -1,5 +1,25 @@
 [
   {
+    "program": "JY231",
+    "sponsor": "Shenzhen Genocury (study support)",
+    "target": "CD19",
+    "disease": "Large B-cell lymphoma",
+    "trial": "NCT06689917; NCT06890065",
+    "phase": "Exploratory pooled analysis of three patients with relapsed or refractory diffuse large B-cell lymphoma (DLBCL) from two trials. Investigators did not prespecify the analysis.",
+    "platform": "Lentiviral vector",
+    "date": "2026-12-22",
+    "cutoff": "2026-10-31",
+    "evidence": "Peer-reviewed",
+    "source": "https://link.springer.com/article/10.1186/s13045-026-01883-7",
+    "n": 3,
+    "dose": "2 × 10⁹ TU (single infusion)",
+    "response": "Month 1 complete metabolic response 3/3 (95% CI 29–100%) · 2 later relapses",
+    "durability": "One patient remained in remission without further lymphoma treatment at cutoff (16.5 months of follow-up, last assessment at month 12). One relapsed at month 6 and died of progressive disease at month 9. The third relapsed at month 3 and achieved a second remission after other therapies. That second remission is excluded from the JY231 outcome.",
+    "safety": "All three had grade 1 CRS and grade 3 or higher hematologic events. One had transient grade 4 hypokalemia. No ICANS or dose-limiting toxicity was reported in this small cohort.",
+    "history": "",
+    "otherSource": ""
+  },
+  {
     "program": "IASO208",
     "sponsor": "IASO Bio",
     "target": "CD20",

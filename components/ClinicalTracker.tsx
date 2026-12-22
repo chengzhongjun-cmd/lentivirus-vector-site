@@ -15,7 +15,7 @@ function download(data: Study[]) {
   link.href = URL.createObjectURL(
     new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" }),
   );
-  link.download = "in-vivo-car-t-studies-2026-12-20.csv";
+  link.download = "in-vivo-car-t-reports-2026-12-22.csv";
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 }
@@ -35,7 +35,7 @@ export default function Tracker() {
     .filter(
       (r) =>
         options.every((k) => !filters[k] || filters[k] === r[k]) &&
-        [r.program, r.sponsor, r.trial, r.platform, r.target]
+        [r.program, r.sponsor, r.trial, r.platform, r.target, r.disease, r.phase]
           .join(" ")
           .toLowerCase()
           .includes(query.trim().toLowerCase()),
@@ -104,7 +104,7 @@ export default function Tracker() {
         <div className="mt-4 flex flex-wrap items-center gap-4">
           <span aria-live="polite" className="font-semibold">
             {count} {count === 1 ? "program" : "programs"} · {data.length}{" "}
-            {data.length === 1 ? "study" : "studies"}
+            {data.length === 1 ? "report" : "reports"}
           </span>
           <button
             className="underline"
@@ -181,7 +181,7 @@ export default function Tracker() {
           <div className="border-t border-slate-200 bg-slate-50 p-5 leading-6">
             <dl className="grid gap-4 sm:grid-cols-2">
               {Object.entries({
-                "Trial ID": r.trial,
+                "Trial registration": r.trial,
                 "Data cutoff": r.cutoff,
                 "Study and platform": r.phase + " · " + r.platform,
                 "Reported dose": r.dose,
@@ -207,15 +207,15 @@ export default function Tracker() {
                   {r.history ? "Earlier abstract" : "Platform coverage"} ↗
                 </a>
               )}
-              {r.trial.startsWith("NCT") && (
-                <a
-                  href={"https://clinicaltrials.gov/study/" + r.trial}
+              {r.trial.split("; ").filter(id => /^NCT\d{8}$/.test(id)).map(id => (
+                <a key={id}
+                  href={"https://clinicaltrials.gov/study/" + id}
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Trial registry ↗
+                  {id} ↗
                 </a>
-              )}
+              ))}
             </div>
           </div>
         </details>

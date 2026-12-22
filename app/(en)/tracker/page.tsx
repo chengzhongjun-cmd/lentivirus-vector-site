@@ -12,8 +12,9 @@ export default function Page() {
         In vivo CAR-T clinical & platform tracker
       </h1>
       <p className="mt-4 max-w-3xl text-lg text-slate-600">
-        Reviewed December 20, 2026 · Selected human studies in relapsed or
-        refractory lymphoma and multiple myeloma. Each row represents one study.
+        Reviewed December 22, 2026 · Selected human studies in relapsed or
+        refractory lymphoma and multiple myeloma. Each row represents a report.
+        The JY231 report pools three patients from two trials and counts them once.
         Expand a program for safety, follow-up and earlier reports.
       </p>
       <Tracker />
