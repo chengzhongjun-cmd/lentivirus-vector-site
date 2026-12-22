@@ -36,7 +36,7 @@ export default function PublicationChrome({ lang, children }: { lang: "en" | "zh
       <div className="mx-auto grid max-w-7xl gap-8 px-6 py-12 md:grid-cols-2">
         <div><p className="text-lg font-bold text-white">LentivirusVector.com</p><p className="mt-3 max-w-lg text-sm leading-6">{zh ? "独立技术出版平台，专注慢病毒载体、体内 CAR-T 与细胞基因治疗产业化。" : "Independent editorial publication on lentiviral vectors, in vivo CAR-T and CGT industrialization."}</p><p className="mt-5 text-sm">© {new Date().getFullYear()} LentivirusVector.com</p></div>
         <nav aria-label={zh ? "页脚导航" : "Footer navigation"} className="flex flex-wrap content-start gap-x-6 gap-y-4 text-sm">
-          {[[ "/about",zh?"关于与编辑政策":"About & editorial policy"],["/collaborate",zh?"合作与联系":"Collaboration & contact"],["/privacy",zh?"隐私（英文）":"Privacy"],["/terms",zh?"使用条款（英文）":"Terms"],[home+"#newsletter",zh?"订阅":"Newsletter"],["/rss.xml","RSS"]].map(([href,label])=><a className="hover:underline" key={href} href={href}>{label}</a>)}
+          {[[ "/about",zh?"关于与编辑政策":"About & editorial policy"],["/collaborate",zh?"合作与联系":"Collaboration & contact"],["/privacy",zh?"隐私（英文）":"Privacy"],["/terms",zh?"使用条款（英文）":"Terms"],[home+"#newsletter",zh?"订阅":"Newsletter"],["/outcomes",zh?"生存率与 CAR-T 研究（英文）":"Cancer survival & CAR-T outcomes"],["/rss.xml","RSS"]].map(([href,label])=><a className="hover:underline" key={href} href={href}>{label}</a>)}
           <AnalyticsConsent zh={zh} />
         </nav>
       </div>

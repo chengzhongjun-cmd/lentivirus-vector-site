@@ -16,6 +16,7 @@ export default function Page() {
         refractory lymphoma and multiple myeloma. Each row represents one study.
         Expand a program for safety, follow-up and earlier reports.
       </p>
+      <a href="/outcomes" className="mt-4 inline-block font-semibold text-teal-800 underline">Explore U.S. cancer survival and CAR-T trial outcomes →</a>
       <Tracker />
       <p className="mt-6 text-sm text-slate-600">
         The editorial team reviewed journal reports, ASH abstracts, sponsor

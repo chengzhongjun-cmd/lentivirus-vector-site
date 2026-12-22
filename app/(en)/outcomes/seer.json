@@ -1,0 +1,172 @@
+[
+  {
+    "id": "mulmy",
+    "name": "Multiple myeloma",
+    "rate": 63.7,
+    "history": [
+      26.11,
+      34,
+      62.44
+    ]
+  },
+  {
+    "id": "thyro",
+    "name": "Thyroid",
+    "rate": 98.3,
+    "history": [
+      92.95,
+      95.78,
+      98.65
+    ]
+  },
+  {
+    "id": "prost",
+    "name": "Prostate",
+    "rate": 98.2,
+    "history": [
+      67.68,
+      95.71,
+      97.27
+    ]
+  },
+  {
+    "id": "melan",
+    "name": "Skin melanoma",
+    "rate": 94.7,
+    "history": [
+      82.34,
+      90.32,
+      96.67
+    ]
+  },
+  {
+    "id": "breast",
+    "name": "Female breast",
+    "rate": 91.9,
+    "history": [
+      76.16,
+      87.32,
+      92.94
+    ]
+  },
+  {
+    "id": "nhl",
+    "name": "Non-Hodgkin Lymphoma",
+    "rate": 74.3,
+    "history": [
+      46.64,
+      52.94,
+      78.4
+    ]
+  },
+  {
+    "id": "colorect",
+    "name": "Colorectal",
+    "rate": 65.4,
+    "history": [
+      49.41,
+      60.49,
+      68.35
+    ]
+  },
+  {
+    "id": "lungb",
+    "name": "Lung and bronchus",
+    "rate": 29.5,
+    "history": [
+      11.74,
+      14.36,
+      25.5
+    ]
+  },
+  {
+    "id": "pancreas",
+    "name": "Pancreatic",
+    "rate": 13.7,
+    "history": [
+      3.18,
+      3.6,
+      11.84
+    ]
+  },
+  {
+    "id": "all",
+    "name": "All cancers",
+    "rate": 70.5,
+    "history": [
+      49.85,
+      62.17,
+      71.65
+    ]
+  },
+  {
+    "id": "hodg",
+    "name": "Hodgkin Lymphoma",
+    "rate": 89.3,
+    "history": [
+      70.46,
+      82.47,
+      89.69
+    ]
+  },
+  {
+    "id": "leuks",
+    "name": "Leukemia",
+    "rate": 68.6,
+    "history": [
+      33.3,
+      49.38,
+      71.87
+    ]
+  },
+  {
+    "id": "livibd",
+    "name": "Liver and Intrahepatic Bile Duct",
+    "rate": 21.9,
+    "history": [
+      2.63,
+      6,
+      27.34
+    ]
+  },
+  {
+    "id": "ovary",
+    "name": "Ovarian",
+    "rate": 52,
+    "history": [
+      34.22,
+      42.13,
+      51.79
+    ]
+  },
+  {
+    "id": "stomach",
+    "name": "Stomach",
+    "rate": 39.8,
+    "history": [
+      15.1,
+      21.45,
+      33.96
+    ]
+  },
+  {
+    "id": "kidrp",
+    "name": "Kidney and Renal Pelvis",
+    "rate": 79.2,
+    "history": [
+      54.61,
+      61.03,
+      78.56
+    ]
+  },
+  {
+    "id": "brain",
+    "name": "Brain and Other Nervous System",
+    "rate": 32.9,
+    "history": [
+      23.51,
+      32.91,
+      35.71
+    ]
+  }
+]
