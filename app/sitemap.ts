@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...bilingual(),
     ...[root, ...terms.map(t => root + "/" + t.slug)].map(path => ({url: SITE + path, lastModified: reviewed})),
-    ...["about", "collaborate", "tracker", "directory/lentiviral-vector-cdmo", "privacy", "terms"]
+    ...["about", "collaborate", "tools", "tools/lvv-cogs-calculator", "tracker", "directory/lentiviral-vector-cdmo", "privacy", "terms"]
       .map(path => ({ url: SITE + "/" + path })),
     ...articles.flatMap(article => bilingual("/articles/" + article.slug, article.date)),
   ];
