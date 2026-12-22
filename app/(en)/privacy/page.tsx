@@ -17,15 +17,16 @@ export default function Page() {
         .
       </p>
       <p>
-        When you select “Send inquiry”, our server forwards your contact
-        details, inquiry type and message to the editorial inbox through{" "}
-        <a className="underline" href="https://resend.com/legal/privacy-policy">
-          Resend
-        </a>
-        . The email service and receiving mailbox process the message. The site
-        does not save it in a separate submissions database or subscribe you to
-        the newsletter. We use temporary request counters to limit spam. “Copy
-        draft” only copies text on your device. Please omit confidential,
+        The form identifies the delivery service before you send an inquiry.
+        Your browser sends your contact details, inquiry type and message directly to{" "}
+        <a className="underline" href="https://web3forms.com/privacy">Web3Forms</a>
+        {" "}when that service is shown. If the form shows{" "}
+        <a className="underline" href="https://resend.com/legal/privacy-policy">Resend</a>,
+        our server forwards the inquiry through Resend and uses temporary request
+        counters to limit spam. The delivery service and our receiving mailbox
+        process the message. The website keeps no separate submissions database.
+        Sending an inquiry does not subscribe you to the newsletter.
+        “Copy draft” only copies text on your device. Please omit confidential,
         sensitive and patient information.
       </p>
       <h2 className="text-2xl font-semibold">Optional website analytics</h2>
