@@ -11,6 +11,16 @@ const descriptions: Record<string, string> = {...data.definitions, All: "Include
 const states = [...new Set(data.records.flatMap(r => r.states))].sort();
 const rows = [...data.records].sort((a,b) => a.organization.localeCompare(b.organization, "en"));
 
+// Keep the first cited page per website in each listing. Export all citations.
+function websiteLinks(sources: string[]) {
+  const links = new Map<string, string>();
+  for (const url of sources) {
+    const host = new URL(url).hostname.replace(/^www\./, "");
+    if (!links.has(host)) links.set(host, url);
+  }
+  return Array.from(links);
+}
+
 function download(records: typeof rows) {
   const values = [
     ["Reviewed","Group","Organization","Location","States","Related names","Support","Evidence","Source 1","Source 2","Source 3"],
@@ -51,6 +61,7 @@ export default function Directory() {
       <button className="cursor-pointer rounded-lg bg-slate-900 px-4 py-3 text-white disabled:opacity-40" disabled={!visible.length} onClick={()=>download(visible)}>Export results (CSV)</button>
     </div>
     <p className="my-4 text-sm font-semibold" aria-live="polite">{visible.length} of {rows.length} records{!visible.length && " · Try All records or reset filters."}</p>
+    <p className="mb-4 text-sm text-slate-600">Each listing shows one link per website. The CSV includes all source pages.</p>
     <div className="divide-y divide-slate-200 border-y border-slate-200">
       {visible.map(r=><article key={r.organization} className="grid gap-4 py-6 md:grid-cols-[3fr_5fr_2fr]">
         <div><h2 className="text-lg font-bold">{r.organization}</h2>
@@ -61,7 +72,9 @@ export default function Directory() {
           <p className="mt-2 leading-6 text-slate-700">{r.evidence}</p>
         </div>
         <div className="flex flex-col gap-2 text-sm">
-          {r.sources.map((url,i)=><a key={url} className="break-words text-teal-800 underline underline-offset-4" href={url} target="_blank" rel="noopener noreferrer">{i+1}. {new URL(url).hostname.replace(/^www\./,"")} ↗</a>)}
+          {websiteLinks(r.sources).map(([host,url]) =>
+            <a key={host} className="break-words text-teal-800 underline underline-offset-4" href={url} target="_blank" rel="noopener noreferrer">{host} ↗</a>
+          )}
         </div>
       </article>)}
     </div>
