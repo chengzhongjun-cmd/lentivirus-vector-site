@@ -349,6 +349,10 @@ export default function HomePage({lang}: {lang: Lang}) {
               </div>
             ))}
           </div>
+          <a className="mt-7 block rounded-xl border border-teal-200 bg-teal-50 px-6 py-5 text-teal-950 hover:border-teal-700" href="/glossary">
+            <span className="text-xl font-bold">{lang === "en" ? "Lentiviral vector technical glossary" : "慢病毒载体技术术语表"} →</span>
+            <span className="mt-1 block">{lang === "en" ? "Look up LVV, VCN, functional titer and other terms in English or Chinese." : "用中文或英文检索术语和缩写，查看英文释义与监管参考资料。"}</span>
+          </a>
         </div>
       </section>
 

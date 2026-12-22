@@ -11,6 +11,7 @@ export default function PublicationChrome({ lang, children }: { lang: "en" | "zh
   const links = [
     [home + "#blog", zh ? "文章" : "Articles"],
     [home + "#expertise", zh ? "技术领域" : "Technical focus"],
+    ["/glossary", zh ? "技术术语表" : "Glossary"],
     [home + "#toolbox", zh ? "工具箱" : "Toolbox"],
     ["/tracker", zh ? "临床追踪（英文）" : "Clinical tracker"],
     ["/directory/lentiviral-vector-cdmo", zh ? "CDMO目录（英文）" : "CDMO directory"],

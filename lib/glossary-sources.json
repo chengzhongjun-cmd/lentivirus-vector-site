@@ -1,0 +1,34 @@
+{
+  "cmc": {
+    "title": "FDA · CMC information for human gene therapy INDs",
+    "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/chemistry-manufacturing-and-control-cmc-information-human-gene-therapy-investigational-new-drug"
+  },
+  "car": {
+    "title": "FDA · Considerations for CAR T cell products",
+    "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/considerations-development-chimeric-antigen-receptor-car-t-cell-products"
+  },
+  "rcl": {
+    "title": "FDA · Replication-competent retrovirus testing",
+    "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/testing-retroviral-vector-based-human-gene-therapy-products-replication-competent-retrovirus-during"
+  },
+  "ltfu": {
+    "title": "FDA · Long-term follow-up after gene therapy",
+    "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/long-term-follow-after-administration-human-gene-therapy-products"
+  },
+  "potency": {
+    "title": "FDA · Potency assurance for cellular and gene therapy products",
+    "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/potency-assurance-cellular-and-gene-therapy-products-guidance-industry"
+  },
+  "compare": {
+    "title": "ICH Q5E · Comparability of biological products",
+    "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q5e-comparability-biotechnologicalbiological-products-subject-changes-their-manufacturing-process"
+  },
+  "quality": {
+    "title": "ICH Q8(R2) · Pharmaceutical development",
+    "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q8r2-pharmaceutical-development"
+  },
+  "lvv": {
+    "title": "EMA · Development and manufacture of lentiviral vectors",
+    "url": "https://www.ema.europa.eu/en/scientific-guidelines/development-manufacture-lentiviral-vectors"
+  }
+}

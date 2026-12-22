@@ -1,3 +1,4 @@
+import { terms, root, reviewed } from "@/lib/glossary";
 import type { MetadataRoute } from "next";
 import { SITE, articles } from "@/lib/editorial";
 import { localizedUrls } from "@/lib/seo";
@@ -12,6 +13,7 @@ function bilingual(path = "", date?: string | null) {
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...bilingual(),
+    ...[root, ...terms.map(t => root + "/" + t.slug)].map(path => ({url: SITE + path, lastModified: reviewed})),
     ...["about", "collaborate", "tracker", "directory/lentiviral-vector-cdmo", "privacy", "terms"]
       .map(path => ({ url: SITE + "/" + path })),
     ...articles.flatMap(article => bilingual("/articles/" + article.slug, article.date)),
