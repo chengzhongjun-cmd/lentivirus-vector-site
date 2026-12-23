@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title:"LVV Manufacturing Tools & Calculators | LentivirusVector.com",
-  description:"Interactive lentiviral vector manufacturing cost calculators, technical checklists and resources for CGT CMC professionals.",
+  description:"Interactive lentiviral vector manufacturing cost calculators, CDMO selection scorecards, technical checklists and resources for CGT CMC professionals.",
   alternates:{canonical:"/tools"},
 };
 
@@ -17,6 +17,12 @@ export default function Page() {
         <h2 className="mt-3 text-2xl font-bold text-slate-950">LVV COGS calculator</h2>
         <p className="mt-3 leading-7 text-slate-700">Estimate risk-adjusted cost per dose and cost per billion TU from your harvest data, functional recovery, release performance and batch expenditure.</p>
         <p className="mt-6 font-semibold text-teal-800 group-hover:underline">Open calculator →</p>
+      </Link>
+      <Link href="/tools/cdmo-scorecard" className="group rounded-2xl border border-teal-200 bg-teal-50 p-7 transition-colors hover:border-teal-700">
+        <p className="text-sm font-medium text-teal-800">Interactive decision tool</p>
+        <h2 className="mt-3 text-2xl font-bold text-slate-950">LVV CDMO selection scorecard</h2>
+        <p className="mt-3 leading-7 text-slate-700">Compare up to five manufacturing partners using ten editable weighted criteria, automatic rankings and CSV export.</p>
+        <p className="mt-6 font-semibold text-teal-800 group-hover:underline">Open scorecard →</p>
       </Link>
       <div className="rounded-2xl border border-slate-200 bg-white p-7">
         <p className="text-sm font-medium text-slate-600">Downloadable checklist</p>
