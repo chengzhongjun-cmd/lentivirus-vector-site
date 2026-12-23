@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import NewsletterSignup from "@/components/NewsletterSignup";
-import RiskScoring from "@/components/RiskScoring";
+import Calculator from "@/app/(en)/tools/lvv-cogs-calculator/Calculator";
 import Toolbox from "@/components/Toolbox";
 
 type Lang = "en" | "zh";
@@ -376,14 +376,29 @@ export default function HomePage({lang}: {lang: Lang}) {
       </section>
 
       <section id="toolbox" className="px-6 py-12 md:py-16">
-        <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-2">
-          <div>
-            <h2 className="mb-4 text-3xl font-bold tracking-tight">{t.toolboxTitle}</h2>
-            <p className="mb-8 text-lg leading-relaxed text-slate-600">{t.toolboxBody}</p>
-            <Link href="/tools" className="mb-5 block rounded-xl border border-teal-200 bg-teal-50 px-6 py-5 text-teal-950 hover:border-teal-700"><span className="text-xl font-bold">{lang === "en" ? "Manufacturing tools & LVV COGS calculator →" : "制造工具与 LVV 成本计算器（英文） →"}</span></Link>
+        <div className="mx-auto max-w-7xl">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 className="text-3xl font-bold tracking-tight">
+              {lang === "en" ? "LVV COGS Calculator" : "LVV 生产成本计算器（英文）"}
+            </h2>
+            <Link href="/tools/lvv-cogs-calculator" className="font-semibold text-teal-800 underline underline-offset-4">
+              {lang === "en" ? "Full calculator, instructions and references →" : "独立计算器、使用说明与参考文献（英文） →"}
+            </Link>
+          </div>
+          <p className="mt-3 max-w-3xl leading-7 text-slate-600">
+            {lang === "en" ? "Estimate manufacturing cost per dose. The starting values are illustrative and do not represent industry benchmarks." : "估算每剂生产成本。默认值仅用于演示，不代表行业基准。"}
+          </p>
+          <div lang="en"><Calculator /></div>
+          <div className="mt-12 grid items-start gap-6 border-t border-slate-200 pt-10 md:grid-cols-2">
+            <div>
+              <h2 className="mb-4 text-3xl font-bold tracking-tight">{t.toolboxTitle}</h2>
+              <p className="mb-5 text-lg leading-relaxed text-slate-600">{t.toolboxBody}</p>
+              <Link href="/tools" className="font-semibold text-teal-800 hover:underline">
+                {lang === "en" ? "All manufacturing tools →" : "全部制造工具（英文） →"}
+              </Link>
+            </div>
             <Toolbox lang={lang} titles={t.toolbox} />
           </div>
-          <RiskScoring lang={lang} />
         </div>
       </section>
 
