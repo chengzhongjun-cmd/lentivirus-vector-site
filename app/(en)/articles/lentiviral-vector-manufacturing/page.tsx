@@ -889,7 +889,7 @@ export default function Page() {
             ))}
             <div className="flex flex-wrap items-center gap-5 text-sm font-semibold text-teal-800">
               <Link
-                href="/#newsletter"
+                href="#newsletter"
                 className="rounded-lg bg-slate-900 px-4 py-3 text-white"
               >
                 Subscribe for new analyses
