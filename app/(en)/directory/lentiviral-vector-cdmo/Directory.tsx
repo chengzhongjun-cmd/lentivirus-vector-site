@@ -5,9 +5,9 @@ import data from "@/lib/cdmo-directory.json";
 
 const labels: Record<string, string> = {
   Site: "Commercial sites", Institution: "Institutions", Network: "Network only",
-  Review: "Needs review", Research: "Research", Historical: "Historical", All: "All records",
+  Research: "Research", Historical: "Historical", All: "All records",
 };
-const descriptions: Record<string, string> = {...data.definitions, All: "Includes institutions, uncertain matches and historical entries outside the commercial count."};
+const descriptions: Record<string, string> = {...data.definitions, All: "Includes institutions, research groups and historical entries outside the commercial count."};
 const states = [...new Set(data.records.flatMap(r => r.states))].sort();
 const rows = [...data.records].sort((a,b) => a.organization.localeCompare(b.organization, "en"));
 

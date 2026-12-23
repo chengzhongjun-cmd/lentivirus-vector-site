@@ -14,7 +14,7 @@ export default function Page() {
     <p className="mt-5 max-w-4xl text-lg leading-8 text-slate-700">Public disclosures link 19 commercial organizations to lentiviral vector (LVV) work at U.S. sites. For four, the evidence covers team experience, announced plans or technology transfer. Current production and availability have not been independently confirmed.</p>
     <a className="mt-5 inline-block font-semibold text-teal-800 underline underline-offset-4" href="/intelligence">Explore corporate transactions and all organization profiles →</a>
     <details className="my-6 max-w-4xl rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-6">
-      <summary className="cursor-pointer font-semibold text-teal-900">How we reviewed the 40 organizations</summary>
+      <summary className="cursor-pointer font-semibold text-teal-900">How we reviewed the {data.records.length} organizations</summary>
       <p className="mt-3">{data.scope}</p><p className="mt-2">{data.method}</p>
       <p className="mt-2">Academic centers appear separately, including those that work with industry. This directory is a dated snapshot and may omit providers.</p>
     </details>

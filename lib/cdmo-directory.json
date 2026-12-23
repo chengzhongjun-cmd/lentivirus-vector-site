@@ -7,10 +7,9 @@
     "Network": "LVV service and U.S. presence documented. The specific U.S. production location remains unconfirmed.",
     "Institution": "Academic or nonprofit center with a clinical or manufacturing role. External access varies.",
     "Research": "Research core with no verified clinical contract offering in this review.",
-    "Review": "Related business with insufficient evidence of current U.S. third-party LVV production.",
     "Historical": "Earlier listing affected by a sale, closure, strategy change or transaction issue."
   },
-  "method": "Review of the 40 organizations in the December 20 snapshot. Of 71 distinct original URLs, 67 returned content and four were inaccessible during review. Four new sources replace those links across the catalog. Company statements are evidence of reported scope. They do not confirm current production, capacity, regulatory standing or acceptance of new work. No direct company confirmations.",
+  "method": "The directory excludes organizations with unresolved evidence of U.S. third-party LVV production from the former review queue. Company disclosures describe reported activities. They do not confirm current production, capacity, regulatory standing or acceptance of new work. No company confirmed its listing directly.",
   "records": [
     {
       "id": "org-1001",
@@ -377,112 +376,6 @@
       ],
       "previous_category": "Review",
       "support": "Site or service disclosure"
-    },
-    {
-      "id": "org-1021",
-      "slug": "packgene-biotech",
-      "category": "Review",
-      "organization": "PackGene Biotech",
-      "location": "Houston",
-      "states": [
-        "TX"
-      ],
-      "aliases": "PackGene",
-      "evidence": "The company mentions Houston and lentivirus packaging. Clinical LVV contract manufacturing at this site remains unclear.",
-      "sources": [
-        "https://www.packgene.com/about-us/"
-      ],
-      "previous_category": "Review",
-      "support": "Outside site count"
-    },
-    {
-      "id": "org-1022",
-      "slug": "northway-biotech",
-      "category": "Review",
-      "organization": "Northway Biotech",
-      "location": "Waltham",
-      "states": [
-        "MA"
-      ],
-      "aliases": "Northway",
-      "evidence": "The company offers LVV, but its facility directory assigns gene therapy to Vilnius and lists Waltham under biologics.",
-      "sources": [
-        "https://www.northwaybiotech.com/facilities/",
-        "https://www.northwaybiotech.com/offerings/viral-vector-development-manufacturing/"
-      ],
-      "previous_category": "Review",
-      "support": "Outside site count"
-    },
-    {
-      "id": "org-1023",
-      "slug": "avid-bioservices",
-      "category": "Review",
-      "organization": "Avid Bioservices",
-      "location": "Costa Mesa",
-      "states": [
-        "CA"
-      ],
-      "aliases": "Avid",
-      "evidence": "Older materials discuss viral vectors. The 2026 opening emphasizes early development. Current U.S. LVV production was not established.",
-      "sources": [
-        "https://avidbio.com/about/news/avid-bioservices-announces-grand-opening-of-new-early-phase-center-of-excellence-in-costa-mesa-california/",
-        "https://avidbio.com/us-based-cdmo-biologics-facilities/",
-        "https://avidbio.com/wp-content/uploads/2023/03/AvidBio_Customer_Centric_Approach_To_CellGene_Therapy_MFG.pdf#page=3"
-      ],
-      "previous_category": "Review",
-      "support": "Outside site count"
-    },
-    {
-      "id": "org-1024",
-      "slug": "forge-biologics",
-      "category": "Review",
-      "organization": "Forge Biologics",
-      "location": "Grove City",
-      "states": [
-        "OH"
-      ],
-      "aliases": "Forge",
-      "evidence": "The lentivirus reference concerns fill and finish. That alone does not establish an LVV manufacturing business.",
-      "sources": [
-        "https://forgebiologics.com/aav-manufacturing/"
-      ],
-      "previous_category": "Review",
-      "support": "Outside site count"
-    },
-    {
-      "id": "org-1025",
-      "slug": "wacker-biotech",
-      "category": "Review",
-      "organization": "WACKER Biotech",
-      "location": "San Diego",
-      "states": [
-        "CA"
-      ],
-      "aliases": "WACKER",
-      "evidence": "In the May 2025 partnership WACKER supplies plasmid DNA. Expression Manufacturing handles vectors in Ohio. The partnership does not establish San Diego LVV manufacturing.",
-      "sources": [
-        "https://www.wacker.com/h/medias/1017-EN.pdf#page=4",
-        "https://www.wacker.com/cms/media/en/documents/pressrelease-pdf/pm2025/wacker_biotech_expression_manufacturing.pdf#page=1"
-      ],
-      "previous_category": "Review",
-      "support": "Outside site count"
-    },
-    {
-      "id": "org-1026",
-      "slug": "excellos",
-      "category": "Review",
-      "organization": "Excellos",
-      "location": "San Diego",
-      "states": [
-        "CA"
-      ],
-      "aliases": "Excellos",
-      "evidence": "A publication describes modified cells. Using a vector in cell manufacturing is insufficient evidence of manufacturing the vector.",
-      "sources": [
-        "https://excellos.com/wp-content/uploads/2023/08/Isolation_expansion_transduction_and_production_final.pdf#page=4"
-      ],
-      "previous_category": "Review",
-      "support": "Outside site count"
     },
     {
       "id": "org-1027",

@@ -9,7 +9,7 @@ export const indexable = (p: Profile) => !["Review","Historical"].includes(p.cat
 export const catalog = "/directory/lentiviral-vector-cdmo";
 export const labels: Record<string,string> = {
   Site: "Commercial site", Institution: "Institution", Network: "Network only",
-  Historical: "Historical record", Review: "Needs review", Research: "Research"
+  Historical: "Historical record", Review: "Previously unconfirmed", Research: "Research"
 };
 export const transactions = events.map(e => {
   const profile = profiles.find(p => p.id === e.organizationId);
