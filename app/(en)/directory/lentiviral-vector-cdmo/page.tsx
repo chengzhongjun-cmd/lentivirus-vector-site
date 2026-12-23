@@ -12,6 +12,7 @@ export default function Page() {
     <p className="text-xs font-bold uppercase tracking-widest text-teal-800">Industry directory · Reviewed <time dateTime={data.as_of}>December 21, 2026</time></p>
     <h1 className="mt-4 text-4xl font-bold tracking-tight md:text-5xl">U.S. lentiviral vector CDMO directory</h1>
     <p className="mt-5 max-w-4xl text-lg leading-8 text-slate-700">Public disclosures link 19 commercial organizations to lentiviral vector (LVV) work at U.S. sites. For four, the evidence covers team experience, announced plans or technology transfer. Current production and availability have not been independently confirmed.</p>
+    <a className="mt-5 inline-block font-semibold text-teal-800 underline underline-offset-4" href="/intelligence">Explore corporate transactions and all organization profiles →</a>
     <details className="my-6 max-w-4xl rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-6">
       <summary className="cursor-pointer font-semibold text-teal-900">How we reviewed the 40 organizations</summary>
       <p className="mt-3">{data.scope}</p><p className="mt-2">{data.method}</p>

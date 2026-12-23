@@ -64,7 +64,7 @@ export default function Directory() {
     <p className="mb-4 text-sm text-slate-600">Each listing shows one link per website. The CSV includes all source pages.</p>
     <div className="divide-y divide-slate-200 border-y border-slate-200">
       {visible.map(r=><article key={r.organization} className="grid gap-4 py-6 md:grid-cols-[3fr_5fr_2fr]">
-        <div><h2 className="text-lg font-bold">{r.organization}</h2>
+        <div><h2 className="text-lg font-bold"><a className="text-teal-800 underline underline-offset-4" href={"/companies/"+r.slug}>{r.organization}</a></h2>
           <p className="mt-1 text-sm font-medium text-teal-800">{[r.location,...r.states].join(", ")}</p>
           {r.aliases!==r.organization && <p className="mt-2 text-sm text-slate-500">{r.aliases}</p>}
         </div>

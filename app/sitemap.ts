@@ -1,3 +1,4 @@
+import { profiles, indexable } from "@/lib/profiles";
 import { terms, root, reviewed } from "@/lib/glossary";
 import type { MetadataRoute } from "next";
 import { SITE, articles } from "@/lib/editorial";
@@ -13,6 +14,8 @@ function bilingual(path = "", date?: string | null) {
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...bilingual(),
+    {url: SITE + "/intelligence"},
+    ...profiles.filter(indexable).map(p => ({url: SITE + "/companies/" + p.slug})),
     ...[root, ...terms.map(t => root + "/" + t.slug)].map(path => ({url: SITE + path, lastModified: reviewed})),
     ...["about", "collaborate", "tools", "tools/lvv-cogs-calculator", "tracker", "directory/lentiviral-vector-cdmo", "privacy", "terms"]
       .map(path => ({ url: SITE + "/" + path })),
