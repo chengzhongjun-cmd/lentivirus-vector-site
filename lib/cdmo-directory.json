@@ -13,6 +13,8 @@
   "method": "Review of the 40 organizations in the December 20 snapshot. Of 71 distinct original URLs, 67 returned content and four were inaccessible during review. Four new sources replace those links across the catalog. Company statements are evidence of reported scope. They do not confirm current production, capacity, regulatory standing or acceptance of new work. No direct company confirmations.",
   "records": [
     {
+      "id": "org-1001",
+      "slug": "andelyn-biosciences",
       "category": "Site",
       "organization": "Andelyn Biosciences",
       "location": "Columbus",
@@ -29,6 +31,8 @@
       "support": "Site or service disclosure"
     },
     {
+      "id": "org-1002",
+      "slug": "artis-biosolutions",
       "category": "Site",
       "organization": "Artis BioSolutions",
       "location": "Watertown",
@@ -46,6 +50,8 @@
       "support": "Site or service disclosure"
     },
     {
+      "id": "org-1003",
+      "slug": "ascend-advanced-therapies",
       "category": "Site",
       "organization": "Ascend Advanced Therapies",
       "location": "Rockville",
@@ -62,6 +68,8 @@
       "support": "Team experience"
     },
     {
+      "id": "org-1004",
+      "slug": "catalent-gene-therapy",
       "category": "Site",
       "organization": "Catalent Gene Therapy",
       "location": "Harmans / BWI",
@@ -77,6 +85,8 @@
       "support": "Site or service disclosure"
     },
     {
+      "id": "org-1005",
+      "slug": "elevatebio-basecamp",
       "category": "Site",
       "organization": "ElevateBio BaseCamp",
       "location": "Waltham",
@@ -93,6 +103,8 @@
       "support": "Site or service disclosure"
     },
     {
+      "id": "org-1006",
+      "slug": "genefab",
       "category": "Site",
       "organization": "GeneFab",
       "location": "Alameda",
@@ -109,6 +121,8 @@
       "support": "Site or service disclosure"
     },
     {
+      "id": "org-1007",
+      "slug": "genezen",
       "category": "Site",
       "organization": "Genezen",
       "location": "Fishers",
@@ -126,6 +140,8 @@
       "support": "Site or service disclosure"
     },
     {
+      "id": "org-1008",
+      "slug": "lonza",
       "category": "Site",
       "organization": "Lonza",
       "location": "Houston",
@@ -142,6 +158,8 @@
       "support": "Site or service disclosure"
     },
     {
+      "id": "org-1009",
+      "slug": "matica-biotechnology",
       "category": "Site",
       "organization": "Matica Biotechnology",
       "location": "College Station",
@@ -158,6 +176,8 @@
       "support": "Site or service disclosure"
     },
     {
+      "id": "org-1010",
+      "slug": "milliporesigma",
       "category": "Site",
       "organization": "MilliporeSigma",
       "location": "Carlsbad",
@@ -175,6 +195,8 @@
       "support": "Site or service disclosure"
     },
     {
+      "id": "org-1011",
+      "slug": "miltenyi-bioindustry",
       "category": "Site",
       "organization": "Miltenyi Bioindustry",
       "location": "Gaithersburg",
@@ -190,6 +212,8 @@
       "support": "Site or service disclosure"
     },
     {
+      "id": "org-1012",
+      "slug": "minaris-advanced-therapies",
       "category": "Site",
       "organization": "Minaris Advanced Therapies",
       "location": "Philadelphia",
@@ -207,6 +231,8 @@
       "support": "Site or service disclosure"
     },
     {
+      "id": "org-1013",
+      "slug": "oxb",
       "category": "Site",
       "organization": "OXB",
       "location": "Bedford / Durham",
@@ -225,6 +251,8 @@
       "support": "Transfer and supply agreement"
     },
     {
+      "id": "org-1014",
+      "slug": "probio",
       "category": "Site",
       "organization": "ProBio",
       "location": "Hopewell",
@@ -240,6 +268,8 @@
       "support": "Announced facility scope"
     },
     {
+      "id": "org-1015",
+      "slug": "rose-biosolutions",
       "category": "Site",
       "organization": "Rose BioSolutions",
       "location": "Rockville",
@@ -257,6 +287,8 @@
       "support": "Site or service disclosure"
     },
     {
+      "id": "org-1016",
+      "slug": "thermo-fisher-scientific",
       "category": "Site",
       "organization": "Thermo Fisher Scientific",
       "location": "Plainville",
@@ -273,6 +305,8 @@
       "support": "Site or service disclosure"
     },
     {
+      "id": "org-1017",
+      "slug": "fujifilm-biotechnologies",
       "category": "Network",
       "organization": "FUJIFILM Biotechnologies",
       "location": "College Station",
@@ -289,6 +323,8 @@
       "support": "Outside site count"
     },
     {
+      "id": "org-1018",
+      "slug": "sk-pharmteco",
       "category": "Site",
       "organization": "SK pharmteco",
       "location": "King of Prussia",
@@ -305,6 +341,8 @@
       "support": "Site experience"
     },
     {
+      "id": "org-1019",
+      "slug": "vector-biomed",
       "category": "Site",
       "organization": "Vector BioMed",
       "location": "Gaithersburg",
@@ -322,6 +360,8 @@
       "support": "Site or service disclosure"
     },
     {
+      "id": "org-1020",
+      "slug": "expression-manufacturing-llc",
       "category": "Site",
       "organization": "Expression Manufacturing LLC",
       "location": "West Chester",
@@ -339,6 +379,8 @@
       "support": "Site or service disclosure"
     },
     {
+      "id": "org-1021",
+      "slug": "packgene-biotech",
       "category": "Review",
       "organization": "PackGene Biotech",
       "location": "Houston",
@@ -354,6 +396,8 @@
       "support": "Outside site count"
     },
     {
+      "id": "org-1022",
+      "slug": "northway-biotech",
       "category": "Review",
       "organization": "Northway Biotech",
       "location": "Waltham",
@@ -370,6 +414,8 @@
       "support": "Outside site count"
     },
     {
+      "id": "org-1023",
+      "slug": "avid-bioservices",
       "category": "Review",
       "organization": "Avid Bioservices",
       "location": "Costa Mesa",
@@ -387,6 +433,8 @@
       "support": "Outside site count"
     },
     {
+      "id": "org-1024",
+      "slug": "forge-biologics",
       "category": "Review",
       "organization": "Forge Biologics",
       "location": "Grove City",
@@ -402,6 +450,8 @@
       "support": "Outside site count"
     },
     {
+      "id": "org-1025",
+      "slug": "wacker-biotech",
       "category": "Review",
       "organization": "WACKER Biotech",
       "location": "San Diego",
@@ -418,6 +468,8 @@
       "support": "Outside site count"
     },
     {
+      "id": "org-1026",
+      "slug": "excellos",
       "category": "Review",
       "organization": "Excellos",
       "location": "San Diego",
@@ -433,6 +485,8 @@
       "support": "Outside site count"
     },
     {
+      "id": "org-1027",
+      "slug": "agc-biologics",
       "category": "Historical",
       "organization": "AGC Biologics",
       "location": "Longmont",
@@ -448,6 +502,8 @@
       "support": "Outside site count"
     },
     {
+      "id": "org-1028",
+      "slug": "ivexsol",
       "category": "Historical",
       "organization": "iVexSol",
       "location": "Lexington",
@@ -464,6 +520,8 @@
       "support": "Outside site count"
     },
     {
+      "id": "org-1029",
+      "slug": "resilience",
       "category": "Historical",
       "organization": "Resilience",
       "location": "U.S. site unconfirmed",
@@ -477,6 +535,8 @@
       "support": "Outside site count"
     },
     {
+      "id": "org-1030",
+      "slug": "ubrigene",
       "category": "Historical",
       "organization": "uBriGene",
       "location": "Worcester",
@@ -494,6 +554,8 @@
       "support": "Outside site count"
     },
     {
+      "id": "org-1031",
+      "slug": "cincinnati-childrens",
       "category": "Institution",
       "organization": "Cincinnati Children’s",
       "location": "Cincinnati",
@@ -510,6 +572,8 @@
       "support": "Institutional program"
     },
     {
+      "id": "org-1032",
+      "slug": "childrens-hospital-of-philadelphia",
       "category": "Institution",
       "organization": "Children’s Hospital of Philadelphia",
       "location": "Philadelphia",
@@ -525,6 +589,8 @@
       "support": "Institutional program"
     },
     {
+      "id": "org-1033",
+      "slug": "city-of-hope",
       "category": "Institution",
       "organization": "City of Hope",
       "location": "Duarte",
@@ -541,6 +607,8 @@
       "support": "Institutional program"
     },
     {
+      "id": "org-1034",
+      "slug": "indiana-university-school-of-medicine",
       "category": "Institution",
       "organization": "Indiana University School of Medicine",
       "location": "Indianapolis",
@@ -556,6 +624,8 @@
       "support": "Industry services stated"
     },
     {
+      "id": "org-1035",
+      "slug": "roswell-park-comprehensive-cancer-center",
       "category": "Institution",
       "organization": "Roswell Park Comprehensive Cancer Center",
       "location": "Buffalo",
@@ -571,6 +641,8 @@
       "support": "Industry services stated"
     },
     {
+      "id": "org-1036",
+      "slug": "university-of-pennsylvania",
       "category": "Institution",
       "organization": "University of Pennsylvania",
       "location": "Philadelphia",
@@ -586,6 +658,8 @@
       "support": "Institutional program"
     },
     {
+      "id": "org-1037",
+      "slug": "university-of-wisconsin-madison",
       "category": "Institution",
       "organization": "University of Wisconsin–Madison",
       "location": "Madison",
@@ -601,6 +675,8 @@
       "support": "Institutional program"
     },
     {
+      "id": "org-1038",
+      "slug": "boston-childrens-hospital",
       "category": "Research",
       "organization": "Boston Children’s Hospital",
       "location": "Boston",
@@ -616,6 +692,8 @@
       "support": "Outside site count"
     },
     {
+      "id": "org-1039",
+      "slug": "fred-hutch-cancer-center",
       "category": "Research",
       "organization": "Fred Hutch Cancer Center",
       "location": "Seattle",
@@ -631,6 +709,8 @@
       "support": "Outside site count"
     },
     {
+      "id": "org-1040",
+      "slug": "uc-davis-health",
       "category": "Research",
       "organization": "UC Davis Health",
       "location": "Sacramento",

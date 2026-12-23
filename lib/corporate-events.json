@@ -1,0 +1,26 @@
+[
+  {
+    "date": "2026-03-24",
+    "organizationId": "org-1016",
+    "title": "Thermo Fisher acquired Clario Holdings",
+    "summary": "Clario provides clinical trial endpoint data. Thermo Fisher reported $8.875 billion in cash at closing, with additional payments possible.",
+    "url": "https://ir.thermofisher.com/investors/news-events/news/news-details/2026/Thermo-Fisher-Scientific-Completes-Acquisition-of-Clario-Holdings-Inc-/default.aspx",
+    "checked": "2026-12-22"
+  },
+  {
+    "date": "2024-12-18",
+    "organizationId": "org-1004",
+    "title": "Novo Holdings acquired Catalent",
+    "summary": "The transaction took Catalent private at an enterprise value of approximately $16.5 billion. That figure covers the whole company.",
+    "url": "https://www.catalent.com/news/novo-holdings-completes-acquisition-of-catalent",
+    "checked": "2026-12-22"
+  },
+  {
+    "date": "2024-10-01",
+    "organizationId": "org-1008",
+    "title": "Lonza acquired the Vacaville site from Roche",
+    "summary": "The California transaction covered a large-scale biologics facility. The announcement describes the wider biologics business.",
+    "url": "https://www.lonza.com/news/2024-10-01-16-45",
+    "checked": "2026-12-22"
+  }
+]
