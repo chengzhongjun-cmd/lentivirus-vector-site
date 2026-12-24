@@ -19,7 +19,6 @@ body {
 }
 
 
-html { scroll-padding-top: 8rem; }
 :focus-visible { outline: 3px solid #0d9488; outline-offset: 3px; }
 @media print { header, footer, nav, button, form { display: none !important; } }
 
@@ -28,3 +27,21 @@ html { scroll-padding-top: 8rem; }
   body:has(.risk-print) .risk-print, body:has(.risk-print) .risk-print * { visibility: visible; }
   body:has(.risk-print) .risk-print { position: absolute; inset: 0 auto auto 0; width: 100%; border: none; box-shadow: none; }
 }
+
+/* Compact sticky header, readable articles and accessible mobile controls. */
+html { scroll-padding-top: 4.75rem; }
+summary.list-none::-webkit-details-marker { display: none; }
+.article-reading main { min-width: 0; }
+.article-reading h1, .article-reading h2 { overflow-wrap: anywhere; text-wrap: pretty; }
+.article-reading article a { overflow-wrap: anywhere; }
+.article-reading article p { max-width: 76ch; }
+.article-reading article h2 { scroll-margin-top: .75rem; }
+.article-reading article img, .article-reading article svg { max-width: 100%; }
+@media (max-width: 639px) {
+  .article-reading main { padding-top: 2rem; padding-bottom: 2.5rem; }
+  .article-reading h1 { font-size: clamp(1.8rem, 7vw, 2.4rem); line-height: 1.15; }
+  .article-reading article h2 { font-size: clamp(1.35rem, 5vw, 1.75rem); line-height: 1.3; }
+  .article-reading article p { line-height: 1.75; }
+  input:not([type=checkbox]):not([type=radio]), select, textarea { font-size: 16px; }
+}
+@media print { #newsletter { display: none !important; } }

@@ -1,6 +1,7 @@
 "use client";
 import { useSyncExternalStore, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
+import { trackConversion } from "@/lib/analytics";
 import { topics, resources, parseInquiry } from "@/lib/inquiry";
 
 const subscribe = () => () => {};
@@ -70,6 +71,7 @@ export default function InquiryForm({ enabled: resendEnabled }: { enabled: boole
       });
       const result = response.ok ? await response.json() : null;
       if (accessKey ? result?.success === true : result?.ok === true) {
+        trackConversion("inquiry_accepted", { inquiry_type: String(data.type) });
         setSent(true);
         return;
       }
@@ -209,12 +211,12 @@ export default function InquiryForm({ enabled: resendEnabled }: { enabled: boole
         </p>
         <button
           type="submit"
-          className="cursor-pointer rounded-lg bg-teal-800 px-6 py-3 text-white hover:bg-teal-900 disabled:opacity-60"
+          className="w-full cursor-pointer rounded-lg bg-teal-800 px-6 py-3 text-base text-white hover:bg-teal-900 disabled:opacity-60 sm:w-auto"
         >
           {busy ? "Sending…" : enabled ? "Send inquiry" : "Copy draft"}
         </button>
       </fieldset>
-      <p className="mt-3 text-sm text-slate-800" role="status">
+      <p className="mt-3 text-sm text-slate-800" role="status" aria-live="polite">
         {status}
       </p>
       {manual && (

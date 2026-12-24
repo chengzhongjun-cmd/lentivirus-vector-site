@@ -22,6 +22,10 @@ export default async function Page() {
       <div className="mt-8 grid items-start gap-8 lg:grid-cols-[1.65fr_1fr]">
         <InquiryForm enabled={enabled} />
         <aside className="space-y-6 text-sm leading-6 text-slate-600">
+          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <p className="font-semibold text-slate-950">Looking to stay informed rather than send an inquiry?</p>
+            <Link href="/#newsletter" className="mt-2 inline-block font-semibold text-teal-800 underline underline-offset-4">Subscribe to Viral Vector Intelligence →</Link>
+          </div>
           <h2 className="text-xl font-bold text-slate-950">What to include</h2>
           <section>
             <h3 className="font-bold text-slate-900">Research &amp; partnerships</h3>
@@ -39,7 +43,6 @@ export default async function Page() {
             <Link href="/directory/lentiviral-vector-cdmo">U.S. CDMO directory</Link>
             <Link href="/#toolbox">Educational resources</Link>
             <Link href="/about">Editorial policy</Link>
-            <Link href="/#newsletter">Subscribe to the newsletter</Link>
           </nav>
         </aside>
       </div>
