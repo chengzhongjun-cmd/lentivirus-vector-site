@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
 import { profiles, snapshot, labels, indexable, catalog } from "@/lib/profiles";
-import Transactions from "../../intelligence/Transactions";
 
 type Props = {params: Promise<{slug: string}>};
 export const dynamicParams = false;
@@ -15,7 +14,7 @@ export async function generateMetadata(props: Props) {
   const p = await lookup(props);
   return {
     title: p.organization + " | U.S. LVV directory profile",
-    description: labels[p.category] + " · " + p.organization + " · " + p.location + ". Review the directory evidence, public sources and corporate history.",
+    description: labels[p.category] + " · " + p.organization + " · " + p.location + ". Review the directory evidence and public sources.",
     alternates: {canonical: "/companies/"+p.slug},
     robots: {index: indexable(p), follow: true}
   };
@@ -46,8 +45,6 @@ export default async function Profile(props: Props) {
         {p.sources.map((url,i) => <a key={url} href={url} className="mt-3 block break-words text-sm text-teal-800 underline">{i+1}. {new URL(url).hostname} ↗</a>)}
       </aside>
     </section>
-    <h2 className="mt-10 text-2xl font-bold">Selected corporate transactions</h2>
-    <Transactions id={p.id}/>
     <a className="mt-6 inline-block font-bold text-teal-800" href="/intelligence">Corporate intelligence →</a>
   </main>;
 }
