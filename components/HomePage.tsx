@@ -3,7 +3,6 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import NewsletterSignup from "@/components/NewsletterSignup";
-import Calculator from "@/app/(en)/tools/lvv-cogs-calculator/Calculator";
 import Toolbox from "@/components/Toolbox";
 
 type Lang = "en" | "zh";
@@ -34,6 +33,7 @@ function validateInsights(insights: readonly Insight[]) {
 export default function HomePage({lang}: {lang: Lang}) {
   const localArticle = (path: string) => lang === "zh" ? "/zh" + path : path;
   const [query, setQuery] = useState("");
+  const [category, setCategory] = useState("");
 
   const copy = {
     en: {
@@ -44,6 +44,7 @@ export default function HomePage({lang}: {lang: Lang}) {
           ["CDMOs & Biotechs", "Discuss LVV USP/DSP workflows, yield and impurity trade-offs, scale-up, process characterization, tech transfer readiness, and PPQ planning."],
           ["Suppliers & Technology Providers", "Explore application fit for filters, chromatography media, single-use systems, analytical tools, and CGT manufacturing materials."],
           ["Research & Strategic Partners", "Exchange perspectives on targeted lentiviral vectors, in-vivo CAR-T manufacturing challenges, and translational CMC strategy."],
+          ["Sponsorship", "Discuss reaching a specialized audience of viral vector and cell and gene therapy professionals."],
         ],
         action: "Prepare an inquiry",
         note: "Independent educational content. Collaboration inquiries are exploratory and subject to appropriate confidentiality and conflict-of-interest review.",
@@ -158,6 +159,7 @@ export default function HomePage({lang}: {lang: Lang}) {
           ["CDMO 与生物技术企业", "交流 LVV 上下游工艺、回收率与杂质权衡、工艺放大、表征、技术转移准备度及 PPQ 规划。"],
           ["供应商与技术平台", "探讨过滤器、层析介质、一次性系统、分析仪器和 CGT 关键原材料的应用匹配。"],
           ["科研与战略合作伙伴", "交流靶向慢病毒载体、体内 CAR-T 制造挑战及转化 CMC 策略。"],
+          ["赞助合作", "探讨如何触达病毒载体及细胞与基因治疗领域的专业读者。"],
         ],
         action: "准备咨询（英文）",
         note: "本站内容为独立教育性分析；合作咨询仅为初步交流，须遵守保密及利益冲突审查要求。",
@@ -271,7 +273,19 @@ export default function HomePage({lang}: {lang: Lang}) {
   const insightsAreValid = useMemo(() => validateInsights(t.insights), [t.insights]);
   const published = (t.insights as readonly Insight[]).filter(a => a.status === "live").sort((a,b) => (b.publishedAt ?? "").localeCompare(a.publishedAt ?? ""));
   const featuredArticle = published[0];
-  const secondaryArticles = published.filter(a => a.link !== featuredArticle?.link && (a.title + " " + a.tag + " " + (a.summary ?? "")).toLowerCase().includes(query.trim().toLowerCase()));
+  const categories = [...new Set(published.map(a => a.tag))];
+  const filtering = Boolean(query.trim() || category);
+  const secondaryArticles = published.filter(a =>
+    (filtering || a.link !== featuredArticle?.link) &&
+    (!category || a.tag === category) &&
+    (a.title + " " + a.tag + " " + (a.summary ?? "")).toLowerCase().includes(query.trim().toLowerCase())
+  );
+  const quickLinks = [
+    ["#blog", lang === "en" ? "Technical articles" : "技术文章", lang === "en" ? "Process development & CMC" : "工艺开发与 CMC"],
+    ["/tracker", t.resources.tracker, lang === "en" ? "Clinical data & disclosures" : "临床数据与披露"],
+    ["/directory/lentiviral-vector-cdmo", lang === "en" ? "CDMO directory" : "CDMO 目录", lang === "en" ? "Find manufacturing partners" : "寻找生产合作伙伴"],
+    ["/tools", lang === "en" ? "Manufacturing tools" : "制造工具", lang === "en" ? "Calculators & scorecards" : "计算器与评分表"],
+  ];
 
   if (!insightsAreValid) {
     return (
@@ -286,57 +300,59 @@ export default function HomePage({lang}: {lang: Lang}) {
 
   return (
     <main className="min-h-screen bg-slate-50 text-slate-950">
-      <section className="bg-white px-6 py-10 md:py-16">
+      <section className="bg-white px-4 py-7 sm:px-6 md:py-10">
         <div className="mx-auto max-w-7xl">
-          <div className="mb-8 border-b border-slate-200 pb-6">
+          <div className="mb-5">
             <p className="text-xs font-semibold uppercase tracking-widest text-teal-700">{lang === "en" ? "Independent industry analysis" : "独立行业分析"}</p>
-            <h1 className="mt-2 text-3xl font-bold tracking-tight md:text-4xl">{lang === "en" ? "Lentiviral vectors. In vivo CAR-T. CMC." : "慢病毒载体 · 体内 CAR-T · CMC"}</h1>
+            <h1 className="mt-2 text-3xl font-bold tracking-tight md:text-5xl">{lang === "en" ? "Lentiviral vectors. In vivo CAR-T. CMC." : "慢病毒载体 · 体内 CAR-T · CMC"}</h1>
             <p className="mt-2 max-w-3xl text-slate-600">{lang === "en" ? "Clinical developments, vector manufacturing and the science of bringing advanced therapies to patients." : "聚焦临床进展、载体制造及先进疗法产业化。"}</p>
           </div>
-          {featuredArticle && <article className="grid overflow-hidden rounded-3xl bg-slate-950 text-white md:grid-cols-[1.25fr_0.75fr]">
-            <div className="p-7 md:p-12">
+          <nav aria-label={lang === "en" ? "Explore resources" : "探索资源"} className="mb-6 grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-3">
+            {quickLinks.map(([href,title,description]) => <Link key={href} href={href} className="group min-w-0 rounded-xl border border-slate-200 bg-slate-50 p-3 hover:border-teal-600 hover:bg-teal-50 sm:p-4"><span className="block text-sm font-bold leading-snug text-slate-950 sm:text-base">{title} <span className="text-teal-800" aria-hidden="true">→</span></span><span className="mt-1 block text-xs leading-5 text-slate-600 sm:text-sm">{description}</span></Link>)}
+          </nav>
+          {featuredArticle && <article className="grid overflow-hidden rounded-2xl bg-slate-950 text-white md:grid-cols-[1.55fr_0.75fr]">
+            <div className="p-5 sm:p-7 md:p-9">
               <div className="flex flex-wrap items-center gap-3 text-sm text-teal-200"><span className="font-semibold uppercase tracking-wide">{lang === "en" ? "Latest article" : "最新文章"}</span><span aria-hidden="true">·</span><time dateTime={featuredArticle.publishedAt}>{featuredArticle.publishedAt}</time><span>{featuredArticle.readTime}</span></div>
-              <h2 className="mt-5 text-3xl font-bold leading-tight tracking-tight md:text-5xl"><a href={localArticle(featuredArticle.link)} className="hover:underline">{featuredArticle.title}</a></h2>
-              <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-300">{featuredArticle.summary ?? t.insightBody}</p>
+              <h2 className="mt-3 text-2xl font-bold leading-tight tracking-tight md:text-4xl"><a href={localArticle(featuredArticle.link)} className="hover:underline">{featuredArticle.title}</a></h2>
+              <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-300">{featuredArticle.summary ?? t.insightBody}</p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <a href={localArticle(featuredArticle.link)} className="rounded-xl bg-white px-5 py-3 font-semibold text-slate-950 hover:bg-teal-50">{t.labels.read}</a>
                 <a href="#newsletter" className="rounded-xl border border-slate-500 px-5 py-3 font-semibold hover:bg-slate-800">{lang === "en" ? "Subscribe for updates" : "订阅更新"}</a>
               </div>
             </div>
-            <div className="relative flex min-h-56 flex-col justify-center border-t border-slate-700 bg-slate-900 p-7 md:border-l md:border-t-0 md:p-10" aria-hidden="true">
-              <p className="text-xs uppercase tracking-widest text-teal-300">{featuredArticle.tag}</p>
-              <svg viewBox="0 0 300 150" className="my-4 w-full" fill="none">
-                <circle cx="75" cy="75" r="43" stroke="#5eead4" strokeWidth="2" opacity=".8"/>
-                <circle cx="75" cy="75" r="24" stroke="#5eead4" strokeDasharray="4 5"/>
-                <path d="M55 65 Q75 42 95 65 T95 88 Q75 110 55 88" stroke="#99f6e4" strokeWidth="2"/>
-                <path d="M121 75 H170 M162 67 L170 75 L162 83" stroke="#94a3b8" strokeWidth="2"/>
-                <circle cx="223" cy="75" r="49" stroke="#93c5fd" strokeWidth="2"/>
-                <circle cx="223" cy="75" r="19" fill="#1e3a5f" stroke="#93c5fd"/>
-                <path d="M196 34 L190 24 M223 26 V14 M250 34 L257 24 M272 75 H285 M174 75 H161 M250 116 L257 126 M223 124 V136 M196 116 L190 126" stroke="#93c5fd" strokeWidth="3" strokeLinecap="round"/>
-              </svg>
-              <div className="border-t border-slate-700 pt-4 text-sm text-slate-300">{lang === "en" ? "Science · Clinical evidence · Manufacturing" : "科学 · 临床证据 · 制造"}</div>
+            <div className="flex flex-col justify-center border-t border-slate-700 bg-slate-900 p-5 sm:p-7 md:border-l md:border-t-0">
+              <h3 className="text-lg font-bold">{lang === "en" ? "Start with the essentials" : "重点阅读"}</h3>
+              <ul className="mt-3 divide-y divide-slate-700 text-sm">
+                {published.slice(1, 4).map(article => <li key={article.link}><a href={localArticle(article.link)} className="block py-3 font-medium leading-snug text-slate-200 hover:text-teal-200 hover:underline">{article.title}</a></li>)}
+              </ul>
             </div>
           </article>}
         </div>
       </section>
 
-      <section id="blog" className="scroll-mt-24 px-6 py-10 md:py-14">
+      <section id="blog" className="px-4 py-9 sm:px-6 md:py-12">
         <div className="mx-auto max-w-7xl">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div><h2 className="text-3xl font-bold tracking-tight">{t.blogTitle}</h2><p className="mt-2 text-slate-600">{t.blogSubtitle}</p></div>
-            <input type="search" value={query} onChange={e => setQuery(e.target.value)} aria-label={t.labels.search} className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 sm:w-72" placeholder={t.labels.search}/>
+            <div className="grid w-full gap-2 sm:w-auto sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+              <label className="text-sm font-semibold">{lang === "en" ? "Search articles" : "搜索文章"}<input type="search" value={query} onChange={e => setQuery(e.target.value)} className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-3" placeholder={t.labels.search}/></label>
+              <label className="text-sm font-semibold">{lang === "en" ? "Topic" : "主题"}<select aria-label={lang === "en" ? "Topic" : "主题"} value={category} onChange={e=>setCategory(e.target.value)} className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-3"><option value="">{lang === "en" ? "All topics" : "全部主题"}</option>{categories.map(c=><option key={c}>{c}</option>)}</select></label>
+            </div>
           </div>
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-sm text-slate-600"><span aria-live="polite">{filtering ? (lang === "en" ? secondaryArticles.length + " matching articles" : "匹配文章：" + secondaryArticles.length) : (lang === "en" ? "All " + published.length + " articles · latest featured above" : "全部 " + published.length + " 篇文章 · 最新文章见上方")}</span>{filtering && <button className="rounded px-3 py-2 font-semibold text-teal-800 underline" onClick={()=>{setQuery("");setCategory("");}}>{lang === "en" ? "Clear filters" : "清除筛选"}</button>}</div>
           <div className="grid gap-5 md:grid-cols-2">
-            {secondaryArticles.map(insight => <article key={insight.link} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-              <p className="text-xs font-semibold uppercase tracking-wide text-teal-700">{insight.tag} · {insight.readTime}</p>
+            {secondaryArticles.map(insight => <article key={insight.link} className="flex flex-col rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+              <p className="text-xs font-semibold uppercase tracking-wide text-teal-700">{insight.tag} · {insight.readTime}{insight.publishedAt && <> · <time dateTime={insight.publishedAt}>{insight.publishedAt}</time></>}</p>
               <h3 className="mt-3 text-xl font-bold leading-snug"><a href={localArticle(insight.link)} className="hover:underline">{insight.title}</a></h3>
               <p className="my-4 text-sm leading-6 text-slate-600">{insight.summary ?? t.insightBody}</p>
-              <a href={localArticle(insight.link)} className="mt-auto font-semibold text-teal-800 hover:underline">{t.labels.read}</a>
+              <a href={localArticle(insight.link)} className="mt-auto inline-flex self-start py-2 font-semibold text-teal-800 hover:underline" aria-label={t.labels.read + " " + insight.title}>{t.labels.read}</a>
             </article>)}
           </div>
           {secondaryArticles.length === 0 && <p className="py-6 text-slate-600">{lang === "en" ? "No matching articles." : "没有匹配文章。"}</p>}
         </div>
       </section>
+
+      <NewsletterSignup lang={lang} />
 
       <section id="expertise" className="bg-slate-50 px-6 py-12 md:py-16">
         <div className="mx-auto max-w-7xl">
@@ -378,17 +394,15 @@ export default function HomePage({lang}: {lang: Lang}) {
       <section id="toolbox" className="px-6 py-12 md:py-16">
         <div className="mx-auto max-w-7xl">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 className="text-3xl font-bold tracking-tight">
-              {lang === "en" ? "LVV COGS Calculator" : "LVV 生产成本计算器（英文）"}
-            </h2>
-            <Link href="/tools/lvv-cogs-calculator" className="font-semibold text-teal-800 underline underline-offset-4">
-              {lang === "en" ? "Full calculator, instructions and references →" : "独立计算器、使用说明与参考文献（英文） →"}
-            </Link>
+            <h2 className="text-3xl font-bold tracking-tight">{lang === "en" ? "Manufacturing tools" : "制造工具（英文）"}</h2>
+            <Link href="/tools" className="font-semibold text-teal-800 underline underline-offset-4">{lang === "en" ? "All tools →" : "全部工具 →"}</Link>
           </div>
-          <p className="mt-3 max-w-3xl leading-7 text-slate-600">
-            {lang === "en" ? "Estimate manufacturing cost per dose. The starting values are illustrative and do not represent industry benchmarks." : "估算每剂生产成本。默认值仅用于演示，不代表行业基准。"}
-          </p>
-          <div lang="en"><Calculator /></div>
+          <div className="mt-5 grid gap-4 sm:grid-cols-2">
+            {[
+              ["/tools/lvv-cogs-calculator", lang === "en" ? "LVV COGS calculator" : "LVV 生产成本计算器", lang === "en" ? "Estimate risk-adjusted cost per dose using harvest titer, recovery and batch release rates." : "根据收获滴度、回收率和批次放行率估算每剂成本。"],
+              ["/tools/cdmo-scorecard", lang === "en" ? "CDMO selection scorecard" : "CDMO 选择评分表", lang === "en" ? "Compare up to five manufacturing partners using editable weighted criteria." : "通过可编辑的加权标准比较最多五家制造合作伙伴。"],
+            ].map(([href,title,description]) => <Link key={href} href={href} className="group rounded-xl border border-teal-200 bg-white p-5 hover:border-teal-700 sm:p-6"><h3 className="text-xl font-bold">{title}</h3><p className="mt-2 leading-7 text-slate-600">{description}</p><span className="mt-4 block font-semibold text-teal-800 group-hover:underline">{lang === "en" ? "Open tool →" : "打开工具 →"}</span></Link>)}
+          </div>
           <div className="mt-12 grid items-start gap-6 border-t border-slate-200 pt-10 md:grid-cols-2">
             <div>
               <h2 className="mb-4 text-3xl font-bold tracking-tight">{t.toolboxTitle}</h2>
@@ -406,19 +420,18 @@ export default function HomePage({lang}: {lang: Lang}) {
         <div className="mx-auto max-w-7xl">
           <h2 className="mb-3 text-3xl font-bold">{t.collaboration.title}</h2>
           <p className="mb-8 max-w-3xl text-slate-600">{t.collaboration.subtitle}</p>
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {t.collaboration.cards.map(([name, detail], index) => (
               <div key={name} className="flex flex-col rounded-2xl border bg-slate-50 p-7">
                 <h3 className="mb-3 text-xl font-semibold">{name}</h3>
                 <p className="leading-relaxed text-slate-600">{detail}</p>
-                <a className="mt-auto pt-5 inline-block font-semibold text-cyan-800 underline underline-offset-4" href={`/collaborate?type=${["biotech","supplier","research"][index]}`}>{t.collaboration.action}</a>
+                <a className="mt-auto pt-5 inline-block font-semibold text-cyan-800 underline underline-offset-4" href={`/collaborate?type=${["biotech","supplier","research","sponsorship"][index]}`}>{t.collaboration.action}</a>
               </div>
             ))}
           </div>
           <p className="mt-6 text-sm text-slate-500">{t.collaboration.note}</p>
         </div>
       </section>
-      <NewsletterSignup lang={lang} />
     </main>
   );
 }

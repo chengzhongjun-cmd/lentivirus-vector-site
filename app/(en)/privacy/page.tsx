@@ -33,7 +33,7 @@ export default function Page() {
       <p>
         If you allow analytics, Google Analytics 4 uses cookies and similar
         identifiers to measure visits, pages viewed, approximate geography,
-        device information, referral sources, and engagement. Google processes
+        device information, referral sources, engagement, newsletter submission attempts and provider-accepted collaboration inquiries. We do not include newsletter email addresses or inquiry message contents in these analytics events. Google processes
         this information as described in its{" "}
         <a className="underline" href="https://policies.google.com/privacy">
           privacy policy

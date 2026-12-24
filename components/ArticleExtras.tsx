@@ -1,8 +1,32 @@
-import {articles,findArticle} from "@/lib/editorial";
-export function ArticleIntro({slug,sections}:{slug:string;sections:{id:string;title:string}[]}) {
- const a=findArticle(slug); if(!a)return null;
- return <><div className="my-6 rounded-xl border border-slate-200 bg-slate-50 p-5 text-sm"><p className="font-semibold text-teal-800">{a.category}</p><p className="mt-2">LentivirusVector.com editorial team{a.date ? <> · <time dateTime={a.date}>{a.date}</time></> : " · Publication date not recorded"}</p><p className="mt-3"><a href={"/zh/articles/"+slug} className="font-semibold text-teal-800 underline">中文摘要 / Chinese executive summary</a></p></div><nav aria-label="Table of contents" className="mb-8 rounded-xl border border-slate-200 p-5"><p className="font-bold">In this article</p><ul className="mt-3 space-y-2 text-sm">{sections.map(s=><li key={s.id}><a className="text-teal-800 hover:underline" href={"#"+s.id}>{s.title}</a></li>)}</ul></nav></>;
+import { articles, findArticle } from "@/lib/editorial";
+
+export function ArticleIntro({ slug, sections }: { slug: string; sections: { id: string; title: string }[] }) {
+  const a = findArticle(slug);
+  if (!a) return null;
+  return <>
+    <div className="my-6 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm sm:p-5">
+      <p className="font-semibold text-teal-800">{a.category}</p>
+      <p className="mt-2">LentivirusVector.com editorial team{a.date ? <> · <time dateTime={a.date}>{a.date}</time></> : " · Publication date not recorded"}</p>
+      <p className="mt-3"><a href={"/zh/articles/" + slug} className="font-semibold text-teal-800 underline">中文摘要 / Chinese executive summary</a></p>
+    </div>
+    <details className="mb-7 rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
+      <summary className="cursor-pointer font-semibold text-slate-900">In this article <span className="ml-1 text-sm font-normal text-slate-500">· {sections.length} sections</span></summary>
+      <nav aria-label="Table of contents"><ul className="mt-3 grid gap-x-5 gap-y-1 text-sm sm:grid-cols-2">{sections.map(s => <li key={s.id}><a className="block rounded py-2 text-teal-800 hover:underline" href={"#" + s.id}>{s.title}</a></li>)}</ul></nav>
+    </details>
+  </>;
 }
-export function ArticleEnd({slug}:{slug:string}){
- return <aside className="mt-12 space-y-6 border-t border-slate-200 pt-8"><div className="rounded-xl bg-slate-50 p-6"><h2 className="text-2xl font-bold">About the editorial team</h2><p className="mt-3 text-slate-700">Independent, operator-informed perspectives on LVV process development, manufacturing, analytical readiness, and technology transfer. <a className="text-teal-800 underline" href="/about">Editorial policy and corrections</a>.</p></div><h2 className="text-xl font-bold">Related reading</h2><ul className="space-y-3">{articles.filter(a=>a.slug!==slug).slice(0,3).map(a=><li key={a.slug}><a className="font-semibold text-teal-800 underline" href={"/articles/"+a.slug}>{a.title}</a></li>)}</ul><div className="flex flex-wrap gap-3"><a className="rounded-lg bg-slate-950 px-5 py-3 text-white font-semibold" href="#newsletter">Subscribe for new analyses</a><a className="rounded-lg border border-slate-300 px-5 py-3 font-semibold" href={slug.includes("clinical")?"/tracker":"/#toolbox"}>{slug.includes("clinical")?"Explore clinical tracker":"Explore CMC toolbox"}</a><a className="rounded-lg border border-slate-300 px-5 py-3 font-semibold" href="/collaborate">Discuss collaboration</a></div></aside>
+
+export function ArticleEnd({ slug }: { slug: string }) {
+  const a = findArticle(slug);
+  const clinical = a?.category.toLowerCase().includes("clinical") || slug.includes("clinical");
+  const related = articles.filter(item => item.slug !== slug).sort((x, y) => Number(y.category.toLowerCase().includes(clinical ? "clinical" : "manufacturing")) - Number(x.category.toLowerCase().includes(clinical ? "clinical" : "manufacturing"))).slice(0, 3);
+  return <aside className="mt-10 space-y-5 border-t border-slate-200 pt-7">
+    <h2 className="text-xl font-bold">Continue exploring</h2>
+    <ul className="grid gap-2 sm:grid-cols-3">{related.map(item => <li key={item.slug}><a className="block h-full rounded-xl border border-slate-200 bg-white p-4 font-semibold leading-snug text-slate-900 hover:border-teal-700 hover:text-teal-800" href={"/articles/" + item.slug}><span className="mb-2 block text-xs font-medium text-teal-800">{item.category}</span>{item.title} <span aria-hidden="true">→</span></a></li>)}</ul>
+    <div className="grid gap-2 sm:grid-cols-2">
+      <a className="rounded-lg border border-teal-200 bg-teal-50 px-4 py-3 font-semibold text-teal-900 hover:border-teal-700" href={clinical ? "/tracker" : "/tools/lvv-cogs-calculator"}>{clinical ? "Explore the clinical tracker" : "Estimate LVV manufacturing costs"} →</a>
+      <a className="rounded-lg border border-slate-300 px-4 py-3 font-semibold hover:border-teal-700" href="/tools/cdmo-scorecard">Compare CDMO partners →</a>
+    </div>
+    <p className="text-sm leading-6 text-slate-600">Independent, operator-informed perspectives on LVV process development, manufacturing, analytical readiness, and technology transfer. <a className="text-teal-800 underline" href="/about">Editorial policy and corrections</a> · <a href="/collaborate" className="text-teal-800 underline">Discuss collaboration</a>.</p>
+  </aside>;
 }

@@ -1,3 +1,4 @@
+import NewsletterSignup from "@/components/NewsletterSignup";
 import Tracker from "@/components/ClinicalTracker";
 export const metadata = {
   title: "In vivo CAR-T clinical tracker | LentivirusVector.com",
@@ -7,6 +8,7 @@ export const metadata = {
 };
 export default function Page() {
   return (
+    <>
     <main className="mx-auto max-w-7xl px-6 py-16">
       <h1 className="text-4xl font-bold tracking-tight">
         In vivo CAR-T clinical & platform tracker
@@ -32,5 +34,7 @@ export default function Page() {
         .
       </p>
     </main>
+    <NewsletterSignup context="tracker" />
+    </>
   );
 }

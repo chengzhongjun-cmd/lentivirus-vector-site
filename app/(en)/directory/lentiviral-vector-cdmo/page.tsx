@@ -21,5 +21,10 @@ export default function Page() {
       <p className="mt-2">Academic centers appear separately, including those that work with industry. This directory is a dated snapshot and may omit providers.</p>
     </details>
     <Directory />
+    <aside className="mt-8 rounded-xl border border-teal-200 bg-teal-50 p-5 sm:p-6">
+      <h2 className="text-xl font-bold text-teal-950">Update your organization’s listing</h2>
+      <p className="mt-2 max-w-2xl leading-6 text-slate-700">Are you a CDMO or technology provider? Share public evidence about your manufacturing capabilities or suggest a correction to the directory.</p>
+      <Link className="mt-4 inline-block rounded-lg bg-teal-800 px-4 py-3 font-semibold text-white hover:bg-teal-900" href="/collaborate?type=directory">Submit a directory update →</Link>
+    </aside>
   </main>;
 }
