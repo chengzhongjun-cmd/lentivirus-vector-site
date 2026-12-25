@@ -65,8 +65,8 @@ export default function HomePage({lang}: {lang: Lang}) {
         tracker: "In vivo CAR-T clinical tracker",
         studies: "Browse reported studies by target or sponsor. Review cohort size, follow-up and safety findings alongside the original disclosures.",
         open: "Explore clinical studies",
-        directory: "U.S. lentiviral vector CDMO directory",
-        sites: "Filter organizations by state and evidence category. Check the sources behind each U.S. site listing and export your results.",
+        directory: "Global lentiviral vector CDMO directory",
+        sites: "Filter by region and evidence category. Review supplier disclosures across the US, Asia, Europe and UK and export your results.",
         browse: "Browse the directory",
       },
       blogTitle: "Latest Articles",
@@ -180,8 +180,8 @@ export default function HomePage({lang}: {lang: Lang}) {
         tracker: "体内 CAR-T 临床研究追踪",
         studies: "按靶点或申办方筛选研究，了解队列规模、随访时间和安全性数据，并查阅原始资料。",
         open: "查看临床研究（英文）",
-        directory: "美国慢病毒载体 CDMO 目录",
-        sites: "按州和证据类别筛选机构，查阅各生产基地的公开资料并导出结果。",
+        directory: "全球慢病毒载体 CDMO 目录",
+        sites: "按地区与证据类别筛选美国、亚洲、欧洲及英国的供应商，查阅公开资料并导出结果。",
         browse: "浏览机构目录（英文）",
       },
       blogTitle: "最新文章",
@@ -283,7 +283,7 @@ export default function HomePage({lang}: {lang: Lang}) {
   const quickLinks = [
     ["#blog", lang === "en" ? "Technical articles" : "技术文章", lang === "en" ? "Process development & CMC" : "工艺开发与 CMC"],
     ["/tracker", t.resources.tracker, lang === "en" ? "Clinical data & disclosures" : "临床数据与披露"],
-    ["/directory/lentiviral-vector-cdmo", lang === "en" ? "CDMO directory" : "CDMO 目录", lang === "en" ? "Find manufacturing partners" : "寻找生产合作伙伴"],
+    ["/directory/lentiviral-vector-cdmo", lang === "en" ? "LVV CDMO" : "慢病毒载体 CDMO", lang === "en" ? "Find manufacturing partners" : "寻找生产合作伙伴"],
     ["/tools", lang === "en" ? "Manufacturing tools" : "制造工具", lang === "en" ? "Calculators & scorecards" : "计算器与评分表"],
   ];
 
