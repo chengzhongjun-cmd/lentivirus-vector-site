@@ -1,23 +1,12 @@
-import { localizedUrls } from "@/lib/seo";
+import { articleMetadata } from "@/lib/search-content";
+import { ArticleSeo } from "@/components/SeoMarkup";
 import Link from "next/link";
 import { findArticle } from "@/lib/editorial";
 
 const slug = "lentiviral-vector-manufacturing";
-const article = findArticle(slug)!;
 const url = "/articles/" + slug;
-export const metadata = {
-  title: "Lentiviral Vector Manufacturing: A Comprehensive Guide",
-  description: article.summary,
-  alternates: localizedUrls(url),
-  openGraph: {
-    type: "article",
-    title: article.title,
-    description: article.summary,
-    url,
-    publishedTime: article.date,
-    authors: ["LentivirusVector.com editorial team"],
-  },
-};
+const article = findArticle(slug)!;
+export const metadata = articleMetadata("lentiviral-vector-manufacturing");
 
 function Comparison({ rows }: { rows: string[][] }) {
   const [header, ...body] = rows;
@@ -823,6 +812,7 @@ export default function Page() {
       id="guide-top"
       className="mx-auto w-full max-w-6xl px-5 py-10 sm:px-8 sm:py-14"
     >
+    <ArticleSeo slug="lentiviral-vector-manufacturing" />
       <article>
         <div className="border-b border-slate-200 pb-8">
           <div className="flex flex-wrap items-center justify-between gap-3 text-sm font-semibold text-teal-800">
@@ -894,9 +884,12 @@ export default function Page() {
               >
                 Subscribe for new analyses
               </Link>
-              <Link href="/#toolbox" className="underline">
-                CMC toolbox
+              <Link href="/tools" className="underline">
+                LVV manufacturing tools
               </Link>
+              <Link href="/directory/lentiviral-vector-cdmo" className="underline">Global LVV CDMO directory</Link>
+              <Link href="/tools/lvv-cogs-calculator" className="underline">LVV cost calculator</Link>
+              <Link href="/glossary" className="underline">Technical glossary</Link>
               <Link href="/collaborate" className="underline">
                 Contact the team
               </Link>

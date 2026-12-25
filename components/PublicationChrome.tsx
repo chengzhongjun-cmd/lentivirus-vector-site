@@ -40,7 +40,7 @@ export default function PublicationChrome({ lang, children }: { lang: "en" | "zh
   const path = usePathname();
   const zh = lang === "zh";
   const home = zh ? "/zh" : "/";
-  const articlePath = /^(?:\/zh)?\/articles\/[^/]+$/.test(path);
+  const articlePath = /^(?:\/zh)?\/articles(?:\/[^/]+)?$/.test(path);
   const newsletterHref = articlePath || path === "/tracker" || path === home ? "#newsletter" : home + "#newsletter";
   const alternate = articlePath ? (zh ? path.replace(/^\/zh/, "") : "/zh" + path) : (zh ? "/" : "/zh");
   const mobile = useRef<HTMLDetailsElement>(null);
@@ -48,7 +48,7 @@ export default function PublicationChrome({ lang, children }: { lang: "en" | "zh
   const supplierMenu = useRef<HTMLDetailsElement>(null);
   const close = () => { if (mobile.current) mobile.current.open = false; if (more.current) more.current.open = false; if (supplierMenu.current) supplierMenu.current.open = false; };
   const primary: NavItem[] = [
-    { href: home + "#blog", label: zh ? "文章" : "Articles", active: articlePath },
+    { href: home.replace(/\/$/, "") + "/articles", label: zh ? "文章" : "Articles", active: articlePath },
     { href: "/tracker", label: zh ? "临床追踪" : "Clinical tracker", active: path === "/tracker" },
     { href: "/directory/suppliers", label: zh ? "供应商" : "Suppliers", active: path.startsWith("/directory/") || path.startsWith("/companies/") },
     { href: "/tools", label: zh ? "工具" : "Tools", active: path.startsWith("/tools") },

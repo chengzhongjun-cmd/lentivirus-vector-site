@@ -92,7 +92,7 @@ export default function HomePage({lang}: {lang: Lang}) {
         {"title":"Lentiviral Vector Manufacturing: A Comprehensive Guide for Cell and Gene Therapy Professionals","tag":"Manufacturing Intelligence","link":"/articles/lentiviral-vector-manufacturing","status":"live","readTime":"8 min read","publishedAt":"2026-12-20","summary":"Explore lentiviral vector manufacturing, CMC strategy, regulatory expectations, manufacturing costs and the emerging in vivo CAR-T landscape."},
         {"title":"Lentiviral Vector Downstream Purification: From Conventional Capture to Next-Generation Platforms","tag":"LVV Manufacturing · DSP","link":"/articles/lvv-downstream-purification-platforms","status":"live","readTime":"16 min read","publishedAt":"2026-12-20","summary":"An evidence-based comparison of conventional and emerging LVV purification platforms, functional recovery, impurity clearance and in vivo CAR-T quality considerations."},
         {
-          "title": "LVV Upstream Manufacturing in the Era of In Vivo CAR-T",
+          "title": "Lentiviral Vector Upstream Manufacturing in the Era of In Vivo CAR-T",
           "tag": "LVV Manufacturing · USP",
           "link": "/articles/lvv-upstream-manufacturing",
           "status": "live",
@@ -307,7 +307,7 @@ export default function HomePage({lang}: {lang: Lang}) {
         <div className="mx-auto max-w-7xl">
           <div className="mb-5">
             <p className="text-xs font-semibold uppercase tracking-widest text-teal-700">{lang === "en" ? "Independent industry analysis" : "独立行业分析"}</p>
-            <h1 className="mt-2 text-3xl font-bold tracking-tight md:text-5xl">{lang === "en" ? "Lentiviral vectors. In vivo CAR-T. CMC." : "慢病毒载体 · 体内 CAR-T · CMC"}</h1>
+            <h1 className="mt-2 text-3xl font-bold tracking-tight md:text-5xl">{lang === "en" ? "Lentiviral Vector Manufacturing, In Vivo CAR-T & CMC" : "慢病毒载体 · 体内 CAR-T · CMC"}</h1>
             <p className="mt-2 max-w-3xl text-slate-600">{lang === "en" ? "Clinical developments, vector manufacturing and the science of bringing advanced therapies to patients." : "聚焦临床进展、载体制造及先进疗法产业化。"}</p>
           </div>
           <nav aria-label={lang === "en" ? "Explore resources" : "探索资源"} className="mb-6 grid grid-cols-2 gap-2 md:grid-cols-3 md:gap-3 lg:grid-cols-5">
@@ -336,7 +336,7 @@ export default function HomePage({lang}: {lang: Lang}) {
       <section id="blog" className="px-4 py-9 sm:px-6 md:py-12">
         <div className="mx-auto max-w-7xl">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-            <div><h2 className="text-3xl font-bold tracking-tight">{t.blogTitle}</h2><p className="mt-2 text-slate-600">{t.blogSubtitle}</p></div>
+            <div><h2 className="text-3xl font-bold tracking-tight">{t.blogTitle}</h2><p className="mt-2 text-slate-600">{t.blogSubtitle}</p><Link className="mt-2 inline-block font-semibold text-teal-800 underline" href={lang === "zh" ? "/zh/articles" : "/articles"}>{lang === "zh" ? "按主题浏览全部文章摘要" : "Browse all technical articles by topic"}</Link></div>
             <div className="grid w-full gap-2 sm:w-auto sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
               <label className="text-sm font-semibold">{lang === "en" ? "Search articles" : "搜索文章"}<input type="search" value={query} onChange={e => setQuery(e.target.value)} className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-3" placeholder={t.labels.search}/></label>
               <label className="text-sm font-semibold">{lang === "en" ? "Topic" : "主题"}<select aria-label={lang === "en" ? "Topic" : "主题"} value={category} onChange={e=>setCategory(e.target.value)} className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-3"><option value="">{lang === "en" ? "All topics" : "全部主题"}</option>{categories.map(c=><option key={c}>{c}</option>)}</select></label>

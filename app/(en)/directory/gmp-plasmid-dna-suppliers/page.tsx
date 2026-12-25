@@ -1,3 +1,4 @@
+import { Breadcrumbs } from "@/components/SeoMarkup";
 import Link from "next/link";
 import type { Metadata } from "next";
 import data from "@/lib/plasmid-supplier-directory.json";
@@ -5,8 +6,8 @@ import PlasmidDirectory from "./PlasmidDirectory";
 
 const path = "/directory/gmp-plasmid-dna-suppliers";
 export const metadata: Metadata = {
-  title: "Global GMP Plasmid DNA Supplier Directory | US, Asia, Europe & UK",
-  description: "Find GMP plasmid DNA suppliers and CDMOs supporting cell and gene therapy, lentiviral vector manufacturing and other applications. Compare quality grades, scale, locations, catalog plasmids and public evidence. Filter and export CSV.",
+  title: "GMP Plasmid DNA Suppliers | Global Directory",
+  description: "Find GMP plasmid DNA suppliers for LVV and cell and gene therapy. Compare reported scale, quality grades, locations and public evidence. Filter and export CSV.",
   alternates: { canonical: path },
 };
 
@@ -18,6 +19,7 @@ export default function Page() {
     ["watchlist", "Watchlist"],
   ];
   return <main className="mx-auto max-w-7xl px-5 py-10 text-slate-900 md:py-14">
+    <Breadcrumbs items={[{"name": "LVV supplier directory", "path": "/directory/suppliers"}, {"name": "GMP plasmid DNA suppliers", "path": "/directory/gmp-plasmid-dna-suppliers"}]} />
     <nav aria-label="Related directories" className="mb-6 flex flex-wrap items-center gap-2 border-b border-slate-200 pb-4">
       <Link href="/directory/suppliers" className="text-sm font-semibold text-teal-800 hover:underline">Suppliers</Link>
       <span aria-hidden="true" className="text-slate-400">/</span>

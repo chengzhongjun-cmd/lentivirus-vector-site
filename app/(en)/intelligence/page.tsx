@@ -1,3 +1,4 @@
+import { Breadcrumbs } from "@/components/SeoMarkup";
 import { profiles, snapshot, changes, labels, catalog } from "@/lib/profiles";
 
 export const metadata = {
@@ -8,6 +9,7 @@ export const metadata = {
 
 export default function Intelligence() {
   return <main className="mx-auto w-full max-w-6xl px-5 py-12 text-slate-900">
+    <Breadcrumbs items={[{"name": "Corporate intelligence", "path": "/intelligence"}]} />
     <a href={catalog} className="font-semibold text-teal-800">← U.S. LVV directory</a>
     <h1 className="mt-5 text-4xl font-bold tracking-tight md:text-5xl">Corporate intelligence</h1>
     <p className="mt-4 max-w-2xl text-lg leading-8 text-slate-600">Explore organizations in the U.S. LVV directory and review changes in their editorial classification.</p>

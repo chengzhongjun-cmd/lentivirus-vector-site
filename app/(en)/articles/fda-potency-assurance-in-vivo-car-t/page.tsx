@@ -1,17 +1,12 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArticleIntro, ArticleEnd } from "@/components/ArticleExtras";
-import { localizedUrls } from "@/lib/seo";
+import { articleMetadata } from "@/lib/search-content";
+import { ArticleSeo } from "@/components/SeoMarkup";
 import { findArticle } from "@/lib/editorial";
 
 const slug = "fda-potency-assurance-in-vivo-car-t";
 const entry = findArticle(slug)!;
-export const metadata: Metadata = {
-  title: entry.title,
-  description: entry.summary,
-  alternates: localizedUrls("/articles/" + slug),
-  openGraph: { title: entry.title, description: entry.summary, type: "article", publishedTime: entry.date ?? undefined, url: "https://www.lentivirusvector.com/articles/" + slug },
-};
+export const metadata = articleMetadata("fda-potency-assurance-in-vivo-car-t");
 
 const sections = [
   {id:"background",title:"1. Regulatory background"},
@@ -90,6 +85,7 @@ function Sequence({items}: {items: string[][]}) {
 export default function ArticlePage() {
   const heading = "scroll-mt-24 pt-8 text-2xl font-bold tracking-tight text-slate-950 md:text-3xl";
   return <main className="mx-auto max-w-5xl px-6 py-12 md:py-16">
+    <ArticleSeo slug="fda-potency-assurance-in-vivo-car-t" />
     <Link href="/#expertise" className="text-sm font-semibold text-slate-600 underline">← Back to Technical Focus</Link>
     <p className="mt-8 text-sm font-semibold uppercase tracking-wider text-teal-700">Analytical Development · Regulatory CMC · In Vivo CAR-T</p>
     <h1 className="mt-4 text-4xl font-bold tracking-tight text-slate-950 md:text-5xl">{entry.title}</h1>

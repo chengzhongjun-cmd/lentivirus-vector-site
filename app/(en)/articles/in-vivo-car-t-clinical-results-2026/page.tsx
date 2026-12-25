@@ -1,12 +1,9 @@
-import { localizedUrls } from "@/lib/seo";
+import { articleMetadata } from "@/lib/search-content";
+import { ArticleSeo } from "@/components/SeoMarkup";
 import { ArticleIntro, ArticleEnd } from "@/components/ArticleExtras";
 import Link from "next/link";
 
-export const metadata = {
-  title: "In Vivo CAR-T Clinical Results 2026: CD19/CD20 vs BCMA",
-  description: "Clinical results from Legend, CARsgen, Kelonia and EsoBiotec, including vector dose, response durability, safety and lentiviral vector CMC implications.",
-  alternates: localizedUrls("/articles/in-vivo-car-t-clinical-results-2026"),
-};
+export const metadata = articleMetadata("in-vivo-car-t-clinical-results-2026");
 
 const cohorts = [
   ["Legend LB2501", "CD19/CD20", "19", "57.9% (11/19)", "57.9%"],
@@ -35,6 +32,7 @@ function DataTable({headers, rows}: {headers: string[]; rows: string[][]}) {
 export default function ArticlePage() {
   const heading = "pt-8 text-3xl font-bold tracking-tight text-slate-950";
   return <main className="max-w-5xl mx-auto px-6 py-16">
+    <ArticleSeo slug="in-vivo-car-t-clinical-results-2026" />
     <Link href="/" className="text-sm font-semibold text-slate-600 underline">← Back to home</Link>
     <p className="mt-8 text-sm font-semibold uppercase tracking-wider text-teal-700">Clinical landscape · CMC insights</p>
     <h1 className="mt-4 text-4xl md:text-6xl font-bold tracking-tight text-slate-950">In Vivo CAR-T Clinical Update 2026: CD19/CD20 and BCMA Results</h1>

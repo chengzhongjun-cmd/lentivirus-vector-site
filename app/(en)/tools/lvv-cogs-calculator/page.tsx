@@ -1,10 +1,11 @@
+import { Breadcrumbs } from "@/components/SeoMarkup";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Calculator from "./Calculator";
 
 export const metadata: Metadata = {
   title:"Lentiviral Vector COGS Calculator | Manufacturing Cost per Dose",
-  description:"Estimate lentiviral vector cost per dose and billion transducing units using your harvest volume, functional titer, DSP recovery, release probability and manufacturing cost. Includes methods and published references.",
+  description:"Estimate LVV manufacturing cost per dose and billion TU using harvest volume, functional titer, DSP recovery, release rate and batch cost. Review model assumptions.",
   alternates:{canonical:"/tools/lvv-cogs-calculator"},
 };
 
@@ -21,7 +22,7 @@ const formulas = [
 
 export default function Page() {
   return <main className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16">
-    <nav aria-label="Breadcrumb" className="mb-6 text-sm text-slate-600"><Link href="/tools" className="font-semibold text-teal-800 hover:underline">Tools</Link> <span aria-hidden="true"> / </span> LVV COGS calculator</nav>
+    <Breadcrumbs items={[{"name": "LVV manufacturing tools", "path": "/tools"}, {"name": "LVV COGS calculator", "path": "/tools/lvv-cogs-calculator"}]} />
     <h1 className="max-w-4xl text-4xl font-bold tracking-tight sm:text-5xl">Lentiviral vector manufacturing cost calculator</h1>
     <p className="mt-4 max-w-3xl text-lg leading-8 text-slate-600">Estimate cost per complete dose and cost per billion functional transducing units (TU) using your own measured manufacturing data and economic assumptions. Designed for LVV manufacturing and CMC budgeting.</p>
     <Calculator/>

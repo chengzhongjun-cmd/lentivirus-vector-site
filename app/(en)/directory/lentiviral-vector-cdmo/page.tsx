@@ -1,3 +1,4 @@
+import { Breadcrumbs } from "@/components/SeoMarkup";
 import type { Metadata } from "next";
 import Link from "next/link";
 import us from "@/lib/cdmo-directory.json";
@@ -7,7 +8,7 @@ import RegionNav from "./RegionNav";
 import GlobalDirectory from "./GlobalDirectory";
 
 export const metadata: Metadata = {
-  title: "Global Lentiviral Vector CDMO Directory | US, Asia, Europe & UK",
+  title: "Lentiviral Vector CDMO Directory | US, Asia, Europe & UK",
   description: "Search lentiviral vector CDMOs by region. Explore US, China, Taiwan, South Korea, Europe and UK manufacturing providers, public evidence, regional details and CSV export.",
   alternates: { canonical: "/directory/lentiviral-vector-cdmo" },
 };
@@ -20,6 +21,7 @@ export default function Page() {
     {label:"Europe & UK",href:base+"/europe",count:europe.records.filter(r=>["listed","emerging"].includes(r.status)).length,detail:"Documented and emerging"},
   ];
   return <main className="mx-auto max-w-7xl px-5 py-10 text-slate-900 md:py-14">
+    <Breadcrumbs items={[{"name": "LVV supplier directory", "path": "/directory/suppliers"}, {"name": "Global LVV CDMO directory", "path": "/directory/lentiviral-vector-cdmo"}]} />
     <RegionNav region="all" />
     <h1 className="text-4xl font-bold tracking-tight md:text-5xl">Lentiviral vector CDMO directory</h1>
     <p className="mt-5 max-w-4xl text-lg leading-8 text-slate-700">Find lentiviral vector (LVV) contract manufacturing providers across the United States, East Asia, Europe and the UK. Select a region for detailed local filters or search all regions below.</p>
