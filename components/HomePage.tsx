@@ -54,7 +54,7 @@ export default function HomePage({lang}: {lang: Lang}) {
         items: [
           ["USP", "Suspension cell culture, transient transfection, harvest strategy, scale-sensitive process variables.", "/articles/lvv-upstream-manufacturing"],
           ["DSP", "Clarification, nuclease treatment, chromatography, UF/DF, filtration, and recovery / impurity trade-offs.", "/articles/lvv-downstream-purification-platforms"],
-          ["Analytical Development", "What do functional titer and potency measurements tell us about lentiviral vector quality? Explore assay variability and the limits of comparisons across studies.", "/articles/beyond-functional-titer"],
+          ["Analytical Development", "Explore FDA potency assurance expectations, target-cell functional titer, assay variability and therapeutic biological activity for targeted LVV.", "/articles/fda-potency-assurance-in-vivo-car-t"],
           ["CMC & PPQ", "Risk-based process characterization, analytical readiness, control strategy, comparability, and validation planning.", "/articles/qbd-vs-speed"],
           ["Tech Transfer", "Knowledge transfer packages, equipment fit, CDMO alignment, gap assessments, and receiving-site readiness.", "/articles/tech-transfer-destroys-car-t-startups"],
           ["In-Vivo CAR-T", "Targeted-vector considerations, scalable purification, product-quality attributes, and emerging manufacturing challenges.", "/articles/in-vivo-car-t-clinical-results-2026"],
@@ -87,6 +87,7 @@ export default function HomePage({lang}: {lang: Lang}) {
         "AI-CMC Documentation Workflow Template",
       ],
       insights: [
+        {"title":"Implications of FDA’s 2026 Potency Assurance Guidance for Targeted Lentiviral Vector-Based In Vivo CAR-T","tag":"Analytical Development","link":"/articles/fda-potency-assurance-in-vivo-car-t","status":"live","readTime":"7 min read","publishedAt":"2026-12-25","summary":"How FDA’s November 2026 final guidance reshapes target-cell potency assays, functional titer interpretation, tLVV manufacturing controls, comparability and clinical development."},
         {"title":"Anito-cel vs. Carvykti: FDA Approval, Clinical Evidence and Sales Outlook","tag":"Clinical Intelligence","link":"/articles/anito-cel-vs-carvykti","status":"live","readTime":"4 min read","publishedAt":"2026-12-22","summary":"What supported FDA accelerated approval of Zenddmya? Compare the myeloma trials, neurological safety signals and treatment volumes behind a $2–4 billion annual sales scenario."},
         {"title":"Lentiviral Vector Manufacturing: A Comprehensive Guide for Cell and Gene Therapy Professionals","tag":"Manufacturing Intelligence","link":"/articles/lentiviral-vector-manufacturing","status":"live","readTime":"8 min read","publishedAt":"2026-12-20","summary":"Explore lentiviral vector manufacturing, CMC strategy, regulatory expectations, manufacturing costs and the emerging in vivo CAR-T landscape."},
         {"title":"Lentiviral Vector Downstream Purification: From Conventional Capture to Next-Generation Platforms","tag":"LVV Manufacturing · DSP","link":"/articles/lvv-downstream-purification-platforms","status":"live","readTime":"16 min read","publishedAt":"2026-12-20","summary":"An evidence-based comparison of conventional and emerging LVV purification platforms, functional recovery, impurity clearance and in vivo CAR-T quality considerations."},
@@ -169,7 +170,7 @@ export default function HomePage({lang}: {lang: Lang}) {
         items: [
           ["上游 USP", "悬浮培养、瞬时转染、收获策略及与规模相关的关键工艺变量。", "/articles/lvv-upstream-manufacturing"],
           ["下游 DSP", "澄清、核酸酶处理、层析、超滤/透析过滤及过滤回收率与杂质控制。", "/articles/lvv-downstream-purification-platforms"],
-          ["分析方法开发", "功能滴度和效价检测能反映慢病毒载体的哪些质量特征？了解检测结果的变异性，以及不同研究之间的数据可比性。", "/articles/beyond-functional-titer"],
+          ["分析方法开发", "解读 FDA 效价保证指南，探讨靶向慢病毒载体的目标细胞功能滴度、分析方法变异及治疗相关生物活性。", "/articles/fda-potency-assurance-in-vivo-car-t"],
           ["CMC 与 PPQ", "基于风险的工艺表征、分析方法准备度、控制策略、可比性和验证规划。", "/articles/qbd-vs-speed"],
           ["技术转移", "技术转移包、设备适配、CDMO 协同、差距分析及接收方准备度。", "/articles/tech-transfer-destroys-car-t-startups"],
           ["体内 CAR-T", "靶向载体、可放大纯化、产品质量属性及新兴制造挑战。", "/articles/in-vivo-car-t-clinical-results-2026"],
@@ -202,6 +203,7 @@ export default function HomePage({lang}: {lang: Lang}) {
         "AI-CMC 文件工作流模板",
       ],
       insights: [
+        {"title":"FDA 2026 年效价保证指南对靶向慢病毒载体体内 CAR-T 的启示（中文摘要）","tag":"分析方法开发","link":"/articles/fda-potency-assurance-in-vivo-car-t","status":"live","readTime":"1 分钟阅读","publishedAt":"2026-12-25","summary":"解读 FDA 2026 年效价保证指南，探讨靶向慢病毒载体效价、检测方法、制造控制、可比性及临床开发的影响。"},
         {"title":"Anito-cel 与 Carvykti：FDA 批准依据、临床证据与销售前景（中文摘要）","tag":"临床洞察","link":"/articles/anito-cel-vs-carvykti","status":"live","readTime":"1 分钟阅读","publishedAt":"2026-12-22","summary":"两款 BCMA CAR-T 的适应证、缓解深度和神经系统安全性有何差异？从治疗人数看年销售额达到 20 亿至 40 亿美元的条件。"},
         {"title":"慢病毒载体制造：细胞与基因治疗专业人士综合指南（中文摘要）","tag":"制造洞察","link":"/articles/lentiviral-vector-manufacturing","status":"live","readTime":"1 分钟阅读","publishedAt":"2026-12-20","summary":"慢病毒载体制造关系到临床供应、产品质量和商业化成本。本文比较体外与体内 CAR-T 的供应模式，分析自建产能与委托生产的取舍，并讨论技术转移、监管要求以及人工智能在知识管理中的作用。评估制造能力时，应结合数据来源、产品开发阶段与长期供应表现，谨慎解读单项指标。"},
         {"title":"慢病毒载体下游纯化：从传统捕获到新一代纯化平台（中文摘要）","tag":"LVV 制造 · DSP","link":"/articles/lvv-downstream-purification-platforms","status":"live","readTime":"1 分钟阅读","publishedAt":"2026-12-20","summary":"比较传统与新一代慢病毒载体下游纯化技术、功能回收、杂质清除以及体内 CAR-T 的载体质量要求。"},
@@ -364,6 +366,7 @@ export default function HomePage({lang}: {lang: Lang}) {
                 <h3 className="mb-3 text-xl font-semibold">{name}</h3>
                 <p className="grow leading-relaxed text-slate-600">{detail}</p>
                 <a href={localArticle(path)} aria-label={lang === "en" ? `Read related analysis for ${name}` : `阅读${name}相关分析`} className="mt-4 inline-block font-semibold text-teal-800 underline">{lang === "en" ? "Read related analysis" : "阅读相关分析"}</a>
+                {path === "/articles/fda-potency-assurance-in-vivo-car-t" && <a href={localArticle("/articles/beyond-functional-titer")} className="mt-2 inline-block text-sm font-semibold text-teal-800 underline">{lang === "en" ? "Related: LVV quality and clinical outcomes" : "相关文章：载体质量与临床结局"}</a>}
               </div>
             ))}
           </div>
