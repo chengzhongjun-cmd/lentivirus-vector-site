@@ -281,9 +281,10 @@ export default function HomePage({lang}: {lang: Lang}) {
     (a.title + " " + a.tag + " " + (a.summary ?? "")).toLowerCase().includes(query.trim().toLowerCase())
   );
   const quickLinks = [
-    ["#blog", lang === "en" ? "Technical articles" : "技术文章", lang === "en" ? "Process development & CMC" : "工艺开发与 CMC"],
-    ["/tracker", t.resources.tracker, lang === "en" ? "Clinical data & disclosures" : "临床数据与披露"],
     ["/directory/lentiviral-vector-cdmo", lang === "en" ? "LVV CDMO" : "慢病毒载体 CDMO", lang === "en" ? "Find manufacturing partners" : "寻找生产合作伙伴"],
+    ["/directory/gmp-plasmid-dna-suppliers", lang === "en" ? "GMP plasmid suppliers" : "GMP 质粒供应商", lang === "en" ? "Global plasmid DNA directory" : "全球质粒 DNA 供应商目录"],
+    ["/tracker", t.resources.tracker, lang === "en" ? "Clinical data & disclosures" : "临床数据与披露"],
+    ["#blog", lang === "en" ? "Technical articles" : "技术文章", lang === "en" ? "Process development & CMC" : "工艺开发与 CMC"],
     ["/tools", lang === "en" ? "Manufacturing tools" : "制造工具", lang === "en" ? "Calculators & scorecards" : "计算器与评分表"],
   ];
 
@@ -307,7 +308,7 @@ export default function HomePage({lang}: {lang: Lang}) {
             <h1 className="mt-2 text-3xl font-bold tracking-tight md:text-5xl">{lang === "en" ? "Lentiviral vectors. In vivo CAR-T. CMC." : "慢病毒载体 · 体内 CAR-T · CMC"}</h1>
             <p className="mt-2 max-w-3xl text-slate-600">{lang === "en" ? "Clinical developments, vector manufacturing and the science of bringing advanced therapies to patients." : "聚焦临床进展、载体制造及先进疗法产业化。"}</p>
           </div>
-          <nav aria-label={lang === "en" ? "Explore resources" : "探索资源"} className="mb-6 grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-3">
+          <nav aria-label={lang === "en" ? "Explore resources" : "探索资源"} className="mb-6 grid grid-cols-2 gap-2 md:grid-cols-3 md:gap-3 lg:grid-cols-5">
             {quickLinks.map(([href,title,description]) => <Link key={href} href={href} className="group min-w-0 rounded-xl border border-slate-200 bg-slate-50 p-3 hover:border-teal-600 hover:bg-teal-50 sm:p-4"><span className="block text-sm font-bold leading-snug text-slate-950 sm:text-base">{title} <span className="text-teal-800" aria-hidden="true">→</span></span><span className="mt-1 block text-xs leading-5 text-slate-600 sm:text-sm">{description}</span></Link>)}
           </nav>
           {featuredArticle && <article className="grid overflow-hidden rounded-2xl bg-slate-950 text-white md:grid-cols-[1.55fr_0.75fr]">
