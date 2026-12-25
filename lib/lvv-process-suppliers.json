@@ -1,0 +1,1119 @@
+{
+  "as_of": "2026-12-25",
+  "upstream": [
+    {
+      "id": "u-001",
+      "category": "Cell culture media",
+      "supplier": "Thermo Fisher Scientific (Gibco)",
+      "country": "United States",
+      "region": "US",
+      "product": "CTS LV-MAX Production Medium",
+      "scope": "LVV-specific",
+      "quality": "CTS product",
+      "note": "Defined medium marketed for lentiviral vector production; verify product-specific qualification.",
+      "sources": [
+        "https://www.thermofisher.com/order/catalog/product/A4124001"
+      ]
+    },
+    {
+      "id": "u-002",
+      "category": "Cell culture media",
+      "supplier": "FUJIFILM Biosciences",
+      "country": "Japan",
+      "region": "Asia",
+      "product": "BalanCD HEK293",
+      "scope": "LVV-specific",
+      "quality": "Grade to verify",
+      "note": "HEK293 medium marketed for viral vector applications; confirm exact formulation and grade.",
+      "sources": [
+        "https://fujifilmbiosciences.fujifilm.com/us/cell-lines/hek293-cells/balancd-hek293.html"
+      ]
+    },
+    {
+      "id": "u-003",
+      "category": "Cell culture media",
+      "supplier": "Cytiva",
+      "country": "United States",
+      "region": "US",
+      "product": "HyCell TransFx-H",
+      "scope": "General bioprocess",
+      "quality": "Grade to verify",
+      "note": "HEK293 culture medium; verify suitability for intended LVV platform.",
+      "sources": [
+        "https://cdn.cytivalifesciences.com/api/public/content/digi-17556-original#page=1"
+      ]
+    },
+    {
+      "id": "u-004",
+      "category": "Cell culture media",
+      "supplier": "Merck KGaA (MilliporeSigma)",
+      "country": "Germany",
+      "region": "Europe & UK",
+      "product": "EX-CELL CD HEK293 Viral Vector Medium",
+      "scope": "LVV-specific",
+      "quality": "Grade to verify",
+      "note": "Chemically defined viral vector medium; verify commercial SKU and quality package.",
+      "sources": [
+        "https://www.sigmaaldrich.com/AS/en/product/sigma/14385c",
+        "https://www.sigmaaldrich.com/US/en/products/pharma-and-biopharma-manufacturing/bioprocessing-cell-culture/viral-vector-upstream-platforms"
+      ]
+    },
+    {
+      "id": "u-005",
+      "category": "Cell culture media",
+      "supplier": "Sartorius",
+      "country": "Germany",
+      "region": "Europe & UK",
+      "product": "4Cell HEK293 TF CD Medium",
+      "scope": "LVV-specific",
+      "quality": "Grade to verify",
+      "note": "HEK293 medium positioned for viral vector production.",
+      "sources": [
+        "https://shop.sartorius.com/us/p/4cell-hek293-tf-cd-medium-1l-bottle/861-0001"
+      ]
+    },
+    {
+      "id": "u-006",
+      "category": "Cell culture media",
+      "supplier": "Lonza",
+      "country": "Switzerland",
+      "region": "Europe & UK",
+      "product": "Pro293s and Pro293a",
+      "scope": "General bioprocess",
+      "quality": "Grade to verify",
+      "note": "HEK293 medium family; confirm manufacturing grade and LVV application.",
+      "sources": [
+        "https://knowledge.lonza.com/cell?id=46"
+      ]
+    },
+    {
+      "id": "u-007",
+      "category": "Cell culture media",
+      "supplier": "Duoning Biotech",
+      "country": "China",
+      "region": "Asia",
+      "product": "Transpro HEK293 media",
+      "scope": "General bioprocess",
+      "quality": "Grade to verify",
+      "note": "Supplier catalog covers HEK293 media; confirm the product and quality documentation.",
+      "sources": [
+        "https://www.duoningbio.com/data/upload/20240718/6698818030676.pdf#page=14"
+      ]
+    },
+    {
+      "id": "u-008",
+      "category": "Cell culture media",
+      "supplier": "ExCell Bio",
+      "country": "China",
+      "region": "Asia",
+      "product": "OptiVitro HE01",
+      "scope": "LVV-specific",
+      "quality": "Supplier-reported GMP standard",
+      "note": "Supplier describes LVV application and GMP-standard production; verify exact SKU.",
+      "sources": [
+        "https://www.excellbio.com/companynews/info.aspx?itemid=1210"
+      ]
+    },
+    {
+      "id": "u-009",
+      "category": "Cell culture media",
+      "supplier": "Sino Biological",
+      "country": "China",
+      "region": "Asia",
+      "product": "SMM 293-CD1",
+      "scope": "LVV-specific",
+      "quality": "Grade to verify",
+      "note": "Listed in lentivirus packaging offering; verify exact manufacturing grade.",
+      "sources": [
+        "https://us.sinobiological.com/research/car-t-therapy/lentivirus-packaging"
+      ]
+    },
+    {
+      "id": "u-010",
+      "category": "Cell culture media",
+      "supplier": "OPM Biosciences",
+      "country": "China",
+      "region": "Asia",
+      "product": "HEK293 medium offering",
+      "scope": "General bioprocess",
+      "quality": "Grade to verify",
+      "note": "HEK293 culture media platform; verify LVV-specific evidence and quality grade.",
+      "sources": [
+        "https://en.opmbiosciences.com/solution/detail/1007322607600537600?platid=1009810255590199296"
+      ]
+    },
+    {
+      "id": "u-011",
+      "category": "Cell culture media",
+      "supplier": "Corning",
+      "country": "United States",
+      "region": "US",
+      "product": "HEK293 SFM",
+      "scope": "General bioprocess",
+      "quality": "Grade to verify",
+      "note": "HEK293 serum-free medium documentation; verify clinical manufacturing suitability.",
+      "sources": [
+        "https://www.corning.com/catalog/cls/documents/protocols/CLS-AN-798DOC.pdf#page=1"
+      ]
+    },
+    {
+      "id": "u-012",
+      "category": "Cell culture media",
+      "supplier": "Ajinomoto CELLiST Korea",
+      "country": "South Korea",
+      "region": "Asia",
+      "product": "CELLiST HEK293 media",
+      "scope": "General bioprocess",
+      "quality": "Grade to verify",
+      "note": "HEK293 media portfolio; LVV-specific application not established by cited document.",
+      "sources": [
+        "https://www.ajinomotocellistkorea.com/en/company_news_en/44?page=1"
+      ]
+    },
+    {
+      "id": "u-013",
+      "category": "Transfection reagents",
+      "supplier": "Sartorius (Polyplus)",
+      "country": "France",
+      "region": "Europe & UK",
+      "product": "PEIpro-GMP",
+      "scope": "LVV-specific",
+      "quality": "Supplier-listed GMP product",
+      "note": "Supplier markets GMP transfection reagent; verify exact quality documentation.",
+      "sources": [
+        "https://shop.sartorius.com/ww/p/peipro-gmp/102000008"
+      ]
+    },
+    {
+      "id": "u-014",
+      "category": "Transfection reagents",
+      "supplier": "Sartorius (Polyplus)",
+      "country": "France",
+      "region": "Europe & UK",
+      "product": "FectoVIR-LV GMP",
+      "scope": "LVV-specific",
+      "quality": "Supplier-listed GMP product",
+      "note": "LVV-specific transfection product with supplier-listed GMP grade.",
+      "sources": [
+        "https://shop.sartorius.com/in/p/fectovir-lv-gmp-100-ml-bottle/102000151"
+      ]
+    },
+    {
+      "id": "u-015",
+      "category": "Transfection reagents",
+      "supplier": "Mirus Bio",
+      "country": "United States",
+      "region": "US",
+      "product": "VirusGEN GMP LV Transfection Kit",
+      "scope": "LVV-specific",
+      "quality": "Supplier-listed GMP product",
+      "note": "LVV-specific kit for manufacturing; verify individual component documentation.",
+      "sources": [
+        "https://www.mirusbio.com/product/virusgen-gmp-lv-transfection-kit/"
+      ]
+    },
+    {
+      "id": "u-016",
+      "category": "Transfection reagents",
+      "supplier": "Thermo Fisher Scientific (Gibco)",
+      "country": "United States",
+      "region": "US",
+      "product": "CTS LV-MAX Transfection Kit",
+      "scope": "LVV-specific",
+      "quality": "CTS product",
+      "note": "LVV-specific kit; CTS designation is not an independent GMP qualification.",
+      "sources": [
+        "https://www.thermofisher.com/order/catalog/product/A4132602"
+      ]
+    },
+    {
+      "id": "u-017",
+      "category": "Transfection reagents",
+      "supplier": "Polysciences",
+      "country": "United States",
+      "region": "US",
+      "product": "MAXgene GMP",
+      "scope": "General bioprocess",
+      "quality": "Supplier-listed GMP product",
+      "note": "GMP-designated transfection reagent; check LVV applicability and documentation.",
+      "sources": [
+        "https://polysciences.com/products/maxgenetm-gmp-transfection-reagent"
+      ]
+    },
+    {
+      "id": "u-018",
+      "category": "Transfection reagents",
+      "supplier": "Yeasen Biotechnology",
+      "country": "China",
+      "region": "Asia",
+      "product": "UltraLV transfection reagent",
+      "scope": "LVV-specific",
+      "quality": "Grade to verify",
+      "note": "LVV-oriented product; confirm exact GMP SKU rather than assuming catalog grade.",
+      "sources": [
+        "https://www.yeasenbio.com/products/40825"
+      ]
+    },
+    {
+      "id": "u-019",
+      "category": "Transfection reagents",
+      "supplier": "OPM Biosciences",
+      "country": "China",
+      "region": "Asia",
+      "product": "OPM-TR01",
+      "scope": "General bioprocess",
+      "quality": "Grade to verify",
+      "note": "Transfection reagent offering; verify LVV application and manufacturing grade.",
+      "sources": [
+        "https://www.opmbiosciences.com/solution/product/1002218942736896000"
+      ]
+    },
+    {
+      "id": "u-020",
+      "category": "Transfection reagents",
+      "supplier": "Sino Biological",
+      "country": "China",
+      "region": "Asia",
+      "product": "Sinofection STF02",
+      "scope": "General bioprocess",
+      "quality": "Grade to verify",
+      "note": "Transfection reagent; verify specific clinical manufacturing qualification.",
+      "sources": [
+        "https://www.sinobiological.com/other-products/sinofection-transfection-reagent-stf02"
+      ]
+    },
+    {
+      "id": "u-021",
+      "category": "Enhancers & complex formation",
+      "supplier": "Mirus Bio",
+      "country": "United States",
+      "region": "US",
+      "product": "VirusGEN LV enhancer and kit components",
+      "scope": "LVV-specific",
+      "quality": "Kit components; verify grade",
+      "note": "Supplier-listed kit components; confirm standalone availability and documentation.",
+      "sources": [
+        "https://www.mirusbio.com/product/virusgen-gmp-lv-transfection-kit/",
+        "https://www.mirusbio.com/faqs/faqs-virus-production/faqs-transit-virusgen-lv-transfection/"
+      ]
+    },
+    {
+      "id": "u-022",
+      "category": "Enhancers & complex formation",
+      "supplier": "Thermo Fisher Scientific (Gibco)",
+      "country": "United States",
+      "region": "US",
+      "product": "CTS LV-MAX enhancer and supplement",
+      "scope": "LVV-specific",
+      "quality": "Kit components; verify grade",
+      "note": "Components of CTS LV-MAX kit; confirm availability and grade individually.",
+      "sources": [
+        "https://www.thermofisher.com/order/catalog/product/A4132602"
+      ]
+    },
+    {
+      "id": "u-023",
+      "category": "Cell culture additives & supplements",
+      "supplier": "Sartorius",
+      "country": "Germany",
+      "region": "Europe & UK",
+      "product": "4Cell HEK293 FS_2 Feed",
+      "scope": "General bioprocess",
+      "quality": "Grade to verify",
+      "note": "HEK293 feed product; verify intended application and quality grade.",
+      "sources": [
+        "https://shop.sartorius.com/us/p/4cell-hek293-fs-2-feed-1l-bottle/880-0001"
+      ]
+    },
+    {
+      "id": "u-024",
+      "category": "Cell culture additives & supplements",
+      "supplier": "Duoning Biotech",
+      "country": "China",
+      "region": "Asia",
+      "product": "Transpro feed",
+      "scope": "General bioprocess",
+      "quality": "Grade to verify",
+      "note": "Feed product from supplier media catalog; confirm exact grade.",
+      "sources": [
+        "https://www.duoningbio.com/data/upload/20240718/6698818030676.pdf#page=14"
+      ]
+    },
+    {
+      "id": "u-025",
+      "category": "Cell culture additives & supplements",
+      "supplier": "Thermo Fisher Scientific (Gibco)",
+      "country": "United States",
+      "region": "US",
+      "product": "CTS GlutaMAX supplement",
+      "scope": "General bioprocess",
+      "quality": "CTS product",
+      "note": "Cell culture supplement; verify intended use with supplier.",
+      "sources": [
+        "https://www.thermofisher.com/us/en/home/clinical/cell-gene-therapy/cell-therapy/cell-therapy-systems/cell-therapy-systems-immunotherapy-tcell-dendritic-cell-products.html?open=questions"
+      ]
+    },
+    {
+      "id": "u-026",
+      "category": "Cell culture additives & supplements",
+      "supplier": "BASF",
+      "country": "Germany",
+      "region": "Europe & UK",
+      "product": "Kolliphor P 188 Bio",
+      "scope": "General bioprocess",
+      "quality": "Grade to verify",
+      "note": "Cell culture excipient portfolio; verify grade and regulatory documentation.",
+      "sources": [
+        "https://download.basf.com/p1/EN_StaticDocuments_28199/en/Technical_Information_Technical_Information_English.pdf#page=2"
+      ]
+    },
+    {
+      "id": "u-027",
+      "category": "Cell culture additives & supplements",
+      "supplier": "Sino Biological",
+      "country": "China",
+      "region": "Asia",
+      "product": "SMS 293-SUPI",
+      "scope": "Research / adjacent",
+      "quality": "Research use; verify grade",
+      "note": "HEK293 supplement; do not infer GMP availability.",
+      "sources": [
+        "https://us.sinobiological.com/other-products/cell-culture-m293-supi"
+      ]
+    },
+    {
+      "id": "u-028",
+      "category": "Bioreactors",
+      "supplier": "Sartorius",
+      "country": "Germany",
+      "region": "Europe & UK",
+      "product": "Biostat STR and Ambr",
+      "scope": "General bioprocess",
+      "quality": "Equipment; qualify configuration",
+      "note": "Single-use stirred-tank and development bioreactor families.",
+      "sources": [
+        "https://www.sartorius.com/en/products/fermentation-bioreactors/single-use-bioreactors"
+      ]
+    },
+    {
+      "id": "u-029",
+      "category": "Bioreactors",
+      "supplier": "Thermo Fisher Scientific",
+      "country": "United States",
+      "region": "US",
+      "product": "HyPerforma and DynaDrive",
+      "scope": "General bioprocess",
+      "quality": "Equipment; qualify configuration",
+      "note": "Single-use bioreactor product families; verify configuration and support.",
+      "sources": [
+        "https://www.thermofisher.com/us/en/home/bioprocessing/products/bioreactors/single-use-hyperforma.html",
+        "https://www.thermofisher.com/us/en/home/bioprocessing/products/bioreactors/single-use-dynadrive.html"
+      ]
+    },
+    {
+      "id": "u-030",
+      "category": "Bioreactors",
+      "supplier": "Cytiva",
+      "country": "United States",
+      "region": "US",
+      "product": "Xcellerex XDR",
+      "scope": "General bioprocess",
+      "quality": "Equipment; qualify configuration",
+      "note": "Single-use stirred-tank bioreactor family.",
+      "sources": [
+        "https://cdn.cytivalifesciences.com/api/public/content/digi-23694-pdf#page=1"
+      ]
+    },
+    {
+      "id": "u-031",
+      "category": "Bioreactors",
+      "supplier": "Cytiva",
+      "country": "United States",
+      "region": "US",
+      "product": "iCELLis",
+      "scope": "LVV-specific",
+      "quality": "Equipment; qualify configuration",
+      "note": "Fixed-bed bioreactor family marketed for viral vectors; assess intended platform.",
+      "sources": [
+        "https://cdn.cytivalifesciences.com/api/public/content/v0O9uvLpPEKaoE2FK2YErw-pdf#page=5"
+      ]
+    },
+    {
+      "id": "u-032",
+      "category": "Bioreactors",
+      "supplier": "Eppendorf",
+      "country": "Germany",
+      "region": "Europe & UK",
+      "product": "BioBLU c",
+      "scope": "Research / adjacent",
+      "quality": "Equipment; qualify configuration",
+      "note": "Single-use vessels; confirm intended manufacturing configuration and qualification.",
+      "sources": [
+        "https://www.eppendorf.com/us-en/Products/Bioprocess/Single-Use-Bioreactors/BioBLUc-Single-Use-Bioreactors-p-PF-157954"
+      ]
+    },
+    {
+      "id": "u-033",
+      "category": "Bioreactors",
+      "supplier": "ABEC",
+      "country": "United States",
+      "region": "US",
+      "product": "CSR single-use systems",
+      "scope": "General bioprocess",
+      "quality": "Equipment; qualify configuration",
+      "note": "Single-use bioreactor systems; verify intended configuration.",
+      "sources": [
+        "https://www.abec.com/single-use-systems/"
+      ]
+    },
+    {
+      "id": "u-034",
+      "category": "Bioreactors",
+      "supplier": "Duoning Biotech",
+      "country": "China",
+      "region": "Asia",
+      "product": "DuoBioX Pro and DuoWave",
+      "scope": "General bioprocess",
+      "quality": "Equipment; qualify configuration",
+      "note": "Single-use stirred and wave-type bioreactor families.",
+      "sources": [
+        "https://www.duoningbio.com/product/duobiox-pro-single-use-bioreactor",
+        "https://www.duoningbio.com/en/product/duowave-wave-type-single-use-bioreactor"
+      ]
+    },
+    {
+      "id": "u-035",
+      "category": "Bioreactors",
+      "supplier": "Tofflon",
+      "country": "China",
+      "region": "Asia",
+      "product": "Single-use bioreactor",
+      "scope": "General bioprocess",
+      "quality": "Equipment; qualify configuration",
+      "note": "Supplier equipment portfolio; verify model and qualification support.",
+      "sources": [
+        "https://en.tofflon.com/api/product_details?id=96"
+      ]
+    },
+    {
+      "id": "u-036",
+      "category": "Bioreactors",
+      "supplier": "Univercells Technologies",
+      "country": "Belgium",
+      "region": "Europe & UK",
+      "product": "scale-X carbo",
+      "scope": "General bioprocess",
+      "quality": "Equipment; qualify configuration",
+      "note": "Fixed-bed bioreactor platform; verify application-specific evidence.",
+      "sources": [
+        "https://www.univercellstech.com/products/scale-x-carbo/"
+      ]
+    },
+    {
+      "id": "u-037",
+      "category": "Cell retention systems",
+      "supplier": "Repligen",
+      "country": "United States",
+      "region": "US",
+      "product": "XCell ATF",
+      "scope": "General bioprocess",
+      "quality": "Equipment; qualify configuration",
+      "note": "Cell retention technology; not a claim of validated LVV performance.",
+      "sources": [
+        "https://www.repligen.com/products/upstream-filtration/xcell-atf"
+      ]
+    }
+  ],
+  "downstream": [
+    {
+      "id": "d-001",
+      "category": "Chromatography membranes",
+      "supplier": "Cytiva (Pall portfolio)",
+      "country": "United States",
+      "region": "US",
+      "product": "Mustang Q",
+      "scope": "General bioprocess",
+      "quality": "Bioprocess consumable; verify grade",
+      "note": "Anion exchange membrane family; confirm exact SKU and application evidence.",
+      "sources": [
+        "https://cdn.cytivalifesciences.com/api/public/content/sY1UbXkSMkewfI-024WbYg-pdf#page=1"
+      ]
+    },
+    {
+      "id": "d-002",
+      "category": "Chromatography membranes",
+      "supplier": "Sartorius",
+      "country": "Germany",
+      "region": "Europe & UK",
+      "product": "Sartobind Q and S",
+      "scope": "General bioprocess",
+      "quality": "Bioprocess consumable; verify grade",
+      "note": "Ion exchange membrane family; verify application-specific documentation.",
+      "sources": [
+        "https://api.sartorius.com/document-hub/dam/download/10421/Sartobind-Q-S-4-and-8-mm-Datasheet-en-B.pdf#page=1"
+      ]
+    },
+    {
+      "id": "d-003",
+      "category": "Chromatography membranes",
+      "supplier": "Merck KGaA (MilliporeSigma)",
+      "country": "Germany",
+      "region": "Europe & UK",
+      "product": "Natrix Q",
+      "scope": "General bioprocess",
+      "quality": "Bioprocess consumable; verify grade",
+      "note": "Membrane chromatography portfolio; not evidence of validated LVV capture.",
+      "sources": [
+        "https://www.merckmillipore.com/WS/en/products/pharma-and-biopharma-manufacturing/chromatography-bioprocessing/membrane-chromatography?term=natrix+q"
+      ]
+    },
+    {
+      "id": "d-004",
+      "category": "Depth filters & clarification",
+      "supplier": "Sartorius",
+      "country": "Germany",
+      "region": "Europe & UK",
+      "product": "Sartoclear",
+      "scope": "General bioprocess",
+      "quality": "Bioprocess consumable; verify grade",
+      "note": "Depth filtration product family for harvest clarification.",
+      "sources": [
+        "https://shop.sartorius.com/us/p/sartoclear-depth-filter-cell-clarification-and-contaminant-removal-technologies/M_Sartoclear_Depth_Filter"
+      ]
+    },
+    {
+      "id": "d-005",
+      "category": "Depth filters & clarification",
+      "supplier": "Merck KGaA (MilliporeSigma)",
+      "country": "Germany",
+      "region": "Europe & UK",
+      "product": "Millistak+",
+      "scope": "General bioprocess",
+      "quality": "Bioprocess consumable; verify grade",
+      "note": "Depth filtration portfolio; verify exact media and documentation.",
+      "sources": [
+        "https://www.merckmillipore.com/SN/en/products/pharma-and-biopharma-manufacturing/clarification-harvest/clarification-depth-filters-pretreatment-solutions"
+      ]
+    },
+    {
+      "id": "d-006",
+      "category": "Depth filters & clarification",
+      "supplier": "Thermo Fisher Scientific (former Solventum P&F)",
+      "country": "United States",
+      "region": "US",
+      "product": "Zeta Plus",
+      "scope": "General bioprocess",
+      "quality": "Bioprocess consumable; verify grade",
+      "note": "Legacy product documentation; acquired purification and filtration business in 2025.",
+      "sources": [
+        "https://www.solventum.com/en-us/home/v/v000085212/",
+        "https://ir.thermofisher.com/investors/news-events/news/news-details/2025/Thermo-Fisher-Scientific-Completes-Acquisition-of-Solventums-Purification-and-Filtration-Business/default.aspx"
+      ]
+    },
+    {
+      "id": "d-007",
+      "category": "Continuous centrifugation",
+      "supplier": "GEA",
+      "country": "Germany",
+      "region": "Europe & UK",
+      "product": "Pharma Separator aseptic C",
+      "scope": "General bioprocess",
+      "quality": "Equipment; qualify configuration",
+      "note": "Pharmaceutical clarification separator; verify intended application.",
+      "sources": [
+        "https://www.gea.com/en/products/centrifuges-separation/centrifugal-separator/clarifier/pharma-separator-aseptic-c/"
+      ]
+    },
+    {
+      "id": "d-008",
+      "category": "Continuous centrifugation",
+      "supplier": "Alfa Laval",
+      "country": "Sweden",
+      "region": "Europe & UK",
+      "product": "Culturefuge",
+      "scope": "General bioprocess",
+      "quality": "Equipment; qualify configuration",
+      "note": "Cell culture separation equipment; verify LVV-specific evidence.",
+      "sources": [
+        "https://www.alfalaval.us/culturefuge/"
+      ]
+    },
+    {
+      "id": "d-009",
+      "category": "Continuous centrifugation",
+      "supplier": "CARR Biosystems",
+      "country": "United States",
+      "region": "US",
+      "product": "UniFuge",
+      "scope": "General bioprocess",
+      "quality": "Equipment; qualify configuration",
+      "note": "Single-use centrifuge portfolio; confirm operating mode and application.",
+      "sources": [
+        "https://www.carrbiosystems.com/products/single-use-centrifuges"
+      ]
+    },
+    {
+      "id": "d-010",
+      "category": "Continuous centrifugation",
+      "supplier": "Thermo Fisher Scientific",
+      "country": "United States",
+      "region": "US",
+      "product": "Sorvall CC40 continuous-flow ultracentrifuge",
+      "scope": "Research / adjacent",
+      "quality": "Equipment; qualify configuration",
+      "note": "Continuous-flow ultracentrifuge; not equivalent to a harvest clarification separator.",
+      "sources": [
+        "https://www.thermofisher.com/us/en/home/life-science/lab-equipment/lab-centrifuges/models.html"
+      ]
+    },
+    {
+      "id": "d-011",
+      "category": "Nucleases",
+      "supplier": "Merck KGaA (MilliporeSigma)",
+      "country": "Germany",
+      "region": "Europe & UK",
+      "product": "Benzonase endonuclease",
+      "scope": "General bioprocess",
+      "quality": "Grade to verify",
+      "note": "Supplier provides multiple grades; verify specific SKU and quality documentation.",
+      "sources": [
+        "https://www.merckmillipore.com/INTL/en/products/biopharmaceutical-manufacturing/harvest/cleavage-lysis-purification-harvest/benzonase-endonuclease/bnCb.qB.NXkAAAFDei54saSR%2Cnav"
+      ]
+    },
+    {
+      "id": "d-012",
+      "category": "Nucleases",
+      "supplier": "c-LEcta",
+      "country": "Germany",
+      "region": "Europe & UK",
+      "product": "DENARASE",
+      "scope": "General bioprocess",
+      "quality": "Grade to verify",
+      "note": "Bioprocess nuclease portfolio; verify exact commercial grade.",
+      "sources": [
+        "https://www.c-lecta.com/products/pharma/denarase"
+      ]
+    },
+    {
+      "id": "d-013",
+      "category": "Nucleases",
+      "supplier": "ArcticZymes Technologies",
+      "country": "Norway",
+      "region": "Europe & UK",
+      "product": "Salt Active Nuclease family",
+      "scope": "General bioprocess",
+      "quality": "Grade to verify",
+      "note": "Bioprocess nuclease offering; match product documentation to intended use.",
+      "sources": [
+        "https://www.arcticzymes.com/product-details/bioprocessing-with-salt-active-nucleases-high-salt-conditions"
+      ]
+    },
+    {
+      "id": "d-014",
+      "category": "Nucleases",
+      "supplier": "Yeasen Biotechnology",
+      "country": "China",
+      "region": "Asia",
+      "product": "UltraNuclease GMP",
+      "scope": "General bioprocess",
+      "quality": "Supplier-listed GMP product",
+      "note": "GMP-designated product; verify release specifications and supply documentation.",
+      "sources": [
+        "https://www.yeasenbio.com/products/20157"
+      ]
+    },
+    {
+      "id": "d-015",
+      "category": "Nucleases",
+      "supplier": "Sino Biological",
+      "country": "China",
+      "region": "Asia",
+      "product": "SuperNuclease GMP",
+      "scope": "General bioprocess",
+      "quality": "Supplier-listed GMP product",
+      "note": "GMP-designated nuclease; verify exact SKU and intended use.",
+      "sources": [
+        "https://www.sinobiological.com/recombinant-proteins/supernuclease-gmp-ssnp01-g"
+      ]
+    },
+    {
+      "id": "d-016",
+      "category": "Affinity resins",
+      "supplier": "Thermo Fisher Scientific",
+      "country": "United States",
+      "region": "US",
+      "product": "CaptureSelect Lenti VSVG Affinity Matrix",
+      "scope": "LVV-specific",
+      "quality": "Bioprocess consumable; verify grade",
+      "note": "Marketed for VSV-G-bearing lentiviral vectors; no inference of compatibility with other envelopes.",
+      "sources": [
+        "https://www.thermofisher.com/order/catalog/product/2943932005"
+      ]
+    },
+    {
+      "id": "d-017",
+      "category": "Affinity resins",
+      "supplier": "Repligen",
+      "country": "United States",
+      "region": "US",
+      "product": "AVIPure HiPer Phospholipid",
+      "scope": "LVV-specific",
+      "quality": "Bioprocess consumable; verify grade",
+      "note": "Supplier-marketed enveloped vector affinity media; verify specific applicability.",
+      "sources": [
+        "https://www.repligen.com/phospholipid"
+      ]
+    },
+    {
+      "id": "d-018",
+      "category": "Polishing resins & columns",
+      "supplier": "Cytiva",
+      "country": "United States",
+      "region": "US",
+      "product": "Capto Core 400 and 700",
+      "scope": "General bioprocess",
+      "quality": "Bioprocess consumable; verify grade",
+      "note": "Core-shell chromatography media; verify vector-specific evidence.",
+      "sources": [
+        "https://cdn.cytivalifesciences.com/api/public/content/digi-16188-pdf#page=1"
+      ]
+    },
+    {
+      "id": "d-019",
+      "category": "Polishing resins & columns",
+      "supplier": "Cytiva",
+      "country": "United States",
+      "region": "US",
+      "product": "Capto Q",
+      "scope": "General bioprocess",
+      "quality": "Bioprocess consumable; verify grade",
+      "note": "Ion exchange chromatography resin; confirm intended application.",
+      "sources": [
+        "https://www.cytivalifesciences.co.jp/catalog/pdf/Capto-S-Capto-Q-and-Capto-DEAE-CY13280-24Aug20-DF.pdf#page=1"
+      ]
+    },
+    {
+      "id": "d-020",
+      "category": "Polishing resins & columns",
+      "supplier": "Tosoh Bioscience",
+      "country": "Japan",
+      "region": "Asia",
+      "product": "TOYOPEARL ion exchange",
+      "scope": "General bioprocess",
+      "quality": "Bioprocess consumable; verify grade",
+      "note": "Chromatography resin family; verify application-specific evidence.",
+      "sources": [
+        "https://www.tosohbioscience.com/US-EN-separations/hplc/ion-exchange-chromatography"
+      ]
+    },
+    {
+      "id": "d-021",
+      "category": "Polishing resins & columns",
+      "supplier": "Merck KGaA (MilliporeSigma)",
+      "country": "Germany",
+      "region": "Europe & UK",
+      "product": "Eshmuno ion exchange",
+      "scope": "General bioprocess",
+      "quality": "Bioprocess consumable; verify grade",
+      "note": "Resin product family; verify intended use and documentation.",
+      "sources": [
+        "https://www.merckmillipore.com/INTL/en/products/biopharmaceutical-manufacturing/downstream-processing/virus-safety/chromatography/eshmuno-resin/Rp2b.qB._OAAAAFDJk94saSR%2Cnav"
+      ]
+    },
+    {
+      "id": "d-022",
+      "category": "Polishing resins & columns",
+      "supplier": "Sartorius (BIA Separations)",
+      "country": "Slovenia",
+      "region": "Europe & UK",
+      "product": "CIMmultus monoliths",
+      "scope": "LVV-specific",
+      "quality": "Bioprocess consumable; verify grade",
+      "note": "Monolith chromatography family with viral vector offering; verify specific product.",
+      "sources": [
+        "https://www.biaseparations.com/consumables/purification/cimmultus/"
+      ]
+    },
+    {
+      "id": "d-023",
+      "category": "Polishing resins & columns",
+      "supplier": "Repligen",
+      "country": "United States",
+      "region": "US",
+      "product": "OPUS prepacked columns",
+      "scope": "General bioprocess",
+      "quality": "Bioprocess consumable; verify grade",
+      "note": "Prepacked column platform; resin selection and qualification are product-specific.",
+      "sources": [
+        "https://www.repligen.com/products/chromatography/opus-pre-packed-columns"
+      ]
+    },
+    {
+      "id": "d-024",
+      "category": "Chromatography systems",
+      "supplier": "Cytiva",
+      "country": "United States",
+      "region": "US",
+      "product": "ÄKTA ready",
+      "scope": "General bioprocess",
+      "quality": "Equipment; qualify configuration",
+      "note": "Single-use chromatography system family.",
+      "sources": [
+        "https://www.cytivalifesciences.com/en/us/products/items/akta-ready-single-use-system-p-05843?selectedProduct=29032038"
+      ]
+    },
+    {
+      "id": "d-025",
+      "category": "TFF membranes",
+      "supplier": "Repligen",
+      "country": "United States",
+      "region": "US",
+      "product": "Spectrum hollow fiber filters",
+      "scope": "General bioprocess",
+      "quality": "Bioprocess consumable; verify grade",
+      "note": "Hollow fiber filtration product family; verify intended use and exact membrane.",
+      "sources": [
+        "https://www.repligen.com/Products/Hollow%20Fibers/Spectrum_Hollow_Fiber_Filters/RSF-6945-v.1.0%20Spectrum%20PES%20Hollow%20Fiber%20RSF.pdf#page=9"
+      ]
+    },
+    {
+      "id": "d-026",
+      "category": "TFF membranes",
+      "supplier": "Repligen",
+      "country": "United States",
+      "region": "US",
+      "product": "TangenX cassettes",
+      "scope": "General bioprocess",
+      "quality": "Bioprocess consumable; verify grade",
+      "note": "Flat-sheet TFF cassette portfolio; verify exact specifications and qualification.",
+      "sources": [
+        "https://www.repligen.com/products/downstream-filtration/tangenx-cassettes"
+      ]
+    },
+    {
+      "id": "d-027",
+      "category": "TFF membranes",
+      "supplier": "Sartorius",
+      "country": "Germany",
+      "region": "Europe & UK",
+      "product": "Sartocon cassettes",
+      "scope": "General bioprocess",
+      "quality": "Bioprocess consumable; verify grade",
+      "note": "TFF cassette family; verify exact configuration and documentation.",
+      "sources": [
+        "https://www.sartorius.com/en/products/process-filtration/tangential-flow-filtration/tff-cassettes"
+      ]
+    },
+    {
+      "id": "d-028",
+      "category": "TFF membranes",
+      "supplier": "Merck KGaA (MilliporeSigma)",
+      "country": "Germany",
+      "region": "Europe & UK",
+      "product": "Pellicon 3",
+      "scope": "General bioprocess",
+      "quality": "Bioprocess consumable; verify grade",
+      "note": "TFF cassette family; verify appropriate product and quality package.",
+      "sources": [
+        "https://www.merckmillipore.com/deepweb/assets/sigmaaldrich/product/documents/236/601/pellicon-3-cassettes-with-biomax-membrane-ds1324en00-mk.pdf#page=1"
+      ]
+    },
+    {
+      "id": "d-029",
+      "category": "TFF systems & controllers",
+      "supplier": "Repligen",
+      "country": "United States",
+      "region": "US",
+      "product": "KrosFlo TFF systems",
+      "scope": "General bioprocess",
+      "quality": "Equipment; qualify configuration",
+      "note": "TFF systems and controls portfolio; verify model and support.",
+      "sources": [
+        "https://www.repligen.com/products/downstream-filtration/krosflo-tff-systems"
+      ]
+    },
+    {
+      "id": "d-030",
+      "category": "TFF systems & controllers",
+      "supplier": "Sartorius",
+      "country": "Germany",
+      "region": "Europe & UK",
+      "product": "Sartoflow TFF systems",
+      "scope": "General bioprocess",
+      "quality": "Equipment; qualify configuration",
+      "note": "TFF system portfolio; verify controls and qualification package.",
+      "sources": [
+        "https://shop.sartorius.com/ww/p/tangential-flow-filtration-tff-systems/M_Sartoflow_TFF_Systems"
+      ]
+    },
+    {
+      "id": "d-031",
+      "category": "TFF systems & controllers",
+      "supplier": "Cytiva",
+      "country": "United States",
+      "region": "US",
+      "product": "ÄKTA flux",
+      "scope": "General bioprocess",
+      "quality": "Equipment; qualify configuration",
+      "note": "TFF system family; verify intended process scale and qualification.",
+      "sources": [
+        "https://cdn.cytivalifesciences.com/api/public/content/digi-17014-original#page=1"
+      ]
+    },
+    {
+      "id": "d-032",
+      "category": "TFF systems & controllers",
+      "supplier": "Duoning Biotech",
+      "country": "China",
+      "region": "Asia",
+      "product": "DuoTFF automatic benchtop TFF system",
+      "scope": "Research / adjacent",
+      "quality": "Equipment; qualify configuration",
+      "note": "Benchtop filtration system; confirm manufacturing-scale offerings separately.",
+      "sources": [
+        "https://www.duoningbio.com/en/product/duotff-automatic-benchtop-tangential-flow-filtration-system"
+      ]
+    },
+    {
+      "id": "d-033",
+      "category": "TFF systems & controllers",
+      "supplier": "Tofflon",
+      "country": "China",
+      "region": "Asia",
+      "product": "HI TFF system",
+      "scope": "General bioprocess",
+      "quality": "Equipment; qualify configuration",
+      "note": "TFF equipment offering; verify model and documentation.",
+      "sources": [
+        "https://en.tofflon.com/api/product_details?id=119"
+      ]
+    },
+    {
+      "id": "d-034",
+      "category": "Sterilizing filters",
+      "supplier": "Cytiva",
+      "country": "United States",
+      "region": "US",
+      "product": "Supor EKV",
+      "scope": "General bioprocess",
+      "quality": "Bioprocess consumable; verify grade",
+      "note": "Sterilizing filtration portfolio; no inference of specific LVV recovery or validation.",
+      "sources": [
+        "https://cdn.cytivalifesciences.com/api/public/content/oMktIvF4zUWxNGFd_u-Gzw-pdf#page=1"
+      ]
+    },
+    {
+      "id": "d-035",
+      "category": "Depth filters & clarification",
+      "supplier": "Cytiva (Pall portfolio)",
+      "country": "United States",
+      "region": "US",
+      "product": "Stax mAx",
+      "scope": "General bioprocess",
+      "quality": "Bioprocess consumable; verify grade",
+      "note": "Depth filtration platform; cited documentation is for general cell culture clarification.",
+      "sources": [
+        "https://cdn.cytivalifesciences.com/api/public/content/kfGqaqgYvEi8m_T7wAWa1A-pdf#page=1"
+      ]
+    },
+    {
+      "id": "d-036",
+      "category": "Depth filters & clarification",
+      "supplier": "Cobetter",
+      "country": "China",
+      "region": "Asia",
+      "product": "Depth filtration portfolio",
+      "scope": "General bioprocess",
+      "quality": "Bioprocess consumable; verify grade",
+      "note": "Biopharma clarification and filtration portfolio; confirm exact product.",
+      "sources": [
+        "https://cobetter.com/life-science/process-filtration"
+      ]
+    },
+    {
+      "id": "d-037",
+      "category": "Polishing resins & columns",
+      "supplier": "NanoMicro Technology",
+      "country": "China",
+      "region": "Asia",
+      "product": "NW Rose Viral multimodal prepacked column",
+      "scope": "General bioprocess",
+      "quality": "Bioprocess consumable; verify grade",
+      "note": "Supplier-described viral purification column; verify direct LVV evidence.",
+      "sources": [
+        "https://en.nanomicro.com/products/chromatography-column/multimodal-columns/127"
+      ]
+    },
+    {
+      "id": "d-038",
+      "category": "Polishing resins & columns",
+      "supplier": "Bio-Works",
+      "country": "Sweden",
+      "region": "Europe & UK",
+      "product": "WorkBeads ion exchange and SEC resins",
+      "scope": "General bioprocess",
+      "quality": "Bioprocess consumable; verify grade",
+      "note": "Resin and prepacked column portfolio; check application-specific evidence.",
+      "sources": [
+        "https://www.bio-works.com/product/"
+      ]
+    },
+    {
+      "id": "d-039",
+      "category": "TFF membranes",
+      "supplier": "Cobetter",
+      "country": "China",
+      "region": "Asia",
+      "product": "Consieve TFF cassettes",
+      "scope": "General bioprocess",
+      "quality": "Bioprocess consumable; verify grade",
+      "note": "TFF cassette portfolio; verify membrane and manufacturing documentation.",
+      "sources": [
+        "https://shop.cobetter.com/products/consieve-2-uet-tff-cassette-pes-membrane-pilot",
+        "https://cobetter.com/life-science/process-filtration"
+      ]
+    },
+    {
+      "id": "d-040",
+      "category": "TFF systems & controllers",
+      "supplier": "Merck KGaA (MilliporeSigma)",
+      "country": "Germany",
+      "region": "Europe & UK",
+      "product": "Mobius FlexReady TFF",
+      "scope": "General bioprocess",
+      "quality": "Equipment; qualify configuration",
+      "note": "Automated TFF equipment; verify intended clinical manufacturing use.",
+      "sources": [
+        "https://www.merckmillipore.com/INTL/en/product/Mobius-FlexReady-Solution-for-TFF%2CMM_NF-C100747"
+      ]
+    },
+    {
+      "id": "d-041",
+      "category": "TFF systems & controllers",
+      "supplier": "Mettler-Toledo PendoTECH",
+      "country": "United States",
+      "region": "US",
+      "product": "TFF Process Control System",
+      "scope": "Research / adjacent",
+      "quality": "Equipment; qualify configuration",
+      "note": "Independent control and data collection system marketed for development and pilot facilities.",
+      "sources": [
+        "https://pendotech.com/pendotech-products/control-systems/cross-flow-filtration-tff-system/"
+      ]
+    },
+    {
+      "id": "d-042",
+      "category": "TFF systems & controllers",
+      "supplier": "Cobetter",
+      "country": "China",
+      "region": "Asia",
+      "product": "Minilab TFF system",
+      "scope": "Research / adjacent",
+      "quality": "Equipment; qualify configuration",
+      "note": "R&D filtration equipment; manufacturing-scale suitability not implied.",
+      "sources": [
+        "https://cobetter.com/technical/cobetter-minilab-ultrafiltration-system.html"
+      ]
+    }
+  ]
+}

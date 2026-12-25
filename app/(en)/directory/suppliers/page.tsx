@@ -5,10 +5,11 @@ import us from "@/lib/cdmo-directory.json";
 import asia from "@/lib/cdmo-directory-asia.json";
 import europe from "@/lib/cdmo-directory-europe.json";
 import plasmid from "@/lib/plasmid-supplier-directory.json";
+import processSuppliers from "@/lib/lvv-process-suppliers.json";
 
 export const metadata: Metadata = {
   title: "LVV Manufacturing Supplier Directory | LentivirusVector.com",
-  description: "Explore global lentiviral vector CDMOs and GMP plasmid DNA suppliers. Search and filter by region, review public evidence and export supplier records.",
+  description: "Explore global lentiviral vector CDMOs, GMP plasmid DNA suppliers, and upstream and downstream suppliers. Search and filter by region, review public evidence and export supplier records.",
   alternates: { canonical: "/directory/suppliers" },
 };
 
@@ -16,6 +17,8 @@ export default function Page() {
   const categories = [
     {href:"/directory/lentiviral-vector-cdmo",title:"LVV CDMOs",description:"Find lentiviral vector contract manufacturing partners and compare regional manufacturing capabilities, evidence classifications and reported scale.",count:us.records.length+asia.companies.length+asia.watchlist.length+europe.records.length},
     {href:"/directory/gmp-plasmid-dna-suppliers",title:"GMP plasmid DNA suppliers",description:"Find plasmid DNA manufacturing providers and review supplier-reported quality grades, production scale and catalog LVV plasmid availability.",count:plasmid.records.length},
+    {href:"/directory/lvv-upstream-suppliers",title:"LVV Upstream Suppliers",description:"Cell culture media, transfection reagents, enhancers, feeds, supplements, bioreactors and cell retention systems.",count:processSuppliers.upstream.length,unit:"product records"},
+    {href:"/directory/lvv-downstream-suppliers",title:"LVV Downstream Suppliers",description:"Chromatography membranes, clarification filters, continuous centrifuges, nucleases, affinity and polishing resins, TFF membranes, systems and controllers.",count:processSuppliers.downstream.length,unit:"product records"},
   ];
   return <main className="mx-auto max-w-7xl px-5 py-10 text-slate-900 md:py-14">
     <Breadcrumbs items={[{"name": "LVV supplier directory", "path": "/directory/suppliers"}]} />
@@ -24,7 +27,7 @@ export default function Page() {
     <div className="mt-8 grid gap-5 md:grid-cols-2">
       {categories.map(c=><Link key={c.href} href={c.href} className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 transition-colors hover:border-teal-700 sm:p-8">
         <h2 className="text-2xl font-bold text-teal-900">{c.title}</h2>
-        <p className="mt-3 text-sm font-semibold text-slate-600">{c.count} regional records</p>
+        <p className="mt-3 text-sm font-semibold text-slate-600">{c.count} {c.unit || "regional records"}</p>
         <p className="mt-3 grow leading-7 text-slate-700">{c.description}</p>
         <span className="mt-6 font-semibold text-teal-800 group-hover:underline">Browse directory →</span>
       </Link>)}

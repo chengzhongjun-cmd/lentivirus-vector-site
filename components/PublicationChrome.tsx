@@ -58,6 +58,8 @@ export default function PublicationChrome({ lang, children }: { lang: "en" | "zh
     { href: "/directory/suppliers", label: zh ? "供应商目录总览" : "Supplier directory overview", active: path === "/directory/suppliers" },
     { href: "/directory/lentiviral-vector-cdmo", label: zh ? "慢病毒载体 CDMO" : "LVV CDMO", active: path.startsWith("/directory/lentiviral-vector-cdmo") || path.startsWith("/companies/") },
     { href: "/directory/gmp-plasmid-dna-suppliers", label: zh ? "GMP 质粒 DNA 供应商" : "GMP plasmid DNA suppliers", active: path === "/directory/gmp-plasmid-dna-suppliers" },
+    { href: "/directory/lvv-upstream-suppliers", label: zh ? "LVV 上游供应商" : "LVV Upstream Suppliers", active: path === "/directory/lvv-upstream-suppliers" },
+    { href: "/directory/lvv-downstream-suppliers", label: zh ? "LVV 下游供应商" : "LVV Downstream Suppliers", active: path === "/directory/lvv-downstream-suppliers" },
   ];
   const secondary: NavItem[] = [
     { href: home + "#expertise", label: zh ? "技术领域" : "Technical focus" },

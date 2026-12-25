@@ -385,6 +385,8 @@ export default function HomePage({lang}: {lang: Lang}) {
               ["/tracker", t.resources.tracker, t.resources.studies, t.resources.open],
               ["/directory/lentiviral-vector-cdmo", t.resources.directory, t.resources.sites, t.resources.browse],
               ["/directory/gmp-plasmid-dna-suppliers", lang === "en" ? "Global GMP plasmid DNA suppliers" : "全球 GMP 质粒 DNA 供应商", lang === "en" ? "Compare suppliers in the US, Asia, Europe and UK by quality grade, scale and public evidence." : "按质量等级、生产规模及公开证据筛选美国、亚洲、欧洲与英国供应商。", t.resources.browse],
+              ["/directory/lvv-upstream-suppliers", lang === "en" ? "LVV Upstream Suppliers" : "LVV 上游供应商", lang === "en" ? "Media, reagents, enhancers, supplements and bioreactors." : "培养基、转染试剂、增强剂、添加剂及生物反应器。", t.resources.browse],
+              ["/directory/lvv-downstream-suppliers", lang === "en" ? "LVV Downstream Suppliers" : "LVV 下游供应商", lang === "en" ? "Clarification, chromatography, nuclease and TFF suppliers." : "澄清、层析、核酸酶及切向流过滤供应商。", t.resources.browse],
             ].map(([href, title, description, action]) => (
               <a key={href} href={href} hrefLang="en" className="group flex flex-col rounded-2xl border border-slate-700 bg-slate-900 p-6 transition-colors hover:border-teal-300 sm:p-8">
                 <h3 className="text-2xl font-semibold tracking-tight">{title}</h3>
