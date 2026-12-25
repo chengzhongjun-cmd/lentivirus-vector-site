@@ -1,11 +1,7 @@
-import { localizedUrls } from "@/lib/seo";
+import { articleMetadata } from "@/lib/search-content";
+import { ArticleSeo } from "@/components/SeoMarkup";
 import { ArticleIntro, ArticleEnd } from "@/components/ArticleExtras";
-export const metadata = {
-    alternates: localizedUrls("/articles/qbd-vs-speed"),
-    title: "QbD vs. Speed: Finding the Phase I/II CMC Sweet Spot",
-    description:
-      "A decision-focused analysis of QbD, speed-to-clinic, CMC strategy, CAR-T manufacturing, lentiviral vector manufacturing, and Phase I/II CGT industrialization.",
-  };
+export const metadata = articleMetadata("qbd-vs-speed");
   
   export default function ArticlePage() {
     const articleWordCount = 4300;
@@ -13,6 +9,7 @@ export const metadata = {
   
     return (
       <main className="max-w-5xl mx-auto px-6 py-20">
+    <ArticleSeo slug="qbd-vs-speed" />
         <h1 className="text-4xl md:text-6xl font-bold leading-tight tracking-tight text-slate-950 mb-8">
           QbD vs. Speed: Finding the Phase I/II CMC Sweet Spot
         </h1>

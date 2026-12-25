@@ -1,13 +1,10 @@
-import { localizedUrls } from "@/lib/seo";
+import { articleMetadata } from "@/lib/search-content";
+import { ArticleSeo } from "@/components/SeoMarkup";
 import { ArticleIntro, ArticleEnd } from "@/components/ArticleExtras";
 import Link from "next/link";
 
-const title = "Beyond Functional Titer: The Evolution of Lentiviral Vector Upstream Manufacturing in the Era of In Vivo CAR-T";
-export const metadata = {
-  title,
-  description: "A literature-based scientific perspective on LVV upstream manufacturing, stable producer cell platforms, process intensification and quality considerations for in vivo CAR-T.",
-  alternates: localizedUrls("/articles/lvv-upstream-manufacturing"),
-};
+const title = "Lentiviral Vector Upstream Manufacturing in the Era of In Vivo CAR-T";
+export const metadata = articleMetadata("lvv-upstream-manufacturing");
 
 const references = [
   [
@@ -68,6 +65,7 @@ function Ref({n}:{n:number}) { return <sup><a className="text-teal-800 underline
 export default function ArticlePage() {
   const heading = "pt-8 text-3xl font-bold tracking-tight text-slate-950";
   return <main className="mx-auto max-w-5xl px-6 py-16">
+    <ArticleSeo slug="lvv-upstream-manufacturing" />
     <Link href="/#expertise" className="text-sm font-semibold text-slate-600 underline">← Back to Technical Focus</Link>
     <p className="mt-8 text-sm font-semibold uppercase tracking-wider text-teal-700">Technical Focus · USP · LVV Manufacturing</p>
     <h1 className="mt-4 text-4xl font-bold tracking-tight text-slate-950 md:text-5xl">{title}</h1>

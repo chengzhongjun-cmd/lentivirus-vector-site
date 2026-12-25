@@ -1,24 +1,23 @@
 import styles from "./report.module.css";
 import { ArticleEnd } from "@/components/ArticleExtras";
-import { findArticle, SITE } from "@/lib/editorial";
-import { localizedUrls } from "@/lib/seo";
+import { findArticle } from "@/lib/editorial";
+import { articleMetadata } from "@/lib/search-content";
+import { ArticleSeo } from "@/components/SeoMarkup";
 
 const slug = "anito-cel-vs-carvykti";
-const article = findArticle(slug)!;
 const path = "/articles/" + slug;
+const article = findArticle(slug)!;
 const sections = [
   {id:"approval", title:"Why the FDA and ASH numbers differ"},
   {id:"durability", title:"How durable are the responses?"},
   {id:"safety", title:"What the safety data can tell us"},
   {id:"sales", title:"How many infusions would generate $2–4 billion?"},
 ];
-export const metadata = {
-  title: article.title, description: article.summary, alternates: localizedUrls(path),
-  openGraph: {type:"article", url:SITE+path, title:article.title, description:article.summary, publishedTime:article.date!},
-};
+export const metadata = articleMetadata("anito-cel-vs-carvykti");
 
 export default function Comparison() {
   return <main className={styles.report}>
+    <ArticleSeo slug="anito-cel-vs-carvykti" />
     <div className={styles.kicker}>{article.category} <span>Multiple myeloma</span></div>
     <h1>Anito-cel vs. Carvykti<span>FDA Approval, Clinical Evidence and Sales Outlook</span></h1>
     <div className={styles.byline}>

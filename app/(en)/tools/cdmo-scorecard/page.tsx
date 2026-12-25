@@ -1,16 +1,17 @@
+import { Breadcrumbs } from "@/components/SeoMarkup";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Scorecard from "./Scorecard";
 
 export const metadata: Metadata = {
   title: "LVV CDMO Selection Scorecard | Compare Up to 5 Manufacturers",
-  description: "Compare two to five lentiviral vector CDMOs using editable weighted manufacturing, quality, capacity, cost, analytical and technology transfer criteria. Download your assessment as CSV.",
+  description: "Compare up to five LVV CDMOs using weighted manufacturing, quality, capacity, cost, analytical and technology transfer criteria. Export your assessment as CSV.",
   alternates: { canonical: "/tools/cdmo-scorecard" },
 };
 
 export default function Page() {
   return <main className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16">
-    <nav aria-label="Breadcrumb" className="mb-6 text-sm text-slate-600"><Link href="/tools" className="font-semibold text-teal-800 hover:underline">Tools</Link> <span aria-hidden="true"> / </span> CDMO selection scorecard</nav>
+    <Breadcrumbs items={[{"name": "LVV manufacturing tools", "path": "/tools"}, {"name": "CDMO selection scorecard", "path": "/tools/cdmo-scorecard"}]} />
     <h1 className="max-w-4xl text-4xl font-bold tracking-tight sm:text-5xl">LVV CDMO selection scorecard</h1>
     <p className="mt-4 max-w-3xl text-lg leading-8 text-slate-600">Compare two to five lentiviral vector manufacturing partners across ten technical, quality, operational and commercial criteria. Customize the weights and scores for your program.</p>
     <p className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-950"><strong>Illustrative defaults:</strong> CDMO A–E are fictional profiles. Their ratings are examples only, not validated assessments of actual companies. Replace the names and every score with documented evidence before relying on the results.</p>

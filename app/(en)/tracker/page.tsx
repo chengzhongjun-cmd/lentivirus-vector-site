@@ -1,15 +1,17 @@
+import { Breadcrumbs } from "@/components/SeoMarkup";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import Tracker from "@/components/ClinicalTracker";
 export const metadata = {
   title: "In vivo CAR-T clinical tracker | LentivirusVector.com",
   description:
-    "Filter published clinical program disclosures by target and sponsor.",
+    "Track reported in vivo CAR-T clinical programs by sponsor and target. Review dose levels, response, follow-up, safety and original public disclosures.",
   alternates: { canonical: "/tracker" },
 };
 export default function Page() {
   return (
     <>
     <main className="mx-auto max-w-7xl px-6 py-16">
+    <Breadcrumbs items={[{"name": "In vivo CAR-T clinical tracker", "path": "/tracker"}]} />
       <h1 className="text-4xl font-bold tracking-tight">
         In vivo CAR-T clinical & platform tracker
       </h1>

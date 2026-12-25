@@ -1,20 +1,15 @@
-import { localizedUrls } from "@/lib/seo";
-import type { Metadata } from "next";
+import { articleMetadata } from "@/lib/search-content";
+import { ArticleSeo } from "@/components/SeoMarkup";
 import Link from "next/link";
 import { ArticleIntro, ArticleEnd } from "@/components/ArticleExtras";
 
 const slug = "lvv-downstream-purification-platforms";
 const title = "Lentiviral Vector Downstream Purification: From Conventional Capture to Next-Generation Platforms";
-const description = "An evidence-based comparison of lentiviral vector purification platforms, including anion exchange, affinity, monoliths, nanofibers, steric exclusion and polishing for ex vivo and in vivo cell therapy.";
-export const metadata: Metadata = {
-  title, description,
-  authors: [{ name: "LentivirusVector.com Editorial Team" }],
-  alternates: localizedUrls("/articles/lvv-downstream-purification-platforms"),
-  openGraph: { type: "article", title, description, publishedTime: "2026-12-20", url: "/articles/lvv-downstream-purification-platforms" },
-};
+export const metadata = articleMetadata("lvv-downstream-purification-platforms");
 
 export default function ArticlePage() {
   return <main className="mx-auto max-w-5xl px-6 py-16">
+    <ArticleSeo slug="lvv-downstream-purification-platforms" />
     <Link href="/#expertise" className="text-sm font-semibold text-slate-600 underline">← Back to Technical Focus</Link>
     <p className="mt-8 text-sm font-semibold uppercase tracking-wider text-teal-700">Technical Focus · DSP · LVV Manufacturing</p>
     <h1 className="mt-4 text-4xl font-bold tracking-tight text-slate-950 md:text-5xl">{title}</h1>

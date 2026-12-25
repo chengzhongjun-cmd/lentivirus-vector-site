@@ -14,6 +14,7 @@ function bilingual(path = "", date?: string | null) {
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...bilingual(),
+    ...bilingual("/articles"),
     {url: SITE + "/intelligence"},
     {url: SITE + "/directory/suppliers", lastModified: "2026-12-25"},
     {url: SITE + "/directory/gmp-plasmid-dna-suppliers", lastModified: "2026-12-25"},

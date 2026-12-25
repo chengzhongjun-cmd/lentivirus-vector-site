@@ -1,3 +1,4 @@
+import { Breadcrumbs } from "@/components/SeoMarkup";
 import { notFound } from "next/navigation";
 import { profiles, snapshot, labels, indexable, catalog } from "@/lib/profiles";
 
@@ -22,6 +23,7 @@ export async function generateMetadata(props: Props) {
 export default async function Profile(props: Props) {
   const p = await lookup(props);
   return <main className="mx-auto w-full max-w-5xl px-5 py-12 text-slate-900">
+    <Breadcrumbs items={[{name:"LVV supplier directory",path:"/directory/suppliers"},{name:"Global LVV CDMO directory",path:"/directory/lentiviral-vector-cdmo"},{name:"United States",path:"/directory/lentiviral-vector-cdmo/us"},{name:p.organization,path:"/companies/"+p.slug}]} />
     <nav className="flex flex-wrap gap-5 font-semibold text-teal-800">
       <a href={catalog}>← U.S. LVV directory</a><a href="/intelligence#profiles">All profiles</a>
     </nav>

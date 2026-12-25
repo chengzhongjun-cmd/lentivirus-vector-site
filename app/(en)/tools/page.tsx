@@ -1,3 +1,4 @@
+import { Breadcrumbs } from "@/components/SeoMarkup";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return <main className="mx-auto max-w-6xl px-5 py-14 sm:px-8">
+    <Breadcrumbs items={[{"name": "LVV manufacturing tools", "path": "/tools"}]} />
     <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Manufacturing tools</h1>
     <p className="mt-4 max-w-2xl text-lg leading-8 text-slate-600">Interactive calculators and practical resources for lentiviral vector manufacturing, CMC and technology transfer.</p>
     <section className="mt-10 grid gap-5 md:grid-cols-2">

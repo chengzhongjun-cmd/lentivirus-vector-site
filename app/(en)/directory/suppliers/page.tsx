@@ -1,3 +1,4 @@
+import { Breadcrumbs } from "@/components/SeoMarkup";
 import Link from "next/link";
 import type { Metadata } from "next";
 import us from "@/lib/cdmo-directory.json";
@@ -17,6 +18,7 @@ export default function Page() {
     {href:"/directory/gmp-plasmid-dna-suppliers",title:"GMP plasmid DNA suppliers",description:"Find plasmid DNA manufacturing providers and review supplier-reported quality grades, production scale and catalog LVV plasmid availability.",count:plasmid.records.length},
   ];
   return <main className="mx-auto max-w-7xl px-5 py-10 text-slate-900 md:py-14">
+    <Breadcrumbs items={[{"name": "LVV supplier directory", "path": "/directory/suppliers"}]} />
     <h1 className="text-4xl font-bold tracking-tight md:text-5xl">LVV manufacturing supplier directory</h1>
     <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-700">Explore the lentiviral vector manufacturing supply chain across the United States, Asia, Europe and the UK. Choose a supplier category to search, filter and export records with public evidence.</p>
     <div className="mt-8 grid gap-5 md:grid-cols-2">

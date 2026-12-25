@@ -1,4 +1,6 @@
-import { articles, findArticle } from "@/lib/editorial";
+import Link from "next/link";
+import { findArticle } from "@/lib/editorial";
+import { searchContent } from "@/lib/search-content";
 
 export function ArticleIntro({ slug, sections }: { slug: string; sections: { id: string; title: string }[] }) {
   const a = findArticle(slug);
@@ -6,7 +8,7 @@ export function ArticleIntro({ slug, sections }: { slug: string; sections: { id:
   return <>
     <div className="my-6 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm sm:p-5">
       <p className="font-semibold text-teal-800">{a.category}</p>
-      <p className="mt-2">LentivirusVector.com editorial team{a.date ? <> · <time dateTime={a.date}>{a.date}</time></> : " · Publication date not recorded"}</p>
+      <p className="mt-2"><Link href="/about#editorial-team" className="font-medium text-teal-800 underline" prefetch={false}>LentivirusVector.com editorial team</Link>{a.date ? <> · <time dateTime={a.date}>{a.date}</time></> : " · Publication date not recorded"}</p>
       <p className="mt-3"><a href={"/zh/articles/" + slug} className="font-semibold text-teal-800 underline">中文摘要 / Chinese executive summary</a></p>
     </div>
     <details className="mb-7 rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
@@ -19,14 +21,15 @@ export function ArticleIntro({ slug, sections }: { slug: string; sections: { id:
 export function ArticleEnd({ slug }: { slug: string }) {
   const a = findArticle(slug);
   const clinical = a?.category.toLowerCase().includes("clinical") || slug.includes("clinical");
-  const related = articles.filter(item => item.slug !== slug).sort((x, y) => Number(y.category.toLowerCase().includes(clinical ? "clinical" : "manufacturing")) - Number(x.category.toLowerCase().includes(clinical ? "clinical" : "manufacturing"))).slice(0, 3);
+  const related = a ? searchContent[a.slug].related.map(findArticle).filter(item => item !== undefined) : [];
   return <aside className="mt-10 space-y-5 border-t border-slate-200 pt-7">
     <h2 className="text-xl font-bold">Continue exploring</h2>
     <ul className="grid gap-2 sm:grid-cols-3">{related.map(item => <li key={item.slug}><a className="block h-full rounded-xl border border-slate-200 bg-white p-4 font-semibold leading-snug text-slate-900 hover:border-teal-700 hover:text-teal-800" href={"/articles/" + item.slug}><span className="mb-2 block text-xs font-medium text-teal-800">{item.category}</span>{item.title} <span aria-hidden="true">→</span></a></li>)}</ul>
     <div className="grid gap-2 sm:grid-cols-2">
       <a className="rounded-lg border border-teal-200 bg-teal-50 px-4 py-3 font-semibold text-teal-900 hover:border-teal-700" href={clinical ? "/tracker" : "/tools/lvv-cogs-calculator"}>{clinical ? "Explore the clinical tracker" : "Estimate LVV manufacturing costs"} →</a>
-      <a className="rounded-lg border border-slate-300 px-4 py-3 font-semibold hover:border-teal-700" href="/tools/cdmo-scorecard">Compare CDMO partners →</a>
+      <Link className="rounded-lg border border-slate-300 px-4 py-3 font-semibold hover:border-teal-700" href="/tools/cdmo-scorecard" prefetch={false}>Compare CDMO partners →</Link>
     </div>
-    <p className="text-sm leading-6 text-slate-600">Independent, operator-informed perspectives on LVV process development, manufacturing, analytical readiness, and technology transfer. <a className="text-teal-800 underline" href="/about">Editorial policy and corrections</a> · <a href="/collaborate" className="text-teal-800 underline">Discuss collaboration</a>.</p>
+    <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-teal-800"><Link href="/directory/lentiviral-vector-cdmo" className="underline" prefetch={false}>Global lentiviral vector CDMO directory</Link><Link href="/directory/gmp-plasmid-dna-suppliers" className="underline" prefetch={false}>GMP plasmid DNA suppliers</Link><Link href="/glossary" className="underline" prefetch={false}>LVV technical glossary</Link></div>
+    <p className="text-sm leading-6 text-slate-600">Independent, operator-informed perspectives on LVV process development, manufacturing, analytical readiness, and technology transfer. <Link className="text-teal-800 underline" href="/about" prefetch={false}>Editorial policy and corrections</Link> · <Link href="/collaborate" className="text-teal-800 underline" prefetch={false}>Discuss collaboration</Link>.</p>
   </aside>;
 }

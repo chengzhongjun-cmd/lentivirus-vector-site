@@ -1,12 +1,9 @@
-import { localizedUrls } from "@/lib/seo";
+import { articleMetadata } from "@/lib/search-content";
+import { ArticleSeo } from "@/components/SeoMarkup";
 import { ArticleIntro, ArticleEnd } from "@/components/ArticleExtras";
 import Link from "next/link";
 
-export const metadata = {
- title: "Beyond Functional Titer: Linking Targeted LVV Quality to Tissue-Level Pharmacodynamics and Clinical Outcomes",
- description: "A scientific perspective connecting targeted lentiviral vector quality, cellular pharmacology, tissue response and clinical outcomes.",
- alternates: localizedUrls("/articles/beyond-functional-titer"),
-};
+export const metadata = articleMetadata("beyond-functional-titer");
 
 const references = [
  ["Tur C, et al. CD19-CAR T-cell therapy induces deep tissue depletion of B cells. Annals of the Rheumatic Diseases. 2025.", "https://pubmed.ncbi.nlm.nih.gov/39874224/"],
@@ -45,6 +42,7 @@ function DataTable({headers,rows}:{headers:string[];rows:string[][]}) {
 export default function ArticlePage(){
  const heading="pt-8 text-3xl font-bold tracking-tight text-slate-950";
  return <main className="mx-auto max-w-5xl px-6 py-16">
+    <ArticleSeo slug="beyond-functional-titer" />
  <Link href="/" className="text-sm font-semibold text-slate-600 underline">← Back to home</Link>
  <p className="mt-8 text-sm font-semibold uppercase tracking-wider text-teal-700">Scientific Perspective · CMC · In Vivo CAR-T</p>
  <h1 className="mt-4 text-4xl font-bold tracking-tight text-slate-950 md:text-5xl">Beyond Functional Titer: Linking Targeted LVV Quality to Tissue-Level Pharmacodynamics and Clinical Outcomes</h1>

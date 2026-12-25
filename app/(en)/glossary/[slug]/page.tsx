@@ -1,3 +1,4 @@
+import { Breadcrumbs } from "@/components/SeoMarkup";
 import {notFound} from "next/navigation";
 import {SITE,findArticle} from "@/lib/editorial";
 import {root,terms,termBySlug,reviewed,groups} from "@/lib/glossary";
@@ -19,8 +20,8 @@ export default async function Term(props:Props){
   const article=findArticle(["lentiviral-vector-manufacturing","beyond-functional-titer","qbd-vs-speed","anito-cel-vs-carvykti"][groups.indexOf(t.group)]);
   const schema={"@context":"https://schema.org","@type":"DefinedTerm",name:t.name,url:t.url,alternateName:[t.short,t.zh].filter(Boolean),description:t.definition,inDefinedTermSet:SITE+root};
   return <main className="mx-auto max-w-3xl px-5 py-12 text-slate-950">
+    <Breadcrumbs items={[{name:"LVV glossary",path:root},{name:t.title,path:root+"/"+t.slug}]} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,"\\u003c")}}/>
-    <nav className="text-sm font-semibold text-teal-800" aria-label="Breadcrumb"><a href={root} className="underline">LVV glossary</a> / {t.group}</nav>
     <h1 className="mt-6 text-4xl font-bold tracking-tight sm:text-5xl">{t.title}</h1>
     <p lang="zh-CN" className="mt-3 text-lg text-slate-600">{t.zh}</p>
     <p className="my-8 border-l-4 border-teal-600 pl-5 text-xl leading-8 text-slate-800">{t.definition}</p>

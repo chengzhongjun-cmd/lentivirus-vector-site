@@ -1,3 +1,4 @@
+import { Breadcrumbs } from "@/components/SeoMarkup";
 import Link from "next/link";
 import type { Metadata } from "next";
 import data from "@/lib/cdmo-directory-europe.json";
@@ -21,6 +22,7 @@ export default function Page() {
   const core = data.records.filter(r => ["listed", "emerging"].includes(r.status));
   const countries = data.scope.filter(c => core.some(r => r.countries.includes(c)));
   return <main className="mx-auto max-w-7xl px-5 py-10 text-slate-900 md:py-14">
+    <Breadcrumbs items={[{"name": "LVV supplier directory", "path": "/directory/suppliers"}, {"name": "Global LVV CDMO directory", "path": "/directory/lentiviral-vector-cdmo"}, {"name": "Europe & UK", "path": "/directory/lentiviral-vector-cdmo/europe"}]} />
     <RegionNav region="europe" />
     <p className="text-xs font-bold uppercase tracking-widest text-teal-800">Industry directory · Reviewed <time dateTime={data.as_of}>December 25, 2026</time></p>
     <h1 className="mt-4 text-4xl font-bold tracking-tight md:text-5xl">Europe &amp; UK lentiviral vector CDMO directory</h1>

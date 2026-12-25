@@ -1,3 +1,4 @@
+import { Breadcrumbs } from "@/components/SeoMarkup";
 import {SITE} from "@/lib/editorial";
 import {root,terms,reviewed} from "@/lib/glossary";
 import IndexList from "./IndexList";
@@ -8,6 +9,7 @@ export default function Glossary(){
   const schema={"@context":"https://schema.org","@type":"DefinedTermSet",name:title,url:SITE+root,
     hasDefinedTerm:terms.map(t=>({"@type":"DefinedTerm",name:t.name,url:SITE+root+"/"+t.slug,description:t.definition}))};
   return <main className="mx-auto max-w-6xl px-5 py-10 text-slate-950 sm:py-16">
+    <Breadcrumbs items={[{"name": "LVV glossary", "path": "/glossary"}]} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,"\\u003c")}}/>
     <p className="text-xs font-bold uppercase tracking-widest text-teal-800">Technical reference · <time dateTime={reviewed}>{reviewed}</time></p>
     <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">{title}</h1>

@@ -1,4 +1,5 @@
-import { localizedUrls } from "@/lib/seo";
+import { articleMetadata } from "@/lib/search-content";
+import { ArticleSeo } from "@/components/SeoMarkup";
 import { ArticleIntro, ArticleEnd } from "@/components/ArticleExtras";
 const articleText = `The Cost of Failure: How Poor Tech Transfer Destroys CAR-T Startups
 Published by LentivirusVector.com
@@ -82,16 +83,12 @@ const readTime = Math.ceil(
   articleText.trim().split(/\s+/).length / wordsPerMinute
 );
 
-export const metadata = {
-    alternates: localizedUrls("/articles/tech-transfer-destroys-car-t-startups"),
-    title: "The Cost of Failure: How Poor Tech Transfer Destroys CAR-T Startups",
-    description:
-      "Industry analysis of tech transfer risk, LVV industrialization, and operational failure modes in CAR-T manufacturing.",
-  };
+export const metadata = articleMetadata("tech-transfer-destroys-car-t-startups");
   
   export default function ArticlePage() {
     return (
       <main className="max-w-4xl mx-auto px-6 py-20">
+    <ArticleSeo slug="tech-transfer-destroys-car-t-startups" />
   
         <h1 className="text-4xl md:text-6xl font-bold leading-tight tracking-tight text-slate-950 mb-8">
           The Cost of Failure: How Poor Tech Transfer Destroys CAR-T Startups
