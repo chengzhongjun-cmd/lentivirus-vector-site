@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...bilingual(),
     {url: SITE + "/intelligence"},
     {url: SITE + "/directory/lentiviral-vector-cdmo/asia", lastModified: "2026-12-24"},
+    {url: SITE + "/directory/lentiviral-vector-cdmo/europe", lastModified: "2026-12-25"},
     ...profiles.filter(indexable).map(p => ({url: SITE + "/companies/" + p.slug})),
     ...[root, ...terms.map(t => root + "/" + t.slug)].map(path => ({url: SITE + path, lastModified: reviewed})),
     ...["about", "collaborate", "tools", "tools/lvv-cogs-calculator", "tools/cdmo-scorecard", "tracker", "directory/lentiviral-vector-cdmo", "privacy", "terms"]

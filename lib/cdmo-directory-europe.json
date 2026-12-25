@@ -1,0 +1,489 @@
+{
+  "title": "Europe & UK LVV CDMO Directory",
+  "as_of": "2026-12-25",
+  "scope": [
+    "Austria",
+    "Belgium",
+    "Czech Republic",
+    "France",
+    "Germany",
+    "Italy",
+    "Netherlands",
+    "Spain",
+    "Sweden",
+    "Switzerland",
+    "United Kingdom"
+  ],
+  "methodology": "Public-source desk research conducted across the UK, EU and Switzerland. Listed requires an explicit third-party GMP LVV offering and local manufacturing evidence. Emerging recognizes recently authorized or announced providers where completed GMP LVV release was not established. Institutional covers public or nonprofit services, not included in commercial provider totals. Watchlist entries are not established local GMP LVV providers based on reviewed sources. Scales and reported batch counts are supplier claims, not independently audited, and distinguish LVV-specific and broader platform capacity. The directory is not an exhaustive regulatory registry or supplier qualification.",
+  "records": [
+    {
+      "id": "oxb",
+      "name": "OXB (Oxford Biomedica)",
+      "countries": [
+        "United Kingdom",
+        "France"
+      ],
+      "location": "Oxford, UK; Lyon, France",
+      "status": "listed",
+      "confidence": "high",
+      "scale": "50 L / 200 L suspension LVV platform; Oxford commercial supply; Lyon transfer at 50 L / 200 L disclosed",
+      "evidence": "UK commercial LVV manufacturing and French clinical GMP LVV service; the 2025 annual report describes transfer to France at 50 L and 200 L scales. November 2026 management commentary identifies Lyon as a clinical LVV/AAV hub. OXB is counted once across both countries.",
+      "verification": "Confirm individual site readiness, French LVV batch release history and available slots; group-wide scale is not automatically available at Lyon.",
+      "website": "https://oxb.com/",
+      "sources": [
+        "https://oxb.com/viral-vectors/lentivirus/",
+        "https://oxb.com/company/facilities/",
+        "https://oxb.com/wp-content/uploads/2026/03/Annual-Report-and-Accounts-2025-Final-PwC-signed.pdf",
+        "https://stockanalysis.com/quote/lon/OXB/transcripts/801924-jefferies-global-healthcare-conference/",
+        "https://oxb.com/wp-content/uploads/2024/09/LentiVector%E2%84%A2-Platform-Innovation-led-Lentiviral-Vector-Development-and-GMP-Manufacturing-1.pdf"
+      ],
+      "reviewed": "2026-12-25"
+    },
+    {
+      "id": "virocell",
+      "name": "ViroCell Biologics",
+      "countries": [
+        "United Kingdom"
+      ],
+      "location": "London",
+      "status": "listed",
+      "confidence": "high",
+      "scale": "12–50 L (adherent and suspension)",
+      "evidence": "Specialist GMP LVV and retroviral CDMO; company describes an MHRA-licensed London facility and a UCL collaboration supporting clinical trials from a single LVV batch.",
+      "verification": "Confirm commercial scale-out partner, project-specific release timeline, available suites and targeted LVV experience.",
+      "website": "https://www.virocell.com/",
+      "sources": [
+        "https://www.virocell.com/gmp-manufacturing",
+        "https://www.virocell.com/press-releases-blog/virocell-biologics-and-university-college-london-announce-second-clinical-trial-with-a-single-batch-of-lentiviral-vector-produced-by-virocell"
+      ],
+      "reviewed": "2026-12-25"
+    },
+    {
+      "id": "agc",
+      "name": "AGC Biologics (formerly MolMed)",
+      "countries": [
+        "Italy"
+      ],
+      "location": "Milan",
+      "status": "listed",
+      "confidence": "high",
+      "scale": "Not separately disclosed for Milan LVV; group viral-vector suspension offering up to 2,000 L",
+      "evidence": "Milan-specific clinical and commercial viral-vector manufacturing includes LVV. ProntoLVV platform covers adherent and suspension approaches; reported 400 viral-vector batches and 11 commercial viral-vector approvals are aggregate across modalities, not LVV-only.",
+      "verification": "Confirm Milan LVV-specific reactor scale, current availability, product-specific commercial experience, and tLVV capability.",
+      "website": "https://www.agcbio.com/",
+      "sources": [
+        "https://www.agcbio.com/facilities/milan-cell-and-gene-cdmo-services",
+        "https://www.agcbio.com/news/agc-biologics-launches-bravo-aav-and-pronto-lvv-viral-vector-platforms",
+        "https://www.agcbio.com/capabilities/viral-vector"
+      ],
+      "reviewed": "2026-12-25"
+    },
+    {
+      "id": "vive",
+      "name": "VIVEbiotech",
+      "countries": [
+        "Spain"
+      ],
+      "location": "San Sebastián / Donostia",
+      "status": "listed",
+      "confidence": "high",
+      "scale": "Fixed-bed 2.4–200 m²; suspension offering announced",
+      "evidence": "Dedicated LVV CDMO with clinical and commercial-scale offerings and ex vivo/in vivo focus; reports 180+ total batches (not all GMP). Company states QP release capability for both ex vivo and in vivo LVV.",
+      "verification": "Confirm suspension GMP working volume, release history, specific targeted-vector projects and whether commercial product supply has begun.",
+      "website": "https://www.vivebiotech.com/en/",
+      "sources": [
+        "https://www.vivebiotech.com/en/services/",
+        "https://www.vivebiotech.com/en/frequently-asked-questions-faqs/",
+        "https://www.vivebiotech.com/en/about-us/news/vivebiotech-expands-its-manufacturing-portfolio-with-suspension-processes-for-lentiviral-vectors/",
+        "https://mai-cdmo.com/plants/vivebiotech"
+      ],
+      "reviewed": "2026-12-25"
+    },
+    {
+      "id": "sk",
+      "name": "SK pharmteco Cell & Gene Europe (Yposkesi)",
+      "countries": [
+        "France"
+      ],
+      "location": "Corbeil-Essonnes",
+      "status": "listed",
+      "confidence": "high",
+      "scale": "200 L clinical LVV contract; broader commercial facility scale not LVV-specific",
+      "evidence": "Named 2025 collaboration with AP-HP and Institut Imagine for clinical LVV at 200 L, with an expanded GMP viral-vector site. The reported initial qualification batch at the new facility was AAV, not LVV.",
+      "verification": "Confirm which facility/suite is assigned for LVV, completed manufacturing and QP release, commercial readiness and availability.",
+      "website": "https://www.skpharmteco.com/",
+      "sources": [
+        "https://www.skpharmteco.com/news-insights/news/sk-pharmteco-cell-gene-europe-ap-hp-and-institut-imagine-announce-their-collaboration-for-lentiviral-vector-production-for-an-innovative-sickle-cell-disease-clinical-trial/",
+        "https://www.skpharmteco.com/news-insights/press-release/sk-pharmteco-announces-cgmp-qualification-of-its-commercial-scale-viral-vector-manufacturing-facility-in-france/"
+      ],
+      "reviewed": "2026-12-25"
+    },
+    {
+      "id": "dinamiqs",
+      "name": "Siegfried DINAMIQS",
+      "countries": [
+        "Switzerland"
+      ],
+      "location": "Schlieren, Zürich",
+      "status": "listed",
+      "confidence": "high",
+      "scale": "20–1,000 L facility capacity for LVV/AAV; not evidence of a completed 1,000 L LVV run",
+      "evidence": "Swissmedic-licensed purpose-built LVV and AAV GMP site; offers ex vivo and in vivo vector development, manufacture and integrated fill-finish. Company reports experience across both vector modalities.",
+      "verification": "Confirm LVV-specific executed scales, licensed scope, batch release history and commercial slots.",
+      "website": "https://dinamiqs.com/",
+      "sources": [
+        "https://dinamiqs.com/offering/",
+        "https://www.siegfried.ch/siegfried-dinamiqs-receives-swissmedic-license-for-viral-vector-manufacturing/"
+      ],
+      "reviewed": "2026-12-25"
+    },
+    {
+      "id": "sctbio",
+      "name": "SCTbio (SCT Cell Manufacturing)",
+      "countries": [
+        "Czech Republic"
+      ],
+      "location": "Prague",
+      "status": "listed",
+      "confidence": "high",
+      "scale": "Not publicly disclosed for LVV",
+      "evidence": "Prague GMP site explicitly offers LVV and gammaretroviral production and testing. Named Orgenesis collaboration for lentivirus supply; Czech regulator renewed ATMP GMP certificate after March 2026 inspection.",
+      "verification": "Verify available LVV scale and completed GMP LVV releases separately from cell-therapy throughput.",
+      "website": "https://www.sctbio.com/",
+      "sources": [
+        "https://www.sctbio.com/services/viral-vector-production-testing",
+        "https://www.sctbio.com/facilities",
+        "https://www.sctbio.com/files/sctbio-gmp-certificate-atmp-gt-2026-05-15.pdf",
+        "https://www.sctbio.com/blog/orgenesis-announces-collaboration-agreement-with-sctbio-for-the-production-of-le"
+      ],
+      "reviewed": "2026-12-25"
+    },
+    {
+      "id": "genevector",
+      "name": "Gene Vector Barcelona",
+      "countries": [
+        "Spain"
+      ],
+      "location": "Barcelona",
+      "status": "listed",
+      "confidence": "medium-high",
+      "scale": "Not publicly disclosed",
+      "evidence": "GMP LVV manufacturing and catalog service; Leitat identifies vectors for Hospital Clínic's ARI-0001 and ARI-0002 CAR-T programs as initial products. Local clinical supply is documented, but independent current site certificate was not located in this review.",
+      "verification": "Confirm current AEMPS scope, contract manufacturing versus catalog product supply, scale, availability and QP release.",
+      "website": "https://genevectorbcn.com/",
+      "sources": [
+        "https://genevectorbcn.com/product-services/lentivirus/",
+        "https://genevectorbcn.com/technology-gmp-manufacturing/lentivirus/",
+        "https://leitat.org/en/medical/"
+      ],
+      "reviewed": "2026-12-25"
+    },
+    {
+      "id": "probiogen",
+      "name": "ProBioGen",
+      "countries": [
+        "Germany"
+      ],
+      "location": "Berlin",
+      "status": "emerging",
+      "confidence": "high",
+      "scale": "Up to 200 L LVV stirred-tank offering",
+      "evidence": "Explicit LVV GMP CDMO service and packaging-cell platform; November 2026 manufacturing authorization for viral vectors and vaccines. Public evidence of completed GMP LVV batch release was not established in this review.",
+      "verification": "Request product-specific GMP scope, executed LVV batches and first QP release; confirm availability.",
+      "website": "https://www.probiogen.de/",
+      "sources": [
+        "https://www.probiogen.de/cdmo-services-for-viral-vectors-vaccines/lentivirus",
+        "https://www.probiogen.de/press-releases/probiogen-receives-manufacturing-authorization-for-viral-vectors-and-vaccines",
+        "https://eudragmdp.ema.europa.eu/inspections/gmpc/prepReviewSubmittedGMPC.do?key=188787"
+      ],
+      "reviewed": "2026-12-25"
+    },
+    {
+      "id": "necstgen",
+      "name": "NecstGen (LUMC-owned nonprofit CDMO)",
+      "countries": [
+        "Netherlands"
+      ],
+      "location": "Leiden",
+      "status": "institutional",
+      "confidence": "medium-high",
+      "scale": "Not publicly disclosed for LVV",
+      "evidence": "Mission-driven nonprofit CDMO with ATMP GMP license, dedicated viral-vector suites, LVV development and academic/industry services. Completed clinical GMP LVV release not established from reviewed sources.",
+      "verification": "Confirm current LVV GMP manufacturing scope, completed batches, applicant eligibility and scale.",
+      "website": "https://necstgen.com/",
+      "sources": [
+        "https://necstgen.com/viral-vector-manufacturing/",
+        "https://necstgen.com/our-facilities/",
+        "https://necstgen.com/necstgen-announces-major-milestone-gmp-manufacturing-license/"
+      ],
+      "reviewed": "2026-12-25"
+    },
+    {
+      "id": "nhsbt",
+      "name": "NHS Blood and Transplant – Clinical Biotechnology Centre",
+      "countries": [
+        "United Kingdom"
+      ],
+      "location": "Filton, Bristol",
+      "status": "institutional",
+      "confidence": "high",
+      "scale": "Not publicly disclosed in reviewed sources",
+      "evidence": "Public-sector clinical manufacturing center explicitly offers GMP viral vectors including lentiviral vectors to external customers.",
+      "verification": "Confirm capacity, contract eligibility, release and regulatory support for specific programs.",
+      "website": "https://www.nhsbt.nhs.uk/cellular-and-molecular-therapies/",
+      "sources": [
+        "https://www.nhsbt.nhs.uk/cellular-and-molecular-therapies/cell-and-gene-therapy-manufacturing/viral-vector/",
+        "https://www.nhsbt.nhs.uk/cellular-and-molecular-therapies/our-facilities/clinical-biotechnology-centre/"
+      ],
+      "reviewed": "2026-12-25"
+    },
+    {
+      "id": "kcl",
+      "name": "King’s College London – Gene Therapy Vector Facility",
+      "countries": [
+        "United Kingdom"
+      ],
+      "location": "London",
+      "status": "institutional",
+      "confidence": "high",
+      "scale": "Not publicly disclosed",
+      "evidence": "University facility offers clinical GMP LVV/retroviral manufacture through MHRA-accredited facilities and has clinical trial experience.",
+      "verification": "Confirm industry contracting, licensing, current access and scale.",
+      "website": "https://www.gtvf.org/",
+      "sources": [
+        "https://www.gtvf.org/about-us/who-we-are",
+        "https://www.kcl.ac.uk/lsm/research/innovation-hub-gene-therapy/manufacturing"
+      ],
+      "reviewed": "2026-12-25"
+    },
+    {
+      "id": "creatio",
+      "name": "Creatio – University of Barcelona",
+      "countries": [
+        "Spain"
+      ],
+      "location": "Barcelona",
+      "status": "institutional",
+      "confidence": "high",
+      "scale": "Not publicly disclosed",
+      "evidence": "Academic ATMP center documents GMP lentivirus manufacture for Hospital Clínic CAR-T clinical trials starting in 2017; published clinical-grade cell banking and trial evidence.",
+      "verification": "Confirm current capacity, external sponsorship and scope; do not assume commercial contract availability.",
+      "website": "https://www.ub.edu/creatio/en/",
+      "sources": [
+        "https://www.ub.edu/creatio/en/success-stories/cart-production/",
+        "https://www.ub.edu/creatio/en/news/cellbanking/",
+        "https://link.springer.com/article/10.1186/s41231-020-00075-w"
+      ],
+      "reviewed": "2026-12-25"
+    },
+    {
+      "id": "flash",
+      "name": "Flash Therapeutics / Flash BioSolutions",
+      "countries": [
+        "France"
+      ],
+      "location": "Toulouse",
+      "status": "watchlist",
+      "confidence": null,
+      "scale": null,
+      "evidence": "Historical LVV CDMO; judicial liquidation ordered January 30, 2025. Flash BioSolutions was a commercial brand of the same entity. No verified active successor GMP service.",
+      "verification": "Exclude from active provider count unless a successor's operating status is documented.",
+      "website": "https://flashbiosolutions.com/",
+      "sources": [
+        "https://www.touleco.fr/Flash-Therapeutics-placee-en-liquidation-judiciaire%2C45571",
+        "https://entreprises.lefigaro.fr/flash-therapeutics-31/entreprise-483390472",
+        "https://flashbiosolutions.com/wp-content/uploads/2024/07/r506_9_flash_therapeutics_epharma-ve.pdf"
+      ],
+      "reviewed": "2026-12-25"
+    },
+    {
+      "id": "exothera",
+      "name": "Exothera",
+      "countries": [
+        "Belgium"
+      ],
+      "location": "Charleroi",
+      "status": "watchlist",
+      "confidence": null,
+      "scale": null,
+      "evidence": "Former viral-vector CDMO; Walloon Parliament confirms bankruptcy in summer 2025; Belgian company records report bankruptcy proceedings opened August 26, 2025. Historical GMP documentation does not establish a currently operating LVV service.",
+      "verification": "Verify any asset purchaser or successor before consideration.",
+      "website": null,
+      "sources": [
+        "https://www.parlement-wallonie.be/pwpages?iddoc=138713&p=interp-questions-voir&type=28",
+        "https://www.pappers.be/fr/company/exothera-0744643660",
+        "https://eudragmdp.ema.europa.eu/inspections/gmpc/prepReviewSubmittedGMPC.do?key=168760"
+      ],
+      "reviewed": "2026-12-25"
+    },
+    {
+      "id": "thermo",
+      "name": "Thermo Fisher Scientific / Patheon (Henogen)",
+      "countries": [
+        "Belgium"
+      ],
+      "location": "Seneffe; Gosselies",
+      "status": "watchlist",
+      "confidence": null,
+      "scale": null,
+      "evidence": "Global CDMO offers LVV and Belgian sites have viral-vector development/manufacturing capability; reviewed local evidence includes AAV and vaccine scope, but does not establish site-specific GMP LVV manufacture.",
+      "verification": "Request written confirmation of Belgian LVV GMP manufacturing and release history.",
+      "website": "https://www.patheon.com/",
+      "sources": [
+        "https://www.patheon.com/us/en/site-locations/seneffe-be.html",
+        "https://www.patheon.com/us/en/site-locations/gosselies-be.html",
+        "https://www.patheon.com/us/en/our-capabilities/advanced-therapies/viral-vector-manufacturing-services/lentiviral.html"
+      ],
+      "reviewed": "2026-12-25"
+    },
+    {
+      "id": "pharmaron",
+      "name": "Pharmaron",
+      "countries": [
+        "United Kingdom"
+      ],
+      "location": "Liverpool",
+      "status": "watchlist",
+      "confidence": null,
+      "scale": null,
+      "evidence": "Local MHRA-licensed gene therapy facility offers GMP vector production; reviewed site-specific material establishes AAV/plasmid capabilities, not GMP LVV.",
+      "verification": "Confirm LVV-specific local offering before inclusion.",
+      "website": "https://www.pharmaron.com/",
+      "sources": [
+        "https://www.pharmaron.com/about-us/locations/liverpool/",
+        "https://www.pharmaron.com/services/cell-and-gene-therapy/gene-therapy-cdmo/gene-therapy-manufacturing/"
+      ],
+      "reviewed": "2026-12-25"
+    },
+    {
+      "id": "charles",
+      "name": "Charles River (formerly Cobra Biologics)",
+      "countries": [
+        "United Kingdom"
+      ],
+      "location": "Keele",
+      "status": "watchlist",
+      "confidence": null,
+      "scale": null,
+      "evidence": "Global Charles River LVV services are explicit; Keele is described as a plasmid DNA center. No local GMP LVV production was established.",
+      "verification": "Confirm additional European LVV sites before counting.",
+      "website": "https://www.criver.com/",
+      "sources": [
+        "https://www.criver.com/products-services/cell-and-gene-therapy-cdmo-solutions/cell-and-gene-therapy-cdmo-facilities/keele-uk",
+        "https://www.criver.com/products-services/cell-and-gene-therapy-cdmo-solutions/viral-vector-manufacturing/cgmp-lentivirus-production"
+      ],
+      "reviewed": "2026-12-25"
+    },
+    {
+      "id": "northx",
+      "name": "NorthX Biologics",
+      "countries": [
+        "Sweden"
+      ],
+      "location": "Stockholm / Solna; Matfors",
+      "status": "watchlist",
+      "confidence": null,
+      "scale": null,
+      "evidence": "Stockholm site offers GMP viral-vector manufacture; Matfors focuses on microbial systems and other modalities. Explicit local GMP LVV service not established.",
+      "verification": "Request LVV-specific facility scope.",
+      "website": "https://www.nxbio.com/",
+      "sources": [
+        "https://www.nxbio.com/about-us/facilities/"
+      ],
+      "reviewed": "2026-12-25"
+    },
+    {
+      "id": "halix",
+      "name": "HALIX",
+      "countries": [
+        "Netherlands"
+      ],
+      "location": "Leiden",
+      "status": "watchlist",
+      "confidence": null,
+      "scale": null,
+      "evidence": "GMP viral-vector manufacturing site with up to 1,000 L single-use facility capacity, but local LVV-specific service not established.",
+      "verification": "Confirm LVV capability rather than generic viral products.",
+      "website": "https://www.halix.nl/",
+      "sources": [
+        "https://www.halix.nl/about-us/",
+        "https://www.halix.nl/facility/"
+      ],
+      "reviewed": "2026-12-25"
+    },
+    {
+      "id": "merck",
+      "name": "Merck KGaA / Millipore CTDMO",
+      "countries": [
+        "Germany"
+      ],
+      "location": "European headquarters; documented vector plant in Carlsbad, USA",
+      "status": "watchlist",
+      "confidence": null,
+      "scale": null,
+      "evidence": "Global LVV manufacturing and VirusExpress platform are documented; the reviewed dedicated vector manufacturing campus is in the United States.",
+      "verification": "Do not count headquarters as local European LVV capacity.",
+      "website": "https://www.merckmillipore.com/",
+      "sources": [
+        "https://www.merckmillipore.com/DE/en/services/contract-manufacturing/viral-vector-manufacturing",
+        "https://www.merckmillipore.com/DE/en/services/contract-manufacturing/viral-vector-manufacturing/lentiviral-vectors"
+      ],
+      "reviewed": "2026-12-25"
+    },
+    {
+      "id": "miltenyi",
+      "name": "Miltenyi Bioindustry / Lentigen",
+      "countries": [
+        "Germany"
+      ],
+      "location": "German headquarters; documented LVV plant in Gaithersburg, USA",
+      "status": "watchlist",
+      "confidence": null,
+      "scale": null,
+      "evidence": "Global cell and gene therapy offering; public site evidence reviewed for GMP LVV production points to the United States rather than Germany.",
+      "verification": "Confirm a European LVV manufacturing location before counting.",
+      "website": "https://www.miltenyibioindustry.com/en/",
+      "sources": [
+        "https://www.miltenyibioindustry.com/en/global-facilities.html"
+      ],
+      "reviewed": "2026-12-25"
+    },
+    {
+      "id": "biomay",
+      "name": "Biomay",
+      "countries": [
+        "Austria"
+      ],
+      "location": "Vienna",
+      "status": "watchlist",
+      "confidence": null,
+      "scale": null,
+      "evidence": "GMP LVV starting plasmid supplier. Plasmids are raw materials, not finished lentiviral vectors.",
+      "verification": "Not counted as an LVV CDMO.",
+      "website": "https://www.biomay.com/",
+      "sources": [
+        "https://www.biomay.com/biomay-distributes-lentivirus-starting-plasmids-off-the-shelf/",
+        "https://www.biomay.com/shop/lentiviral-plasmids/"
+      ],
+      "reviewed": "2026-12-25"
+    },
+    {
+      "id": "lentitek",
+      "name": "Lentitek",
+      "countries": [
+        "United Kingdom"
+      ],
+      "location": "Edinburgh",
+      "status": "watchlist",
+      "confidence": null,
+      "scale": null,
+      "evidence": "LVV design/platform technology company; announced GMP manufacturing collaboration with ViroCell. No separate local GMP LVV manufacturing site established.",
+      "verification": "Partner capacity is counted under ViroCell; do not double-count.",
+      "website": "https://lentitek.com/",
+      "sources": [
+        "https://lentitek.com/news/f/lentitek-and-virocell-announce-commercial-collaboration"
+      ],
+      "reviewed": "2026-12-25"
+    }
+  ]
+}
