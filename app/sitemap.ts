@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...bilingual(),
     {url: SITE + "/intelligence"},
+    {url: SITE + "/directory/gmp-plasmid-dna-suppliers", lastModified: "2026-12-25"},
     {url: SITE + "/directory/lentiviral-vector-cdmo/asia", lastModified: "2026-12-24"},
     {url: SITE + "/directory/lentiviral-vector-cdmo/europe", lastModified: "2026-12-25"},
     ...profiles.filter(indexable).map(p => ({url: SITE + "/companies/" + p.slug})),

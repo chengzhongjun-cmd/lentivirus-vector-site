@@ -49,11 +49,12 @@ export default function PublicationChrome({ lang, children }: { lang: "en" | "zh
   const primary: NavItem[] = [
     { href: home + "#blog", label: zh ? "文章" : "Articles", active: articlePath },
     { href: "/tracker", label: zh ? "临床追踪" : "Clinical tracker", active: path === "/tracker" },
-    { href: "/directory/lentiviral-vector-cdmo", label: zh ? "CDMO 目录" : "CDMO directory", active: path.startsWith("/directory/") || path.startsWith("/companies/") },
+    { href: "/directory/lentiviral-vector-cdmo", label: zh ? "CDMO 目录" : "CDMO directory", active: path.startsWith("/directory/lentiviral-vector-cdmo") || path.startsWith("/companies/") },
     { href: "/tools", label: zh ? "工具" : "Tools", active: path.startsWith("/tools") },
     { href: "/collaborate", label: zh ? "合作" : "Collaborate", active: path === "/collaborate" },
   ];
   const secondary: NavItem[] = [
+    { href: "/directory/gmp-plasmid-dna-suppliers", label: zh ? "GMP 质粒供应商" : "GMP plasmid suppliers", active: path === "/directory/gmp-plasmid-dna-suppliers" },
     { href: home + "#expertise", label: zh ? "技术领域" : "Technical focus" },
     { href: "/glossary", label: zh ? "技术术语表" : "Glossary", active: path.startsWith("/glossary") },
     { href: "/intelligence", label: zh ? "企业情报" : "Corporate intelligence", active: path === "/intelligence" },

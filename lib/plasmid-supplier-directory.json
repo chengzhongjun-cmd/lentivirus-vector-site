@@ -1,0 +1,866 @@
+{
+  "title": "Global GMP Plasmid DNA Supplier Directory",
+  "as_of": "2026-12-25",
+  "scope": "US, Asia, EU/UK (including non-EU European markets where identified)",
+  "methodology": "Public-source review; record is a supplier-regional footprint rather than unique corporate parent or plant. Documented = explicit commercial GMP pDNA service and regional manufacturing footprint; not independent qualification or proof of commercial released lots. Emerging = newly opened/announced or incomplete release/site evidence. Institutional = public or academic external supply. Watchlist = unresolved site/grade/status or adjacent modality/outsourced provider. Reconfirm all grades, sites, inspections, available slots, licensing and LOA; manufacturing capacity figures are supplier claims, not independently validated. Not established means not established in reviewed sources, not absence.",
+  "records": [
+    {
+      "name": "Aldevron",
+      "region": "US",
+      "country": "United States",
+      "location": "Fargo, ND",
+      "status": "documented",
+      "quality_grade": "Custom cGMP; GMP-Source distinct",
+      "reported_scale": "1 mg–100 g example project range; confirm GMP-specific scale",
+      "catalog_lvv_plasmids": "Yes – pALD-Lenti cGMP",
+      "evidence_summary": "Longstanding dedicated pDNA campus; separate cGMP from GMP-Source.",
+      "sources": [
+        "https://www.aldevron.com/facilities/breakthrough-campus-fargo",
+        "https://www.aldevron.com/quality-grades/gmp",
+        "https://www.aldevron.com/catalog-products/viral-vector-plasmids/pald-lenti"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "VGXI",
+      "region": "US",
+      "country": "United States",
+      "location": "Conroe / The Woodlands, TX",
+      "status": "documented",
+      "quality_grade": "Custom cGMP, injectable-grade",
+      "reported_scale": "Up to 1,500 L fermentation",
+      "catalog_lvv_plasmids": "Not established",
+      "evidence_summary": "310+ GMP batches reported; injectable and raw-material uses.",
+      "sources": [
+        "https://vgxii.com/wp-content/uploads/2024/05/VGXI-Primary-Catalog-2024.pdf",
+        "https://pages.vgxii.com/vgxi-gmp-plasmid-production",
+        "https://vgxii.com/vgxi-celebrates-the-grand-opening-for-its-new-headquarters-and-manufacturing-facility/"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "Puresyn",
+      "region": "US",
+      "country": "United States",
+      "location": "Philadelphia area, PA",
+      "status": "documented",
+      "quality_grade": "Custom cGMP; INDReady distinct",
+      "reported_scale": "Not disclosed",
+      "catalog_lvv_plasmids": "Not established",
+      "evidence_summary": "Dedicated plasmid cleanroom; confirm batch mass and commercial supply record.",
+      "sources": [
+        "https://puresyn.com/plasmid-dna-services/gmp/",
+        "https://puresyn.com/about/facility/"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "Wacker Biotech US (Genopis)",
+      "region": "US",
+      "country": "United States",
+      "location": "San Diego, CA",
+      "status": "documented",
+      "quality_grade": "Custom GMP pDNA",
+      "reported_scale": "Not disclosed",
+      "catalog_lvv_plasmids": "Not established",
+      "evidence_summary": "Dedicated GMP pDNA facility; European Wacker sites not counted without local pDNA evidence.",
+      "sources": [
+        "https://www.wacker.com/h/medias/7878-EN.pdf",
+        "https://www.wacker.com/cms/media/en/documents/pressrelease-pdf/pm2024/13_san_diego_capacity_expansion.pdf"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "ProBio (GenScript ProBio)",
+      "region": "US",
+      "country": "United States",
+      "location": "Hopewell, NJ",
+      "status": "documented",
+      "quality_grade": "Custom GMP; GMPro separate",
+      "reported_scale": "Up to 300 L GMP platform reported; site-specific capacity to confirm",
+      "catalog_lvv_plasmids": "Yes – LentiHelper GMP",
+      "evidence_summary": "New US pDNA/vector facility opened June 2025; verify batch production site for catalog lots.",
+      "sources": [
+        "https://www.genscript.com/probio-opens-flagship-us-plasmid-viral-vector-manufacturing-facility.html",
+        "https://www.probiocdmo.com/resources/resource-library/gmp-facility",
+        "https://www.probiocdmo.com/cell-therapy/lvv-plasmid/lentihelper-plasmids",
+        "https://www.probiocdmo.com/gsfiles/techfiles/gmp-plasmid-dna-pdna-manufacturing-cdmo-services.pdf"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "SK pharmteco (CBM)",
+      "region": "US",
+      "country": "United States",
+      "location": "King of Prussia, PA",
+      "status": "documented",
+      "quality_grade": "Custom cGMP; Precision Plasmids offerings",
+      "reported_scale": "Not disclosed",
+      "catalog_lvv_plasmids": "Not established",
+      "evidence_summary": "Dedicated expanded plasmid facility; confirm SKU grade for any catalog product.",
+      "sources": [
+        "https://www.skpharmteco.com/news-insights/news/cgt-manufacturing-scale-up-sk-pharmteco-featured-in-gen/",
+        "https://www.outsourcedpharma.com/doc/sk-pharmteco-opens-new-cgmp-plasmid-commitment-cell-gene-therapy-innovation-0001"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "Catalent",
+      "region": "US",
+      "country": "United States",
+      "location": "Baltimore / BWI, MD",
+      "status": "documented",
+      "quality_grade": "Custom cGMP; HQ Select separate",
+      "reported_scale": "mg–g",
+      "catalog_lvv_plasmids": "Not established",
+      "evidence_summary": "Integrated but segregated pDNA and viral vector facilities.",
+      "sources": [
+        "https://www.catalent.com/pharma/cell-gene-therapy/gene-therapy/manufacturing/plasmid-dna-manufacturing"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "Andelyn Biosciences",
+      "region": "US",
+      "country": "United States",
+      "location": "Columbus, OH",
+      "status": "documented",
+      "quality_grade": "Custom GMP",
+      "reported_scale": "Not disclosed",
+      "catalog_lvv_plasmids": "Not established",
+      "evidence_summary": "Integrated plasmid and AAV services; confirm standalone LVV plasmid availability.",
+      "sources": [
+        "https://www.andelynbio.com/capabilities/plasmid-manufacturing",
+        "https://www.andelynbio.com/capabilities"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "TriLink BioTechnologies",
+      "region": "US",
+      "country": "United States",
+      "location": "San Diego, CA",
+      "status": "documented",
+      "quality_grade": "cGMP pDNA and mRNA integrated service",
+      "reported_scale": "Not disclosed",
+      "catalog_lvv_plasmids": "Not established",
+      "evidence_summary": "Confirm current standalone circular GMP plasmid service, rather than IVT template only.",
+      "sources": [
+        "https://www.trilinkbiotech.com/press-releases/plasmid-dna-services",
+        "https://www.trilinkbiotech.com/facility"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "Bionova Scientific (Asahi Kasei)",
+      "region": "US",
+      "country": "United States",
+      "location": "The Woodlands, TX",
+      "status": "documented",
+      "quality_grade": "Custom GMP and HQ",
+      "reported_scale": "50 L HQ/GMP",
+      "catalog_lvv_plasmids": "Not established",
+      "evidence_summary": "New pDNA service with 2026 Minaris partnership; request completed GMP release examples.",
+      "sources": [
+        "https://bionovascientific.com/services/plasmid-dna/",
+        "https://bionovascientific.com/2026/09/09/bionova-scientific-and-minaris-announce-partnership-to-accelerate-plasmid-dna-supply-for-cell-and-gene-therapy-manufacturing/"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "Cytovance Biologics",
+      "region": "US",
+      "country": "United States",
+      "location": "Oklahoma City, OK",
+      "status": "documented",
+      "quality_grade": "Custom cGMP; Cytograde separate",
+      "reported_scale": "Confirm current scale",
+      "catalog_lvv_plasmids": "Not established",
+      "evidence_summary": "Local pDNA platform; verify current commercial capacity.",
+      "sources": [
+        "https://info.cytovance.com/request-pdna-from-cytovance-biologics",
+        "https://www.pharmaceutical-tech.com/products/cytovance/manufacturing"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "PackGene Biotech",
+      "region": "US",
+      "country": "United States",
+      "location": "Houston, TX",
+      "status": "emerging",
+      "quality_grade": "GMP pDNA network advertised",
+      "reported_scale": "Site-specific capacity to confirm",
+      "catalog_lvv_plasmids": "Not established",
+      "evidence_summary": "Current website describes both Houston and Guangzhou; older site copy describes construction. Request US released GMP lot proof.",
+      "sources": [
+        "https://www.packgene.com/",
+        "https://www.packgene.com/about-us/",
+        "https://www.packgene.com/cdmo-services/plasmid-services/gmp-plasmids-manufacturing/"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "Waisman Biomanufacturing (University of Wisconsin)",
+      "region": "US",
+      "country": "United States",
+      "location": "Madison, WI",
+      "status": "institutional",
+      "quality_grade": "Clinical cGMP plasmid",
+      "reported_scale": "Multi-gram output",
+      "catalog_lvv_plasmids": "Not established",
+      "evidence_summary": "External clinical supply; has delivered DNA vaccines to phase 2; confirm access and commercial scope.",
+      "sources": [
+        "https://gmpbio.org/gmp-manufacturing-clinical-supply/gmp-plasmid-dna"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "Thermo Fisher / Patheon",
+      "region": "US",
+      "country": "United States",
+      "location": "Carlsbad, CA",
+      "status": "watchlist",
+      "quality_grade": "Historical cGMP pDNA",
+      "reported_scale": "Not verified current",
+      "catalog_lvv_plasmids": "Not established",
+      "evidence_summary": "Facility opened 2021 and downsized 2024; current booking/operating status requires confirmation.",
+      "sources": [
+        "https://ir.thermofisher.com/investors/news-events/news/news-details/2021/Thermo-Fisher-Scientific-Opens-cGMP-Plasmid-DNA-Manufacturing-Facility-in-Carlsbad-California/default.aspx/1000/",
+        "https://www.manufacturingdive.com/news/thermo-fisher-layoffs-plasmid-dna-manufacturing-facility-carlsbad-california/712966/",
+        "https://go.patheon.com/Carlsbad-Site-Tour-Landing-Page.html"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "uBriGene / YM Biologics",
+      "region": "US",
+      "country": "United States",
+      "location": "Germantown, MD",
+      "status": "watchlist",
+      "quality_grade": "GMP pDNA group offering; site attribution unresolved",
+      "reported_scale": "Not verified",
+      "catalog_lvv_plasmids": "Yes at group level",
+      "evidence_summary": "US facility and testing documented; actual US GMP pDNA production not clearly established.",
+      "sources": [
+        "https://www.ubrigene.com/about-us/facilities-and-technology/",
+        "https://www.ubrigene.com/analytical-assay-development/plasmid-and-mrna/"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "Minaris (legacy WuXi ATU US)",
+      "region": "US",
+      "country": "United States",
+      "location": "Philadelphia, PA",
+      "status": "watchlist",
+      "quality_grade": "Partner-sourced pDNA",
+      "reported_scale": "Not applicable",
+      "catalog_lvv_plasmids": "Aldevron partnership",
+      "evidence_summary": "Bionova supply partnership and Aldevron lentiviral plasmid license; do not double-count as independent in-house pDNA manufacturer.",
+      "sources": [
+        "https://minaris.com/bionova-scientific-and-minaris-announce-partnership-to-accelerate-plasmid-dna-supply-for-cell-and-gene-therapy-manufacturing/",
+        "https://minaris.com/aldevron-and-minaris-renew-lentiviral-plasmid-agreement/"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "ProBio (GenScript ProBio)",
+      "region": "Asia",
+      "country": "China mainland",
+      "location": "Zhenjiang, Jiangsu",
+      "status": "documented",
+      "quality_grade": "Custom GMP; GMPro separate",
+      "reported_scale": "Up to 300 L GMP platform reported; site-specific capacity to confirm",
+      "catalog_lvv_plasmids": "Yes – LentiHelper GMP",
+      "evidence_summary": "China and US network; ask which site makes and releases catalog lots.",
+      "sources": [
+        "https://www.probiocdmo.com/resources/resource-library/gmp-facility",
+        "https://www.probiocdmo.com/cell-therapy/lvv-plasmid/lentihelper-plasmids",
+        "https://www.probiocdmo.com/gsfiles/techfiles/gmp-plasmid-dna-pdna-manufacturing-cdmo-services.pdf"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "Porton Advanced (博腾生物)",
+      "region": "Asia",
+      "country": "China mainland",
+      "location": "Suzhou, Jiangsu",
+      "status": "documented",
+      "quality_grade": "Custom GMP; catalog GMP",
+      "reported_scale": "2 × 50 L suites; 100 mg–10 g per batch; 80 batches/year stated capacity",
+      "catalog_lvv_plasmids": "Yes – helper plasmids",
+      "evidence_summary": "Named helper products and DMF receipt claims; verify current LOA.",
+      "sources": [
+        "https://www.portonadvanced.com/cdmo-solutions/plasmid/",
+        "https://www.portonadvanced.com/innovative-services/investigator-initiated-clinical-trial/",
+        "https://www.portonadvanced.com/research-preclinical/off-the-shelf-product/gmp-lentivirus-helper-plasmids/"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "OBiO Technology (和元生物)",
+      "region": "Asia",
+      "country": "China mainland",
+      "location": "Shanghai, Lingang",
+      "status": "documented",
+      "quality_grade": "Custom GMP",
+      "reported_scale": "5–500 L fermentation",
+      "catalog_lvv_plasmids": "Not established",
+      "evidence_summary": "2026 interim report confirms platform scale.",
+      "sources": [
+        "https://www.obiosh.com/plasmid",
+        "https://static.cninfo.com.cn/finalpage/2026-08-25/1225497709.PDF"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "uBriGene / YM Biologics (宜明生物)",
+      "region": "Asia",
+      "country": "China mainland",
+      "location": "Beijing / Suzhou / Jinan GMP network",
+      "status": "documented",
+      "quality_grade": "Custom GMP",
+      "reported_scale": "Up to 200 L group platform; site allocation to confirm",
+      "catalog_lvv_plasmids": "Yes – GMP lentivirus plasmids",
+      "evidence_summary": "Catalog advertises active DMF; confirm manufacturing site and LOA.",
+      "sources": [
+        "https://www.ubrigene.cn/gmp-plasmid.html",
+        "https://www.ymbiologics.com/about_us.html",
+        "https://www.ubrigene.com/product-page/gmp-plasmid-products/lentivirus-plasmids/",
+        "https://www.ubrigene.com/cdmo-services/gmp-plasmid-manufacturing/"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "Hillgene (谱新生物)",
+      "region": "Asia",
+      "country": "China mainland",
+      "location": "Suzhou, Jiangsu network",
+      "status": "documented",
+      "quality_grade": "IND-grade GMP; commercial grade offered",
+      "reported_scale": "3–30 L / 10 mg–1 g listed; larger scale subject to confirmation",
+      "catalog_lvv_plasmids": "Catalog platform advertised; grade to verify",
+      "evidence_summary": "Confirm executed batch size and site; broader site network not counted separately.",
+      "sources": [
+        "https://www.hillgenebio.com/plasmids-cdmo-solution/",
+        "https://www.hillgenebio.com/commercial-grade1878/",
+        "https://www.hillgenebio.com/"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "WX ATU (China; legacy WuXi ATU)",
+      "region": "Asia",
+      "country": "China mainland",
+      "location": "Huishan, Wuxi, Jiangsu",
+      "status": "documented",
+      "quality_grade": "Custom GMP",
+      "reported_scale": "5–500 L; >60 batches/year capacity claimed",
+      "catalog_lvv_plasmids": "Off-the-shelf products; GMP LVV SKU confirm",
+      "evidence_summary": "Separate China operation from divested former US WuXi ATU.",
+      "sources": [
+        "https://en.wxatu.com/about.html",
+        "https://en.wxatu.com/building.html"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "PackGene Biotech (派真生物)",
+      "region": "Asia",
+      "country": "China mainland",
+      "location": "Guangzhou, Guangdong",
+      "status": "documented",
+      "quality_grade": "Custom GMP",
+      "reported_scale": "Dedicated ~1,000 m² plasmid production area; scale confirm",
+      "catalog_lvv_plasmids": "Not established",
+      "evidence_summary": "China site explicitly documented.",
+      "sources": [
+        "https://www.packgene.cn/cdmo-services/plasmid-services/plasmids-one-stop-solution/",
+        "https://www.packgene.com/"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "Yaohai Bio-Pharma (耀海生物)",
+      "region": "Asia",
+      "country": "China mainland",
+      "location": "Taizhou, Jiangsu",
+      "status": "documented",
+      "quality_grade": "Custom GMP circular and linear pDNA",
+      "reported_scale": "Not disclosed",
+      "catalog_lvv_plasmids": "Not established",
+      "evidence_summary": "Microbial CRDMO with reported IND-enabling pDNA experience.",
+      "sources": [
+        "https://www.yaohai-bio.com/hsyw",
+        "https://www.yaohai-bio.com/gmptx"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "Lishan Biotech (丽山生物)",
+      "region": "Asia",
+      "country": "China mainland",
+      "location": "Jinan, Shandong",
+      "status": "documented",
+      "quality_grade": "Custom GMP",
+      "reported_scale": "Gram-scale reported",
+      "catalog_lvv_plasmids": "Not established",
+      "evidence_summary": "GMP plasmid platform; request clinical batch references and scope.",
+      "sources": [
+        "https://www.lishan-bio.com/fwwh/index.aspx?lcid=1",
+        "https://www.lishan-bio.com/kxqy/info.aspx?itemid=859"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "AsymBio (凯莱英生物)",
+      "region": "Asia",
+      "country": "China mainland",
+      "location": "Shanghai",
+      "status": "watchlist",
+      "quality_grade": "pDNA production and GMP quality system; product scope unclear",
+      "reported_scale": "Not disclosed",
+      "catalog_lvv_plasmids": "Not established",
+      "evidence_summary": "Request explicit GMP pDNA suite and released batch evidence.",
+      "sources": [
+        "https://www.asymbio.com.cn/n-296/",
+        "https://www.asymbio.com.cn/n-272/"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "EirGenix (台康生技)",
+      "region": "Asia",
+      "country": "Taiwan",
+      "location": "Zhubei / Xizhi",
+      "status": "documented",
+      "quality_grade": "Custom GMP pDNA",
+      "reported_scale": "75–1,500 L broader microbial capacity, not pDNA-specific",
+      "catalog_lvv_plasmids": "Not established",
+      "evidence_summary": "2026 named GeneFab agreement for GMP pDNA used in LVV production; confirm actual release and dedicated scale.",
+      "sources": [
+        "https://www.eirgenix.com/process-development",
+        "https://www.eirgenix.com/cgmp-manufacturing-microbial-system",
+        "https://news.gbimonthly.com/tw/article/show.php?num=90173"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "Taiwan Bio-Manufacturing Corporation (TBMC)",
+      "region": "Asia",
+      "country": "Taiwan",
+      "location": "Zhubei, Hsinchu",
+      "status": "emerging",
+      "quality_grade": "Clinical/commercial pDNA advertised",
+      "reported_scale": "Not disclosed",
+      "catalog_lvv_plasmids": "Not established",
+      "evidence_summary": "GMP facility opening 2026; verify plasmid-specific line and completed released lots.",
+      "sources": [
+        "https://tbmcbio.com/tbmc-opens-gmp-facility-in-zhubei-marking-a-new-milestone-in-advanced-biomanufacturing/",
+        "https://tbmcbio.com/zh/%E6%8A%80%E8%A1%93%E5%B9%B3%E5%8F%B0/"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "Dr. PARK",
+      "region": "Asia",
+      "country": "South Korea",
+      "location": "Seongnam, Gyeonggi-do",
+      "status": "documented",
+      "quality_grade": "GMP plasmid service advertised",
+      "reported_scale": "3.9 kg/year stated capability; not executed output",
+      "catalog_lvv_plasmids": "Not established",
+      "evidence_summary": "Confirm regulator inspection, clinical release history and scope.",
+      "sources": [
+        "https://drpark-cdmo.com/pc/about/about01.php",
+        "https://drpark-cdmo.com/pc/bioproduction/gmp.php"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "ST Pharm",
+      "region": "Asia",
+      "country": "South Korea",
+      "location": "South Korea; exact pDNA site confirm",
+      "status": "watchlist",
+      "quality_grade": "Integrated GMP mRNA/pDNA capability described",
+      "reported_scale": "Not disclosed",
+      "catalog_lvv_plasmids": "Not established",
+      "evidence_summary": "Need explicit standalone GMP pDNA site and commercial service scope.",
+      "sources": [
+        "https://www.biokorea.org/resource/www/download/BIOKOREA_ProgramBook.pdf",
+        "https://www.stpharm.co.kr/"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "AGC Biologics",
+      "region": "Asia",
+      "country": "Japan",
+      "location": "Chiba",
+      "status": "documented",
+      "quality_grade": "Custom GMP + HQ",
+      "reported_scale": "Up to 150 L pDNA",
+      "catalog_lvv_plasmids": "Not established",
+      "evidence_summary": "Site-specific offering; separate from Heidelberg.",
+      "sources": [
+        "https://www.agcbio.com/facilities/chiba"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "MicroBiopharm Japan (MBJ)",
+      "region": "Asia",
+      "country": "Japan",
+      "location": "Kiyosu",
+      "status": "documented",
+      "quality_grade": "GMP pDNA offered",
+      "reported_scale": "30–300 L GMP; ~1 g at 30 L and ~10 g at 300 L (company examples)",
+      "catalog_lvv_plasmids": "Not established",
+      "evidence_summary": "GMP pDNA advertised from April 2024; Kiyosu plasmid facility. May 2026 sale agreement announced; confirm ownership and current release history.",
+      "sources": [
+        "https://www.microbiopharm.com/en/business/plasmid.html",
+        "https://www.microbiopharm.com/en/business/facility.html",
+        "https://www.microbiopharm.com/en/business/manufacture.html",
+        "https://www.tcap.co.jp/english/news/20260525_E.pdf"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "Takara Bio",
+      "region": "Asia",
+      "country": "Japan",
+      "location": "Kusatsu, Shiga",
+      "status": "documented",
+      "quality_grade": "GMP-grade pDNA service",
+      "reported_scale": "Gram-scale advertised",
+      "catalog_lvv_plasmids": "Not established",
+      "evidence_summary": "2027 cell-processing business transfer announced; confirm effect on pDNA service separately.",
+      "sources": [
+        "https://takara.co.kr/web01/product/TKBOEM.asp?lcode=B3",
+        "https://www.takara-bio.com/en/ir/library/annual_report/main/00/teaserItems1/0/linkList/0/link/2016_AR_e.pdf",
+        "https://ir.takara.co.jp/en/PressRelease/PressRelease-2026110201.html"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "Synplogen",
+      "region": "Asia",
+      "country": "Japan",
+      "location": "Kobe / Takatsuki",
+      "status": "watchlist",
+      "quality_grade": "Process development / external GMP partner",
+      "reported_scale": "Not applicable",
+      "catalog_lvv_plasmids": "Not established",
+      "evidence_summary": "Company explicitly indicates transfer to GMP manufacturing partners; not separate in-house verified GMP supplier.",
+      "sources": [
+        "https://www.synplogen.com/en/genetherapy/process/"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "Kodo LifeScience",
+      "region": "Asia",
+      "country": "India",
+      "location": "Vapi, Gujarat",
+      "status": "emerging",
+      "quality_grade": "GMP pDNA facility; company-reported qualification",
+      "reported_scale": "10 L platform example; not necessarily GMP released output",
+      "catalog_lvv_plasmids": "Not established",
+      "evidence_summary": "Facility qualification and inspection reported 2025; verify certificate, first GMP lots and global regulatory support.",
+      "sources": [
+        "https://www.kodolifescience.com/about",
+        "https://www.kodolifescience.com/"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "Aurigene Pharmaceutical Services",
+      "region": "Asia",
+      "country": "India",
+      "location": "India; site-specific pDNA confirm",
+      "status": "watchlist",
+      "quality_grade": "Research and GMP-ready only documented",
+      "reported_scale": "Up to 1 g offered",
+      "catalog_lvv_plasmids": "Not established",
+      "evidence_summary": "GMP-ready is not full GMP; request actual grade and site.",
+      "sources": [
+        "https://www.aurigeneservices.com/biotherapeutics-services/development-manufacturing/plasmid"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "GenScript Life Science",
+      "region": "Asia",
+      "country": "Singapore",
+      "location": "Singapore",
+      "status": "watchlist",
+      "quality_grade": "Gene-to-plasmid research service; GMP not established",
+      "reported_scale": "Not disclosed",
+      "catalog_lvv_plasmids": "Not established",
+      "evidence_summary": "Not the ProBio full GMP manufacturing site.",
+      "sources": [
+        "https://www.genscript.com/singapore-manufacturing-facility.html"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "Rose BioSolutions (formerly Charles River / Cobra Biologics)",
+      "region": "Europe & UK",
+      "country": "United Kingdom",
+      "location": "Keele",
+      "status": "documented",
+      "quality_grade": "Custom GMP; HQ distinct",
+      "reported_scale": "Site-specific scale to confirm",
+      "catalog_lvv_plasmids": "Yes – legacy Charles River catalog; confirm Rose supply",
+      "evidence_summary": "May 2026 ownership change; MHRA IMP license reported.",
+      "sources": [
+        "https://rosebiosolutions.com/capabilities/plasmid-dna-manufacturing-services",
+        "https://www.criver.com/insights/gi-partners-acquires-cdmo-and-cell-solutions",
+        "https://www.criver.com/products-services/cell-and-gene-therapy-cdmo-solutions/plasmid-and-viral-vector-products/gmp-ready-gmp-plasmids/shelf-lentiviral-vector-packaging-plasmids"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "Pharmaron",
+      "region": "Europe & UK",
+      "country": "United Kingdom",
+      "location": "Liverpool",
+      "status": "documented",
+      "quality_grade": "Custom GMP and HQ",
+      "reported_scale": "Not disclosed",
+      "catalog_lvv_plasmids": "Not established",
+      "evidence_summary": "MHRA licensed facility; site in UK, not China.",
+      "sources": [
+        "https://www.pharmaron.com/about-us/locations/liverpool/",
+        "https://www.pharmaron.com/services/cell-and-gene-therapy/gene-therapy-cdmo/gene-therapy-manufacturing/"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "NHS Blood and Transplant – Clinical Biotechnology Centre",
+      "region": "Europe & UK",
+      "country": "United Kingdom",
+      "location": "Filton, Bristol",
+      "status": "institutional",
+      "quality_grade": "GMP pDNA external service",
+      "reported_scale": "Not disclosed",
+      "catalog_lvv_plasmids": "Not established",
+      "evidence_summary": "Over 20 years company-reported experience in GMP plasmids; confirm program access.",
+      "sources": [
+        "https://www.nhsbt.nhs.uk/cellular-and-molecular-therapies/cell-and-gene-therapy-manufacturing/plasmid-dna/",
+        "https://www.nhsbt.nhs.uk/cellular-and-molecular-therapies/our-facilities/clinical-biotechnology-centre/"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "Biomay",
+      "region": "Europe & UK",
+      "country": "Austria",
+      "location": "Vienna",
+      "status": "documented",
+      "quality_grade": "Custom GMP; catalog GMP",
+      "reported_scale": "100 mg–100 g/batch; 3–750 L available reactors",
+      "catalog_lvv_plasmids": "Yes – GMP lentivirus catalog",
+      "evidence_summary": "200+ GMP pDNA batches reported; verify grade for individual SKUs.",
+      "sources": [
+        "https://www.biomay.com/products/plasmid-dna/",
+        "https://www.biomay.com/shop/lentiviral-plasmids/"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "Kaneka Eurogentec",
+      "region": "Europe & UK",
+      "country": "Belgium",
+      "location": "Seraing / Liège area",
+      "status": "documented",
+      "quality_grade": "Custom GMP pDNA starting material and API",
+      "reported_scale": "Over 1 kg/batch reported",
+      "catalog_lvv_plasmids": "Not established",
+      "evidence_summary": "FDA-inspected Belgian manufacturing facility; prior commercial CGT supply claimed.",
+      "sources": [
+        "https://www.eurogentec.com/en/gmp-plasmid-dna",
+        "https://www.eurogentec.com/en/gmp-plasmid-dna-manufacturing"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "Richter BioLogics (formerly Richter-Helm)",
+      "region": "Europe & UK",
+      "country": "Germany",
+      "location": "Bovenau",
+      "status": "documented",
+      "quality_grade": "Custom GMP pDNA",
+      "reported_scale": "Up to 1,500 L",
+      "catalog_lvv_plasmids": "Not established",
+      "evidence_summary": "Clinical/commercial microbial pDNA with direct DNA and LVV starting-material offerings.",
+      "sources": [
+        "https://www.richterbiologics.eu/production/pdna/",
+        "https://www.richterbiologics.eu/about-us/"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "PlasmidFactory",
+      "region": "Europe & UK",
+      "country": "Germany",
+      "location": "Bielefeld",
+      "status": "documented",
+      "quality_grade": "Custom full GMP and HQ; plasmid/minicircle",
+      "reported_scale": "Not disclosed",
+      "catalog_lvv_plasmids": "Not established",
+      "evidence_summary": "New full GMP facility; confirm product-specific lots and release record.",
+      "sources": [
+        "https://www.plasmidfactory.com/news/gmp-manufacturing-for-plasmid-minicircle-dna/",
+        "https://www.plasmidfactory.com/products/custom-dna/plasmid-dna/"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "AGC Biologics",
+      "region": "Europe & UK",
+      "country": "Germany",
+      "location": "Heidelberg",
+      "status": "documented",
+      "quality_grade": "Custom GMP and HQ",
+      "reported_scale": "Up to 1,000 L network; Heidelberg-specific scale confirm",
+      "catalog_lvv_plasmids": "Not established",
+      "evidence_summary": "Company identifies Heidelberg as plasmid Center of Excellence.",
+      "sources": [
+        "https://www.agcbio.com/capabilities/plasmid-dna",
+        "https://www.agcbio.com/hubfs/Fact%20Sheets/Fact%20Sheet%20-%20Plasmid%20DNA.pdf"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "NorthX Biologics",
+      "region": "Europe & UK",
+      "country": "Sweden",
+      "location": "Matfors",
+      "status": "documented",
+      "quality_grade": "Custom full GMP",
+      "reported_scale": "Not disclosed",
+      "catalog_lvv_plasmids": "Not established",
+      "evidence_summary": "Dedicated microbial facility supports preclinical-commercial pDNA.",
+      "sources": [
+        "https://www.nxbio.com/services/plasmid-dna/",
+        "https://www.nxbio.com/about-us/facilities/"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "3PBIOVIAN",
+      "region": "Europe & UK",
+      "country": "Finland; Spain",
+      "location": "Turku; Noáin/Pamplona",
+      "status": "documented",
+      "quality_grade": "Custom GMP and HQ",
+      "reported_scale": "Up to 200 L group pDNA service",
+      "catalog_lvv_plasmids": "Not established",
+      "evidence_summary": "Both facilities list plasmids; confirm allocation and scale by site.",
+      "sources": [
+        "https://3pbiovian.com/service-plasmid-dna/",
+        "https://3pbiovian.com/plasmid-dna-services-guide-download/",
+        "https://3pbiovian.com/about-us/locations/turku-finland/",
+        "https://3pbiovian.com/about-us/locations/pamplona-spain/"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "53Biologics",
+      "region": "Europe & UK",
+      "country": "Spain",
+      "location": "Valladolid",
+      "status": "documented",
+      "quality_grade": "Custom GMP and HQ",
+      "reported_scale": "Up to 200 L GMP pDNA",
+      "catalog_lvv_plasmids": "Not established",
+      "evidence_summary": "Integrated pDNA facility with QC and fill/finish.",
+      "sources": [
+        "https://53biologics.com/pdna/",
+        "https://53biologics.com/about-us/facilities/"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "Leanbio",
+      "region": "Europe & UK",
+      "country": "Spain",
+      "location": "Barcelona / Sant Quirze del Vallès",
+      "status": "emerging",
+      "quality_grade": "GMP pDNA service advertised",
+      "reported_scale": "Not disclosed",
+      "catalog_lvv_plasmids": "Not established",
+      "evidence_summary": "New manufacturing facility; request local pDNA qualification and completed GMP batch evidence.",
+      "sources": [
+        "https://leanbiopro.com/services-offerings/pdna/",
+        "https://leanbiopro.com/about-us/"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "Anemocyte",
+      "region": "Europe & UK",
+      "country": "Italy",
+      "location": "Gerenzano, near Milan",
+      "status": "documented",
+      "quality_grade": "Custom cGMP pDNA",
+      "reported_scale": "mg–g advertised; verify current scale",
+      "catalog_lvv_plasmids": "Not established",
+      "evidence_summary": "Specialist pDNA/mRNA offering; confirm authorization and commercial lot record.",
+      "sources": [
+        "https://anemocyte.com/landing/",
+        "https://www.cphi-online.com/product/plasmid-dna-2/"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "Eurofins CDMO",
+      "region": "Europe & UK",
+      "country": "France / Europe network",
+      "location": "Exact GMP pDNA site unresolved",
+      "status": "watchlist",
+      "quality_grade": "Large-scale GMP plasmid service advertised",
+      "reported_scale": "Not disclosed",
+      "catalog_lvv_plasmids": "Not established",
+      "evidence_summary": "Insufficient local site evidence; request legal manufacturer address.",
+      "sources": [
+        "https://www.eurofins.com/en/biopharma-services/cdmo/biologics/integrated-modality-support/plasmid-dna/"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "Touchlight",
+      "region": "Europe & UK",
+      "country": "United Kingdom",
+      "location": "London",
+      "status": "watchlist",
+      "quality_grade": "GMP synthetic linear DNA, not traditional circular plasmid",
+      "reported_scale": "Not applicable",
+      "catalog_lvv_plasmids": "No",
+      "evidence_summary": "Alternative DNA modality; not counted as conventional pDNA supplier.",
+      "sources": [
+        "https://touchlight.com/touchlights-dbdna-manufacturing-facility-receives-world-first-gmp-license-from-mhra/"
+      ],
+      "last_reviewed": "2026-12-25"
+    },
+    {
+      "name": "Wacker Biotech Europe",
+      "region": "Europe & UK",
+      "country": "Germany; Netherlands",
+      "location": "Halle/Jena; Amsterdam",
+      "status": "watchlist",
+      "quality_grade": "Group pDNA GMP offering; European local scope unresolved",
+      "reported_scale": "Not verified",
+      "catalog_lvv_plasmids": "Not established",
+      "evidence_summary": "Known dedicated pDNA plant is in San Diego; do not infer European pDNA site from general microbial capability.",
+      "sources": [
+        "https://www.wacker.com/h/medias/7878-EN.pdf",
+        "https://www.wacker.com/cms/media/en/documents/pressrelease-pdf/pm2025/wacker_biotech_expression_manufacturing.pdf"
+      ],
+      "last_reviewed": "2026-12-25"
+    }
+  ]
+}

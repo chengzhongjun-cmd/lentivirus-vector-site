@@ -380,6 +380,7 @@ export default function HomePage({lang}: {lang: Lang}) {
             {[
               ["/tracker", t.resources.tracker, t.resources.studies, t.resources.open],
               ["/directory/lentiviral-vector-cdmo", t.resources.directory, t.resources.sites, t.resources.browse],
+              ["/directory/gmp-plasmid-dna-suppliers", lang === "en" ? "Global GMP plasmid DNA suppliers" : "全球 GMP 质粒 DNA 供应商", lang === "en" ? "Compare suppliers in the US, Asia, Europe and UK by quality grade, scale and public evidence." : "按质量等级、生产规模及公开证据筛选美国、亚洲、欧洲与英国供应商。", t.resources.browse],
             ].map(([href, title, description, action]) => (
               <a key={href} href={href} hrefLang="en" className="group flex flex-col rounded-2xl border border-slate-700 bg-slate-900 p-6 transition-colors hover:border-teal-300 sm:p-8">
                 <h3 className="text-2xl font-semibold tracking-tight">{title}</h3>

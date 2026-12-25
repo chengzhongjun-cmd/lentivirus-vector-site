@@ -9,5 +9,6 @@ export default function RegionNav({ region }: { region: "us" | "asia" | "europe"
         className={"rounded-lg border px-4 py-2.5 text-sm font-semibold " + (region === item.id ? "border-teal-800 bg-teal-800 text-white" : "border-slate-200 text-teal-800 hover:bg-teal-50")}>
         {item.label}
       </Link>)}
+    <Link href="/directory/gmp-plasmid-dna-suppliers" className="rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-semibold text-teal-800 hover:bg-teal-50">GMP plasmid DNA suppliers →</Link>
   </nav>;
 }
