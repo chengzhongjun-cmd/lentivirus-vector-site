@@ -1,5 +1,5 @@
 import { SITE, findArticle } from "@/lib/editorial";
-import { AUTHOR } from "@/lib/search-content";
+import { AUTHOR, searchContent } from "@/lib/search-content";
 
 type Crumb = { name: string; path: string };
 const organization = SITE + "/#organization";
@@ -41,7 +41,7 @@ export function ArticleSeo({ slug, chinese = false }: { slug: string; chinese?: 
   const headline = chinese ? a.zhTitle : a.title;
   return <>
     <JsonLd data={{ "@context": "https://schema.org", "@type": "Article", "@id": url + "#article",
-      headline, description: chinese ? a.zhSummary : a.summary,
+      headline, description: chinese ? a.zhSummary : searchContent[a.slug].description,
       url, mainEntityOfPage: { "@type": "WebPage", "@id": url },
       isPartOf: { "@id": website }, inLanguage: chinese ? "zh-CN" : "en",
       author: { "@type": "Organization", "@id": editorial, name: AUTHOR, url: SITE + "/about" },
