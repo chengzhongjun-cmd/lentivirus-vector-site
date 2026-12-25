@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Directory from "./Directory";
+import RegionNav from "./RegionNav";
 import data from "@/lib/cdmo-directory.json";
 
 export const metadata = {
@@ -10,6 +11,7 @@ export const metadata = {
 
 export default function Page() {
   return <main className="mx-auto max-w-7xl px-5 py-10 text-slate-900 md:py-14">
+    <RegionNav region="us" />
     <p className="text-xs font-bold uppercase tracking-widest text-teal-800">Industry directory · Reviewed <time dateTime={data.as_of}>December 21, 2026</time></p>
     <h1 className="mt-4 text-4xl font-bold tracking-tight md:text-5xl">U.S. lentiviral vector CDMO directory</h1>
     <p className="mt-5 max-w-4xl text-lg leading-8 text-slate-700">Public disclosures link 19 commercial organizations to lentiviral vector (LVV) work at U.S. sites. For four, the evidence covers team experience, announced plans or technology transfer. Current production and availability have not been independently confirmed.</p>

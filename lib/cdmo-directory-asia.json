@@ -1,0 +1,407 @@
+{
+  "title": "East Asia LVV CDMO Directory",
+  "as_of": "2026-12-24",
+  "scope": [
+    "China mainland",
+    "Taiwan",
+    "South Korea"
+  ],
+  "methodology": "Public-source desk research; third-party LVV GMP service and regional manufacturing footprint required. Listed means publicly documented offering, not independently audited or proof of released commercial batches. Emerging indicates named contract or facility but completed GMP LVV batch unverified. Reported scales are company claims and specify LVV or broader viral-vector scope. No inferred pricing or capacity. This is not an exhaustive regulatory registry.",
+  "companies": [
+    {
+      "id": "probio",
+      "name": "ProBio (GenScript ProBio)",
+      "local_name": "蓬勃生物",
+      "region": "China mainland",
+      "manufacturing_location": "Zhenjiang, Jiangsu",
+      "status": "listed",
+      "evidence_confidence": "high",
+      "reported_scale": "200 L LVV suspension; adherent also offered",
+      "evidence_summary": "Clinical to commercial services; company reports over 100 clinical GMP LVV batches on China site offering; exact China/US site allocation needs confirmation.",
+      "verification_needed": "tLVV IND-enabling CMC advertised; PC/PV service available; verify project/site-specific evidence.",
+      "website": "https://www.probiocdmo.com/",
+      "sources": [
+        "https://www.probiocdmo.cn/gct-clinical-gmp-lentiviralvector.html",
+        "https://www.probiocdmo.com/resources/resource-library/gmp-facility",
+        "https://www.probiocdmo.com/cell-therapy/lvv/tlvv-ind-enabling-cmc"
+      ],
+      "last_reviewed": "2026-12-24"
+    },
+    {
+      "id": "obio",
+      "name": "OBiO Technology",
+      "local_name": "和元生物",
+      "region": "China mainland",
+      "manufacturing_location": "Shanghai, Lingang",
+      "status": "listed",
+      "evidence_confidence": "high",
+      "reported_scale": null,
+      "evidence_summary": "GMP LVV process development and manufacturing; adherent and suspension. Company reports 50–2,000 L across viral-vector infrastructure, not LVV-specific.",
+      "verification_needed": "Confirm dedicated LVV scale, recent clinical batches and commercial product-specific scope.",
+      "website": "https://www.obio-tech.com/",
+      "sources": [
+        "https://www.obio-tech.com/CDMO1/333",
+        "https://obiosh.com/xuanzeheyuan",
+        "https://www.obiosh.com/Clinical_Phase_I_II_Production_Services"
+      ],
+      "last_reviewed": "2026-12-24"
+    },
+    {
+      "id": "porton",
+      "name": "Porton Advanced",
+      "local_name": "博腾生物",
+      "region": "China mainland",
+      "manufacturing_location": "Suzhou, Jiangsu",
+      "status": "listed",
+      "evidence_confidence": "high",
+      "reported_scale": "200 L LVV",
+      "evidence_summary": "LVV GMP services with suspension and adherent platforms, IND support and clinical manufacturing.",
+      "verification_needed": "Confirm late-stage/commercial LVV batch history; general CGT license or capacity is not LVV-specific approval.",
+      "website": "https://www.portonbio.com/",
+      "sources": [
+        "https://www.portonbio.com/viral_vectors.html",
+        "https://www.portonbio.com/ndetail/43.html",
+        "https://www.portonbio.com/cgmp_production"
+      ],
+      "last_reviewed": "2026-12-24"
+    },
+    {
+      "id": "ubrigene",
+      "name": "uBriGene / YM Biologics",
+      "local_name": "宜明生物",
+      "region": "China mainland",
+      "manufacturing_location": "Suzhou, Jinan, Guangzhou, Beijing (GMP network; exact LVV suite to confirm)",
+      "status": "listed",
+      "evidence_confidence": "medium-high",
+      "reported_scale": null,
+      "evidence_summary": "GMP LVV clinical supply; suspension platform and vector manufacturing network in China and US.",
+      "verification_needed": "Confirm exact China LVV site, batch scale, recent batches and distinction between ex vivo and in vivo supply.",
+      "website": "https://www.ubrigene.cn/",
+      "sources": [
+        "https://www.ubrigene.cn/gmp-lentivirus.html",
+        "https://www.ubrigene.cn/facilities.html",
+        "https://www.ymbiologics.com/cro-lentivirus_packaging.html"
+      ],
+      "last_reviewed": "2026-12-24"
+    },
+    {
+      "id": "hillgene",
+      "name": "Hillgene Biopharma",
+      "local_name": "谱新生物",
+      "region": "China mainland",
+      "manufacturing_location": "Suzhou, Jiangsu",
+      "status": "listed",
+      "evidence_confidence": "high",
+      "reported_scale": "5–50 L reactor; stated working production scale 2–30 L",
+      "evidence_summary": "Full-GMP IND LVV service; serum-free suspension; company reports Suzhou CAR-T full-process entrusted manufacture license in 2022.",
+      "verification_needed": "Confirm specific LVV commercial product deliveries and present scale.",
+      "website": "https://www.hillgene.com/",
+      "sources": [
+        "https://www.hillgene.com/cdmo-tcar-t-lentiviral-ind/",
+        "https://www.hillgene.com/xin-wen-zi-xun/news74/"
+      ],
+      "last_reviewed": "2026-12-24"
+    },
+    {
+      "id": "vectorbuilder",
+      "name": "VectorBuilder",
+      "local_name": "云舟生物",
+      "region": "China mainland",
+      "manufacturing_location": "Guangzhou, Guangdong",
+      "status": "listed",
+      "evidence_confidence": "high",
+      "reported_scale": "200 L suspension disclosed in 2023 prospectus",
+      "evidence_summary": "GMP vector CDMO; company reported multiple GMP LVV batches for UC101, with US IND in January 2025.",
+      "verification_needed": "Confirm exact operating Guangzhou GMP suite; exclude announced future capacity from current capacity.",
+      "website": "https://www.vectorbuilder.com/",
+      "sources": [
+        "https://static.sse.com.cn/stock/disclosure/announcement/c/202306/001887_20230629_ONNO.pdf",
+        "https://www.vectorbuilder.cn/about-us/newsroom/news-one-hundred-and-forty-three.html",
+        "https://en.vectorbuilder.com/gmp-manufacturing/virus-manufacturing.html"
+      ],
+      "last_reviewed": "2026-12-24"
+    },
+    {
+      "id": "wx-atu",
+      "name": "WX Advanced Therapies (WX ATU)",
+      "local_name": "生基医药（原药明生基国内业务）",
+      "region": "China mainland",
+      "manufacturing_location": "Wuxi, Jiangsu (Shanghai Lingang historic site; current scope to verify)",
+      "status": "listed",
+      "evidence_confidence": "high",
+      "reported_scale": "50–500 L for viral-vector facility, not LVV-specific",
+      "evidence_summary": "Local LVV/AAV GMP manufacturing platforms; four viral-vector suites in Wuxi. Do not conflate with former US/UK operations.",
+      "verification_needed": "Confirm exact contracting entity, currently operating LVV suite and demonstrated LVV scale.",
+      "website": "https://www.wxatu.cn/",
+      "sources": [
+        "https://en.wxatu.com/noreplication.html",
+        "https://en.wxatu.com/about.html",
+        "https://www.wxatu.cn/about"
+      ],
+      "last_reviewed": "2026-12-24"
+    },
+    {
+      "id": "xiji",
+      "name": "Beijing Xiji Biotechnology (transliterated)",
+      "local_name": "希济生物",
+      "region": "China mainland",
+      "manufacturing_location": "Beijing",
+      "status": "listed",
+      "evidence_confidence": "high",
+      "reported_scale": "200 L LVV",
+      "evidence_summary": "Company reports 70+ GMP LVV batches and 8,000+ m² integrated GMP facility; public academic-platform listing supports CGT capacity.",
+      "verification_needed": "Verify legal English name, customer references, inspection scope and batch history.",
+      "website": "https://www.cgtcdmo.com/",
+      "sources": [
+        "https://cgtcdmo.com/scpt/cat14/cat79/cat80/",
+        "https://www.cgtcdmo.com/about/",
+        "https://cgzh.ccmu.edu.cn/kjcgzhfw/xszs/9aef89c0c92646eda87d0c869faf194a.htm"
+      ],
+      "last_reviewed": "2026-12-24"
+    },
+    {
+      "id": "lishan",
+      "name": "Lishan Biotech",
+      "local_name": "山东丽山生物",
+      "region": "China mainland",
+      "manufacturing_location": "Jinan, Shandong",
+      "status": "listed",
+      "evidence_confidence": "medium-high",
+      "reported_scale": null,
+      "evidence_summary": "Local CGT pilot platform with multiple independent GMP viral-vector lines; explicit LVV and AAV CDMO services.",
+      "verification_needed": "Confirm LVV-specific scale, released clinical GMP batches and regulatory use.",
+      "website": "https://www.lishan-bio.com/",
+      "sources": [
+        "https://www.lishan-bio.com/fwwh/index.aspx?lcid=2",
+        "https://www.lishan-bio.com/gsjj/index.aspx"
+      ],
+      "last_reviewed": "2026-12-24"
+    },
+    {
+      "id": "tfbs",
+      "name": "TFBS Bioscience",
+      "local_name": "啟弘生物科技",
+      "region": "Taiwan",
+      "manufacturing_location": "Xizhi, New Taipei; Zhubei, Hsinchu",
+      "status": "listed",
+      "evidence_confidence": "high",
+      "reported_scale": "50 L early-stage viral-vector line with LVV listed; 500 L late-stage viral-vector line (LVV-specific use unconfirmed)",
+      "evidence_summary": "Explicit clinical GMP LVV service; Xizhi facility 2019, Zhubei facility opened 2024.",
+      "verification_needed": "Confirm 500 L qualification for LVV and LVV-specific commercial track record.",
+      "website": "https://www.tfbsbio.com/",
+      "sources": [
+        "https://www.tfbsbio.com/zh-TW/facility",
+        "https://www.tfbsbio.com/zh-TW/cdmo/UUxWHlrsiXKxotsA",
+        "https://www.tfbsbio.com/new/NEWS%20RELEASE.2024.10.23"
+      ],
+      "last_reviewed": "2026-12-24"
+    },
+    {
+      "id": "tcmc",
+      "name": "Taiwan Cell Manufacturing Co. (tcmc)",
+      "local_name": "台灣細胞製造",
+      "region": "Taiwan",
+      "manufacturing_location": "Zhubei, Hsinchu",
+      "status": "listed",
+      "evidence_confidence": "high",
+      "reported_scale": null,
+      "evidence_summary": "Dedicated viral-vector manufacturing area including LVV; adherent and suspension; clinical and GMP services advertised.",
+      "verification_needed": "Confirm standalone vector supply, maximum working scale and recent batches.",
+      "website": "https://www.tcmc.biz/",
+      "sources": [
+        "https://www.tcmc.biz/lentiviral-vectors/",
+        "https://www.tcmc.biz/facility-and-equipment/"
+      ],
+      "last_reviewed": "2026-12-24"
+    },
+    {
+      "id": "encell",
+      "name": "ENCell",
+      "local_name": "이엔셀",
+      "region": "South Korea",
+      "manufacturing_location": "Hanam, Gyeonggi-do (GMP facility 3)",
+      "status": "listed",
+      "evidence_confidence": "high",
+      "reported_scale": null,
+      "evidence_summary": "Clinical-grade LVV, AAV and AdV; DS/DP, filling and closed systems. Company lists 20 lots/year across facility, not exclusively LVV.",
+      "verification_needed": "Confirm LVV-specific yearly capacity and clinical reference projects.",
+      "website": "https://www.encellinc.com/",
+      "sources": [
+        "https://www.encellinc.com/en/sub/business/gmp.asp",
+        "https://www.lifescienceweek.com/m/eng/about/search_ex_view.asp?midx=1554"
+      ],
+      "last_reviewed": "2026-12-24"
+    },
+    {
+      "id": "tbmc",
+      "name": "Taiwan Bio-Manufacturing Corporation (TBMC)",
+      "local_name": "臺灣生物醫藥製造",
+      "region": "Taiwan",
+      "manufacturing_location": "Zhubei, Hsinchu",
+      "status": "emerging",
+      "evidence_confidence": "high for contract; completion not confirmed",
+      "reported_scale": null,
+      "evidence_summary": "Opened GMP site March 2026; announced GMP LVV development, manufacturing and analytical contract with Caarlogic Biomed August 2026.",
+      "verification_needed": "No public proof of a completed released GMP LVV batch located; confirm before marking established.",
+      "website": "https://tbmcbio.com/",
+      "sources": [
+        "https://tbmcbio.com/tbmc-and-caarlogic-biomed-initiate-lentiviral-vector-collaboration-bridging-taiwans-advanced-therapy-rd-and-manufacturing/",
+        "https://tbmcbio.com/tbmc-opens-gmp-facility-in-zhubei-marking-a-new-milestone-in-advanced-biomanufacturing/",
+        "https://www.cna.com.tw/news/afe/202607160200.aspx"
+      ],
+      "last_reviewed": "2026-12-24"
+    }
+  ],
+  "watchlist": [
+    {
+      "id": "five-plus",
+      "name": "Beijing Five-Plus Gene Technology",
+      "local_name": "五加和基因",
+      "region": "China mainland",
+      "location": "Beijing",
+      "status": "not_in_core_directory",
+      "reason": "LVV listed on related company platform, but current dedicated CDMO pages emphasize AAV/AdV/HSV; request current LVV GMP batch evidence.",
+      "website": "https://www.fiveplusgene.com.cn/",
+      "sources": [
+        "https://www.five-plus.com.cn/col.jsp?id=103",
+        "https://fiveplusgene.com.cn/col.jsp?id=113",
+        "https://www.fiveplusgene.com.cn/col.jsp?id=133"
+      ],
+      "last_reviewed": "2026-12-24"
+    },
+    {
+      "id": "yuanxing",
+      "name": "Shenzhen Yuanxing Gene Technology",
+      "local_name": "深圳源兴基因",
+      "region": "China mainland",
+      "location": "Shenzhen",
+      "status": "not_in_core_directory",
+      "reason": "Secondary profiles describe GMP LVV contract manufacture and clinical phase III use; 2026 partner Fubio confirms GMP vector collaboration but LVV-specific current operations require direct confirmation.",
+      "website": null,
+      "sources": [
+        "https://www.szsxjh.com/sys-nd/62.html",
+        "https://m.antpedia.com/index.php?did=8235&r=site%2Fdistribution-intro",
+        "https://www.fubio.cn/news-detail.html?id=14"
+      ],
+      "last_reviewed": "2026-12-24"
+    },
+    {
+      "id": "jinwei",
+      "name": "Shanghai Jinwei Biotechnology",
+      "local_name": null,
+      "region": "China mainland",
+      "location": "Shanghai",
+      "status": "not_in_core_directory",
+      "reason": "Historical vendor disclosures describe GMP LVV services and a 1,700 m² facility; current site operations and active third-party contracting not confirmed.",
+      "website": null,
+      "sources": [
+        "https://www.news-medical.net/whitepaper/20220630/Manufacturing-lentiviral-vectors-How-can-this-be-optimized.aspx",
+        "https://www.news-medical.net/suppliers/Jinwei-Bio.aspx"
+      ],
+      "last_reviewed": "2026-12-24"
+    },
+    {
+      "id": "genechem",
+      "name": "GeneChem",
+      "local_name": "吉凯基因",
+      "region": "China mainland",
+      "location": "Shanghai",
+      "status": "not_in_core_directory",
+      "reason": "Specific page labeled GMP-like despite references to GMP infrastructure; request distinct registered-clinical LVV service evidence.",
+      "website": "https://www.genechem.com.cn/",
+      "sources": [
+        "https://www.genechem.com.cn/proinfo/133.html",
+        "https://www.genechem.com.cn/product/13.html"
+      ],
+      "last_reviewed": "2026-12-24"
+    },
+    {
+      "id": "cell-valley",
+      "name": "Shenzhen Cell Valley Group",
+      "local_name": "深圳细胞谷",
+      "region": "China mainland",
+      "location": "Shenzhen / Zhongshan",
+      "status": "not_in_core_directory",
+      "reason": "Offers LVV customization but industrial GMP evidence specifically describes retroviral vector (RVV); no equivalent LVV GMP evidence located.",
+      "website": "https://www.sz-cell.com/",
+      "sources": [
+        "https://www.sz-cell.com/class1/394.html",
+        "https://www.sz-cell.com/kyfn/1002.html"
+      ],
+      "last_reviewed": "2026-12-24"
+    },
+    {
+      "id": "fubio",
+      "name": "Fubio Biotechnology",
+      "local_name": "复百澳生物",
+      "region": "China mainland",
+      "location": "Suzhou",
+      "status": "not_in_core_directory",
+      "reason": "Vector engineering and CDMO partnerships; independent full GMP LVV manufacturing site not established in sources.",
+      "website": "https://www.fubio.cn/",
+      "sources": [
+        "https://www.portonpharma.com/newsinfo/247",
+        "https://www.fubio.cn/news-detail.html?id=14"
+      ],
+      "last_reviewed": "2026-12-24"
+    },
+    {
+      "id": "cha-cgb",
+      "name": "CHA Biotech / CGB",
+      "local_name": "차바이오텍",
+      "region": "South Korea",
+      "location": "Pangyo, Seongnam",
+      "status": "not_in_core_directory",
+      "reason": "Domestic future viral-vector facility; 2026 filing describes ongoing equipment installation. Existing Matica LVV manufacturing is in Texas.",
+      "website": "https://eng.chabio.com/",
+      "sources": [
+        "https://kind.krx.co.kr/external/2026/05/15/000220/20260515000368/11013.htm",
+        "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=01863046645642440",
+        "https://www.maticabio.com/news-events/newsroom/matica-biotechnology-launches-integrated-korea-iit-platform-solution-to-accelerate-global-advanced-therapy-development/"
+      ],
+      "last_reviewed": "2026-12-24"
+    },
+    {
+      "id": "gc-cell",
+      "name": "GC Cell",
+      "local_name": "지씨셀",
+      "region": "South Korea",
+      "location": "Yongin",
+      "status": "not_in_core_directory",
+      "reason": "Cell therapy GMP CDMO evidenced; domestic standalone GMP LVV production not confirmed.",
+      "website": null,
+      "sources": [
+        "https://www.kddf.org//ko/cmc/detailview?cm_code=CMC_20230531074623"
+      ],
+      "last_reviewed": "2026-12-24"
+    },
+    {
+      "id": "ndit",
+      "name": "National Cancer Center NDIT",
+      "local_name": "국립암센터",
+      "region": "South Korea",
+      "location": "Goyang",
+      "status": "not_in_core_directory",
+      "reason": "Academic GMP viral-vector and T-cell clinical research support; independent commercial LVV CDMO scope not confirmed.",
+      "website": "https://www.ndit.re.kr/",
+      "sources": [
+        "https://www.ndit.re.kr/en/m22.php"
+      ],
+      "last_reviewed": "2026-12-24"
+    },
+    {
+      "id": "pharmaron",
+      "name": "Pharmaron",
+      "local_name": "康龙化成",
+      "region": "China mainland",
+      "location": null,
+      "status": "not_in_core_directory",
+      "reason": "Viral vector gene therapy CDMO GMP manufacturing stated to be in Liverpool, UK; no China LVV site verified.",
+      "website": "https://www.pharmaron.cn/",
+      "sources": [
+        "https://www.pharmaron.cn/services/biologics-cgt/gene-therapy-cdmo/gmp-manufacture-and-qp-release"
+      ],
+      "last_reviewed": "2026-12-24"
+    }
+  ]
+}
