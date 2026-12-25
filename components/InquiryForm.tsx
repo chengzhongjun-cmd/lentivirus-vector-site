@@ -18,6 +18,9 @@ export default function InquiryForm({ enabled: resendEnabled }: { enabled: boole
   const initial =
     type === "toolkit" && resource
       ? "I would like to request the " + resource + "."
+      : type === "shortlist" ? "I would like help building an LVV CDMO shortlist." + (params.get("companies") ? "\nCompanies of interest: "+(params.get("companies")??"").slice(0,500) : "") + "\nRegion, project stage and requirements: "
+      : type === "directory" && params.get("company") ? "I would like to claim or update the public listing for "+(params.get("company")??"").slice(0,150)+".\nProposed correction and public source: "
+      : type === "clinical-intelligence" ? "I would like to discuss in vivo CAR-T clinical intelligence.\nQuestion or requested report: "
       : "";
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);

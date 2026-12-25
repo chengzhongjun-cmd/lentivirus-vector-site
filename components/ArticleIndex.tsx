@@ -3,10 +3,10 @@ import { articles, findArticle } from "@/lib/editorial";
 import { Breadcrumbs } from "./SeoMarkup";
 
 const groups = [
-  { title: "Lentiviral vector manufacturing", zh: "慢病毒载体制造", slugs: ["lentiviral-vector-manufacturing", "lvv-upstream-manufacturing", "lvv-downstream-purification-platforms"] },
-  { title: "Analytical development & potency", zh: "分析开发与效价", slugs: ["fda-potency-assurance-in-vivo-car-t", "beyond-functional-titer"] },
-  { title: "CMC strategy & technology transfer", zh: "CMC 策略与技术转移", slugs: ["qbd-vs-speed", "tech-transfer-destroys-car-t-startups"] },
-  { title: "Clinical intelligence", zh: "临床情报", slugs: ["in-vivo-car-t-clinical-results-2026", "anito-cel-vs-carvykti"] },
+  { id: "manufacturing", title: "Lentiviral vector manufacturing", zh: "慢病毒载体制造", slugs: ["lentiviral-vector-manufacturing", "lvv-upstream-manufacturing", "lvv-downstream-purification-platforms"] },
+  { id: "analytical", title: "Analytical development & potency", zh: "分析开发与效价", slugs: ["fda-potency-assurance-in-vivo-car-t", "beyond-functional-titer"] },
+  { id: "cmc", title: "CMC strategy & technology transfer", zh: "CMC 策略与技术转移", slugs: ["qbd-vs-speed", "tech-transfer-destroys-car-t-startups"] },
+  { id: "clinical", title: "Clinical intelligence", zh: "临床情报", slugs: ["in-vivo-car-t-clinical-results-2026", "anito-cel-vs-carvykti"] },
 ];
 export default function ArticleIndex({ chinese = false }: { chinese?: boolean }) {
   const base = chinese ? "/zh/articles" : "/articles";
@@ -14,7 +14,7 @@ export default function ArticleIndex({ chinese = false }: { chinese?: boolean })
     <Breadcrumbs chinese={chinese} items={[{ name: chinese ? "中文文章摘要" : "Articles", path: base }]} />
     <h1 className="text-4xl font-bold tracking-tight">{chinese ? "慢病毒载体制造与体内 CAR-T 中文文章摘要" : "Lentiviral Vector Manufacturing & In Vivo CAR-T Articles"}</h1>
     <p className="mt-4 max-w-3xl text-lg leading-8 text-slate-700">{chinese ? "按技术主题浏览中文摘要；完整文章、图表及参考文献请阅读英文原文。" : "Explore independent technical guides and scientific analysis by topic, from upstream and downstream manufacturing to potency assurance, technology transfer and clinical evidence."}</p>
-    {groups.map(g => <section key={g.title} className="mt-10">
+    {groups.map(g => <section key={g.title} id={g.id} className="mt-10 scroll-mt-20">
       <h2 className="text-2xl font-bold">{chinese ? g.zh : g.title}</h2>
       <ul className="mt-4 grid gap-4 sm:grid-cols-2">{g.slugs.map(slug => {
         const a = findArticle(slug);

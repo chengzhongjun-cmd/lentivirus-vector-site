@@ -123,6 +123,7 @@ export default function Tracker() {
           >
             Export filtered CSV
           </button>
+          <a href="/collaborate?type=clinical-intelligence" className="rounded-lg border border-teal-700 bg-white px-3 py-2 font-semibold text-teal-900 hover:bg-teal-50">Request clinical intelligence</a>
         </div>
       </div>
       <p className="my-5 leading-6">

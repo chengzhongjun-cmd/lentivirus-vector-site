@@ -3,6 +3,8 @@ export const topics = [
   ["supplier", "Supplier / technology provider"],
   ["sponsorship", "Sponsorship"],
   ["directory", "CDMO directory update"],
+  ["shortlist", "CDMO shortlist request"],
+  ["clinical-intelligence", "Clinical intelligence inquiry"],
   ["research", "Research / strategic partner"],
   ["toolkit", "Educational toolkit"],
   ["editorial", "Editorial / correction"],

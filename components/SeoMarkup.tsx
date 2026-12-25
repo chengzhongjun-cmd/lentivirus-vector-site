@@ -1,5 +1,6 @@
 import { SITE, findArticle } from "@/lib/editorial";
 import { AUTHOR, searchContent } from "@/lib/search-content";
+import ArticleMetaBar from "./ArticleMetaBar";
 
 type Crumb = { name: string; path: string };
 const organization = SITE + "/#organization";
@@ -33,6 +34,8 @@ export function Breadcrumbs({ items, chinese = false }: { items: Crumb[]; chines
   </>;
 }
 
+const readingMinutes:Record<string,number> = {"fda-potency-assurance-in-vivo-car-t":8,"qbd-vs-speed":3,"in-vivo-car-t-clinical-results-2026":5,"beyond-functional-titer":5,"lvv-downstream-purification-platforms":14,"tech-transfer-destroys-car-t-startups":7,"lvv-upstream-manufacturing":5,"lentiviral-vector-manufacturing":9,"anito-cel-vs-carvykti":4};
+
 export function ArticleSeo({ slug, chinese = false }: { slug: string; chinese?: boolean }) {
   const a = findArticle(slug);
   if (!a) return null;
@@ -50,5 +53,6 @@ export function ArticleSeo({ slug, chinese = false }: { slug: string; chinese?: 
       ...(chinese ? { isBasedOn: SITE + "/articles/" + slug } : {}),
     }} />
     <Breadcrumbs chinese={chinese} items={[{ name: chinese ? "中文文章摘要" : "Articles", path: chinese ? "/zh/articles" : "/articles" }, { name: headline, path }]} />
+    {!chinese && <ArticleMetaBar title={a.title} category={a.category} date={a.date} slug={a.slug} minutes={readingMinutes[a.slug]??1} />}
   </>;
 }

@@ -45,3 +45,17 @@ summary.list-none::-webkit-details-marker { display: none; }
   input:not([type=checkbox]):not([type=radio]), select, textarea { font-size: 16px; }
 }
 @media print { #newsletter { display: none !important; } }
+
+/* Sticky article metadata and long-guide navigation. */
+@media (min-width: 768px) {
+  .article-reading [id] { scroll-margin-top: 5rem; }
+}
+@media (min-width: 1280px) {
+  .article-reading main:has(> .article-toc-rail) {
+    max-width: 80rem; display: grid; grid-template-columns: 15rem minmax(0,1fr);
+    column-gap: 2rem; align-items: start;
+  }
+  .article-reading main:has(> .article-toc-rail) > * { grid-column: 1 / -1; }
+  .article-reading main:has(> .article-toc-rail) > .article-toc-rail { grid-column: 1; position: sticky; top: 8rem; max-height: calc(100vh - 9rem); overflow-y: auto; }
+  .article-reading main:has(> .article-toc-rail) > article { grid-column: 2; min-width: 0; }
+}

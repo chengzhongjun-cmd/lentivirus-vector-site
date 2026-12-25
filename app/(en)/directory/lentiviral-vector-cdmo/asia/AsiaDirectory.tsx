@@ -75,13 +75,14 @@ export default function AsiaDirectory() {
         <option value="">All regions</option>{data.scope.map(r => <option key={r} value={r}>{regionLabel(r)}</option>)}
       </select>
       <button type="button" className="cursor-pointer p-2 text-teal-800 underline" onClick={() => {setGroup("core"); setQuery(""); setRegion("");}}>Reset</button>
-      <button type="button" className="cursor-pointer rounded-lg bg-slate-900 px-4 py-3 text-white disabled:opacity-40" disabled={!visible.length} onClick={() => download(visible)}>Export results (CSV)</button>
+      <button type="button" className="cursor-pointer rounded-lg bg-slate-900 px-4 py-3 text-white disabled:opacity-40" disabled={!visible.length} onClick={() => download(visible)}>Export CSV</button><a href="/collaborate?type=shortlist" className="rounded-lg border border-teal-700 px-4 py-3 font-semibold text-teal-900 hover:bg-teal-50">Request shortlist</a>
     </div>
     <p className="my-4 text-sm font-semibold" aria-live="polite">{visible.length} of {rows.length} reviewed records{!visible.length && " · Try All records or reset filters."}</p>
     <div className="divide-y divide-slate-200 border-y border-slate-200">
       {visible.map(r => <article key={r.id} className="grid gap-4 py-6 md:grid-cols-[minmax(0,3fr)_minmax(0,5fr)_minmax(0,2fr)]">
         <div className="min-w-0">
           <h2 className="text-lg font-bold">{r.website ? <a href={r.website} target="_blank" rel="noopener noreferrer" className="text-teal-800 underline underline-offset-4">{r.name} ↗</a> : r.name}</h2>
+          <div className="mt-2 flex flex-wrap gap-2"><span title="Public evidence; no direct vendor confirmation" className="rounded bg-slate-100 px-2 py-1 text-xs font-semibold text-slate-700">Public Snapshot</span><a href={"/collaborate?type=directory&company="+encodeURIComponent(r.name)} className="text-xs font-semibold text-teal-800 underline">Claim / update listing</a></div>
           {r.localName && <p className="mt-1 text-sm text-slate-600">{r.localName}</p>}
           <p className="mt-2 text-sm font-medium text-teal-800">{regionLabel(r.region)}{r.location ? " · " + r.location : ""}</p>
         </div>
