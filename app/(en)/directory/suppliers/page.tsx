@@ -24,6 +24,7 @@ export default function Page() {
     <Breadcrumbs items={[{"name": "LVV supplier directory", "path": "/directory/suppliers"}]} />
     <h1 className="text-4xl font-bold tracking-tight md:text-5xl">LVV manufacturing supplier directory</h1>
     <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-700">Explore the lentiviral vector manufacturing supply chain across the United States, Asia, Europe and the UK. Choose a supplier category to search, filter and export records with public evidence.</p>
+    <Link href="/value-chain" className="mt-6 inline-flex items-center rounded-lg border border-teal-700 px-4 py-3 font-semibold text-teal-900 hover:bg-teal-50">Explore the interactive LVV Value Chain Map →</Link>
     <div className="mt-8 grid gap-5 md:grid-cols-2">
       {categories.map(c=><Link key={c.href} href={c.href} className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 transition-colors hover:border-teal-700 sm:p-8">
         <h2 className="text-2xl font-bold text-teal-900">{c.title}</h2>

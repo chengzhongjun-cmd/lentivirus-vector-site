@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...bilingual(),
     ...bilingual("/articles"),
     {url: SITE + "/intelligence"},
+    {url: SITE + "/value-chain", lastModified: "2026-12-25"},
     {url: SITE + "/directory/suppliers", lastModified: "2026-12-25"},
     {url: SITE + "/directory/gmp-plasmid-dna-suppliers", lastModified: "2026-12-25"},
     {url: SITE + "/directory/lvv-upstream-suppliers", lastModified: "2026-12-25"},

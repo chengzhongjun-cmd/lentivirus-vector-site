@@ -50,12 +50,13 @@ export default function PublicationChrome({ lang, children }: { lang: "en" | "zh
   const primary: NavItem[] = [
     { href: home.replace(/\/$/, "") + "/articles", label: zh ? "文章" : "Articles", active: articlePath },
     { href: "/tracker", label: zh ? "临床追踪" : "Clinical tracker", active: path === "/tracker" },
-    { href: "/directory/suppliers", label: zh ? "供应商" : "Suppliers", active: path.startsWith("/directory/") || path.startsWith("/companies/") },
+    { href: "/directory/suppliers", label: zh ? "供应商" : "Suppliers", active: path.startsWith("/directory/") || path.startsWith("/companies/") || path === "/value-chain" },
     { href: "/tools", label: zh ? "工具" : "Tools", active: path.startsWith("/tools") },
     { href: "/collaborate", label: zh ? "合作" : "Collaborate", active: path === "/collaborate" },
   ];
   const supplierLinks: NavItem[] = [
     { href: "/directory/suppliers", label: zh ? "供应商目录总览" : "Supplier directory overview", active: path === "/directory/suppliers" },
+    { href: "/value-chain", label: zh ? "LVV 价值链地图" : "LVV Value Chain Map", active: path === "/value-chain" },
     { href: "/directory/lentiviral-vector-cdmo", label: zh ? "慢病毒载体 CDMO" : "LVV CDMO", active: path.startsWith("/directory/lentiviral-vector-cdmo") || path.startsWith("/companies/") },
     { href: "/directory/gmp-plasmid-dna-suppliers", label: zh ? "GMP 质粒 DNA 供应商" : "GMP plasmid DNA suppliers", active: path === "/directory/gmp-plasmid-dna-suppliers" },
     { href: "/directory/lvv-upstream-suppliers", label: zh ? "LVV 上游供应商" : "LVV Upstream Suppliers", active: path === "/directory/lvv-upstream-suppliers" },

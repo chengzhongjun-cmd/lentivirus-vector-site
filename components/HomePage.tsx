@@ -382,6 +382,7 @@ export default function HomePage({lang}: {lang: Lang}) {
           <div className="mb-7 flex flex-wrap items-center justify-between gap-3"><h2 className="text-3xl font-bold tracking-tight">{t.resources.title}</h2><Link href="/directory/suppliers" className="text-sm font-semibold text-teal-200 hover:underline">{lang === "en" ? "All supplier directories →" : "所有供应商目录 →"}</Link></div>
           <div className="grid gap-5 md:grid-cols-2">
             {[
+              ["/value-chain", lang === "en" ? "LVV Value Chain Map" : "LVV 价值链地图", lang === "en" ? "Explore the complete LVV industry value chain, from raw materials to therapeutic development, and discover related suppliers and resources." : "探索从原材料到治疗产品开发的慢病毒载体产业价值链，查找相关供应商与资源。", t.resources.open],
               ["/tracker", t.resources.tracker, t.resources.studies, t.resources.open],
               ["/directory/lentiviral-vector-cdmo", t.resources.directory, t.resources.sites, t.resources.browse],
               ["/directory/gmp-plasmid-dna-suppliers", lang === "en" ? "Global GMP plasmid DNA suppliers" : "全球 GMP 质粒 DNA 供应商", lang === "en" ? "Compare suppliers in the US, Asia, Europe and UK by quality grade, scale and public evidence." : "按质量等级、生产规模及公开证据筛选美国、亚洲、欧洲与英国供应商。", t.resources.browse],
