@@ -61,7 +61,7 @@ export default function HomePage({lang}: {lang: Lang}) {
         ],
       },
       resources: {
-        title: "Clinical tracker & CDMO directory",
+        title: "Clinical tracker & supplier directories",
         tracker: "In vivo CAR-T clinical tracker",
         studies: "Browse reported studies by target or sponsor. Review cohort size, follow-up and safety findings alongside the original disclosures.",
         open: "Explore clinical studies",
@@ -176,7 +176,7 @@ export default function HomePage({lang}: {lang: Lang}) {
         ],
       },
       resources: {
-        title: "临床追踪与 CDMO 目录",
+        title: "临床追踪与供应商目录",
         tracker: "体内 CAR-T 临床研究追踪",
         studies: "按靶点或申办方筛选研究，了解队列规模、随访时间和安全性数据，并查阅原始资料。",
         open: "查看临床研究（英文）",
@@ -376,7 +376,7 @@ export default function HomePage({lang}: {lang: Lang}) {
 
       <section id="intelligence" className="bg-slate-950 px-6 py-12 text-white md:py-16">
         <div className="mx-auto max-w-7xl">
-          <h2 className="mb-7 text-3xl font-bold tracking-tight">{t.resources.title}</h2>
+          <div className="mb-7 flex flex-wrap items-center justify-between gap-3"><h2 className="text-3xl font-bold tracking-tight">{t.resources.title}</h2><Link href="/directory/suppliers" className="text-sm font-semibold text-teal-200 hover:underline">{lang === "en" ? "All supplier directories →" : "所有供应商目录 →"}</Link></div>
           <div className="grid gap-5 md:grid-cols-2">
             {[
               ["/tracker", t.resources.tracker, t.resources.studies, t.resources.open],

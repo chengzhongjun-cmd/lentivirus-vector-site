@@ -18,7 +18,9 @@ export default function Page() {
     ["watchlist", "Watchlist"],
   ];
   return <main className="mx-auto max-w-7xl px-5 py-10 text-slate-900 md:py-14">
-    <nav aria-label="Related directories" className="mb-6 flex flex-wrap gap-2 border-b border-slate-200 pb-4">
+    <nav aria-label="Related directories" className="mb-6 flex flex-wrap items-center gap-2 border-b border-slate-200 pb-4">
+      <Link href="/directory/suppliers" className="text-sm font-semibold text-teal-800 hover:underline">Suppliers</Link>
+      <span aria-hidden="true" className="text-slate-400">/</span>
       <Link href="/directory/lentiviral-vector-cdmo" className="rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-semibold text-teal-800 hover:bg-teal-50">LVV CDMO directory</Link>
       <Link href={path} aria-current="page" className="rounded-lg border border-teal-800 bg-teal-800 px-4 py-2.5 text-sm font-semibold text-white">GMP plasmid DNA suppliers</Link>
     </nav>

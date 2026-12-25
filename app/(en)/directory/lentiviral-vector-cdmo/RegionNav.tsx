@@ -5,7 +5,7 @@ const base = "/directory/lentiviral-vector-cdmo";
 export default function RegionNav({ region }: { region: "all" | "us" | "asia" | "europe" }) {
   return <div className="mb-6 border-b border-slate-200 pb-4">
     <nav aria-label="Directory category" className="mb-4 flex flex-wrap items-center gap-2 text-sm font-semibold">
-      <span className="text-slate-600">CDMO</span>
+      <Link href="/directory/suppliers" className="text-teal-800 hover:underline">Suppliers</Link>
       <span aria-hidden="true" className="text-slate-400">/</span>
       <Link href={base} className="text-teal-900 hover:underline">LVV CDMO</Link>
       <Link href="/directory/gmp-plasmid-dna-suppliers" className="ml-auto text-teal-800 hover:underline">GMP plasmid DNA suppliers →</Link>
