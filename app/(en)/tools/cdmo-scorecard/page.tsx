@@ -45,6 +45,8 @@ export default function Page() {
         <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-teal-800">
           <Link href="/directory/lentiviral-vector-cdmo" className="underline">U.S. LVV CDMO directory</Link>
           <Link href="/tools/lvv-cogs-calculator" className="underline">LVV COGS calculator</Link>
+          <Link href="/articles/how-to-select-a-lentiviral-vector-cdmo" className="underline">CDMO selection guide</Link>
+          <Link href="/request-cdmo-shortlist" className="underline">Request a CDMO shortlist</Link>
           <Link href="/intelligence" className="underline">Corporate intelligence</Link>
           <Link href="/articles/lentiviral-vector-manufacturing" className="underline">LVV manufacturing guide</Link>
         </div>

@@ -3,6 +3,7 @@ import { articles, findArticle } from "@/lib/editorial";
 import { Breadcrumbs } from "./SeoMarkup";
 
 const groups = [
+  { id: "cdmo", title: "CDMO & manufacturing strategy", zh: "CDMO 与制造策略", slugs: ["how-to-select-a-lentiviral-vector-cdmo"] },
   { id: "manufacturing", title: "Lentiviral vector manufacturing", zh: "慢病毒载体制造", slugs: ["lentiviral-vector-manufacturing", "lvv-upstream-manufacturing", "lvv-downstream-purification-platforms"] },
   { id: "analytical", title: "Analytical development & potency", zh: "分析开发与效价", slugs: ["fda-potency-assurance-in-vivo-car-t", "beyond-functional-titer"] },
   { id: "cmc", title: "CMC strategy & technology transfer", zh: "CMC 策略与技术转移", slugs: ["qbd-vs-speed", "tech-transfer-destroys-car-t-startups"] },

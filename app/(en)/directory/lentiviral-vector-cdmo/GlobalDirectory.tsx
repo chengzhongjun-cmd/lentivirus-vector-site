@@ -30,7 +30,7 @@ export default function GlobalDirectory() {
       <input type="search" aria-label="Search global LVV CDMO directory" placeholder="Search company, country, city or capability" className="min-w-0 basis-72 grow rounded-lg border border-slate-300 p-3" value={query} onChange={e=>setQuery(e.target.value)} />
       <select aria-label="Region" value={region} onChange={e=>setRegion(e.target.value)} className="rounded-lg border border-slate-300 p-3"><option value="">All regions</option>{["United States","Asia","Europe & UK"].map(r=><option key={r}>{r}</option>)}</select>
       <button type="button" className="cursor-pointer p-2 text-teal-800 underline" onClick={()=>{setQuery("");setGroup("core");setRegion("");setCapFilters(emptyCapabilityFilters);}}>Reset</button>
-      <button type="button" className="cursor-pointer rounded-lg bg-slate-900 px-4 py-3 text-white disabled:opacity-40" disabled={!visible.length} onClick={()=>download(visible)}>Export CSV</button><a href="/collaborate?type=shortlist" className="rounded-lg border border-teal-700 px-4 py-3 font-semibold text-teal-900 hover:bg-teal-50">Request shortlist</a>
+      <button type="button" className="cursor-pointer rounded-lg bg-slate-900 px-4 py-3 text-white disabled:opacity-40" disabled={!visible.length} onClick={()=>download(visible)}>Export CSV</button><a href="/request-cdmo-shortlist" className="rounded-lg border border-teal-700 px-4 py-3 font-semibold text-teal-900 hover:bg-teal-50">Request shortlist</a>
     </div>
     <CapabilityFilterBar filters={capFilters} onChange={setCapFilters}/>
     <p className="my-4 text-sm font-semibold" aria-live="polite">{visible.length} of {rows.length} regional records{!visible.length && " · Try All records or reset filters."}</p>

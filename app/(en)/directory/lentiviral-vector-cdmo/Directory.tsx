@@ -46,7 +46,7 @@ export default function Directory() {
   const [expanded,setExpanded] = useState(false);
   const selected = rows.filter(r=>chosen.includes(r.id));
   const toggle = (id:string)=>{setChosen(prev=>prev.includes(id)?prev.filter(x=>x!==id):prev.length<3?[...prev,id]:prev)};
-  const shortlist = "/collaborate?type=shortlist"+(selected.length?"&companies="+encodeURIComponent(selected.map(r=>r.organization).join(", ")):"");
+  const shortlist = "/request-cdmo-shortlist"+(selected.length?"?companies="+encodeURIComponent(selected.map(r=>r.organization).join(", ")):"");
   const evidenceTypes = [...new Set(rows.map(r=>r.support))].sort();
   const [capFilters,setCapFilters]=useState(emptyCapabilityFilters);
   const matches = rows.filter(r => matchesCapability(capabilityFor("us-"+r.id),capFilters) &&

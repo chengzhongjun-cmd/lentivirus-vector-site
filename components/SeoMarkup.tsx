@@ -34,7 +34,7 @@ export function Breadcrumbs({ items, chinese = false }: { items: Crumb[]; chines
   </>;
 }
 
-const readingMinutes:Record<string,number> = {"fda-potency-assurance-in-vivo-car-t":8,"qbd-vs-speed":3,"in-vivo-car-t-clinical-results-2026":5,"beyond-functional-titer":5,"lvv-downstream-purification-platforms":14,"tech-transfer-destroys-car-t-startups":7,"lvv-upstream-manufacturing":5,"lentiviral-vector-manufacturing":9,"anito-cel-vs-carvykti":4};
+const readingMinutes:Record<string,number> = {"how-to-select-a-lentiviral-vector-cdmo":8,"fda-potency-assurance-in-vivo-car-t":8,"qbd-vs-speed":3,"in-vivo-car-t-clinical-results-2026":5,"beyond-functional-titer":5,"lvv-downstream-purification-platforms":14,"tech-transfer-destroys-car-t-startups":7,"lvv-upstream-manufacturing":5,"lentiviral-vector-manufacturing":9,"anito-cel-vs-carvykti":4};
 
 export function ArticleSeo({ slug, chinese = false }: { slug: string; chinese?: boolean }) {
   const a = findArticle(slug);

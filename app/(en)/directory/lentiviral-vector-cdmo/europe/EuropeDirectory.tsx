@@ -57,7 +57,7 @@ export default function EuropeDirectory() {
         <option value="">All countries</option>{data.scope.map(r => <option key={r} value={r}>{r}</option>)}
       </select>
       <button type="button" className="cursor-pointer p-2 text-teal-800 underline" onClick={() => {setGroup("core"); setQuery(""); setRegion("");}}>Reset</button>
-      <button type="button" className="cursor-pointer rounded-lg bg-slate-900 px-4 py-3 text-white disabled:opacity-40" disabled={!visible.length} onClick={() => download(visible)}>Export CSV</button><a href="/collaborate?type=shortlist" className="rounded-lg border border-teal-700 px-4 py-3 font-semibold text-teal-900 hover:bg-teal-50">Request shortlist</a>
+      <button type="button" className="cursor-pointer rounded-lg bg-slate-900 px-4 py-3 text-white disabled:opacity-40" disabled={!visible.length} onClick={() => download(visible)}>Export CSV</button><a href="/request-cdmo-shortlist" className="rounded-lg border border-teal-700 px-4 py-3 font-semibold text-teal-900 hover:bg-teal-50">Request shortlist</a>
     </div>
     <p className="my-4 text-sm font-semibold" aria-live="polite">{visible.length} of {rows.length} reviewed records{!visible.length && " · Try All records or reset filters."}</p>
     <div className="divide-y divide-slate-200 border-y border-slate-200">

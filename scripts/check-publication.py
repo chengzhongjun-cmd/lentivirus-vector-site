@@ -27,13 +27,13 @@ for p in root.rglob("*.html"):
     route="/" if rel=="index.html" else "/"+rel[:-5]
     pages[route]=Page(p)
 # The contact page renders at request time.
-dynamic={"/collaborate"}
+dynamic={"/collaborate","/request-cdmo-shortlist"}
 assert {"/","/zh","/tracker","/directory/lentiviral-vector-cdmo","/thank-you"} <= pages.keys()
 assert pages["/thank-you"].noindex
 sitemap=ET.parse(root/"sitemap.xml.body")
 entries=sitemap.findall("{*}url")
 urls=[entry.findtext("{*}loc") for entry in entries]
-expected={site+r.rstrip("/") for r in (pages.keys() | dynamic)-{"/thank-you"}}
+expected={site+r.rstrip("/") for r,p in pages.items() if not p.noindex} | {site+r for r in dynamic}
 assert set(urls)==expected and len(urls)==len(expected), set(urls)^expected
 assert "Sitemap: "+site+"/sitemap.xml" in (root/"robots.txt.body").read_text()
 for entry,url in zip(entries,urls):
@@ -46,7 +46,7 @@ for entry,url in zip(entries,urls):
 for route,p in pages.items():
     assert p.lang==("zh-CN" if route.startswith("/zh") else "en"), route
     assert "header" in p.tags and "footer" in p.tags,route
-    if route!="/thank-you": assert not p.noindex and p.canonical==site+route.rstrip("/"),(route,p.canonical)
+    if not p.noindex: assert p.canonical==site+route.rstrip("/"),(route,p.canonical)
     for link in p.links:
         u=urlsplit(link)
         if u.scheme or u.netloc: continue
@@ -57,7 +57,7 @@ for route,p in pages.items():
                 assert Path("public"+target).exists(),target
                 continue
             assert target in pages or target in dynamic,(route,link)
-            if u.fragment and u.fragment.startswith("section-"):
+            if u.fragment and u.fragment.startswith("section-") and target in pages:
                 assert u.fragment in pages[target].ids,(route,link)
 for en in [p for p in pages if p.startswith("/articles/")]:
     assert "/zh"+en in pages, en

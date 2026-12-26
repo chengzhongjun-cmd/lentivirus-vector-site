@@ -48,7 +48,7 @@ sitemap = ET.parse(ROOT/"sitemap.xml.body")
 entries = sitemap.findall("{*}url")
 urls = [e.findtext("{*}loc") for e in entries]
 assert len(urls) == len(set(urls)), "Duplicate sitemap entry"
-expected = {SITE + p.rstrip("/") for p, page in pages.items() if not page.noindex} | {SITE+"/collaborate"}
+expected = {SITE + p.rstrip("/") for p, page in pages.items() if not page.noindex} | {SITE+"/collaborate", SITE+"/request-cdmo-shortlist"}
 assert set(urls) == expected, set(urls)^expected
 titles = set()
 for route, p in pages.items():

@@ -6,14 +6,14 @@ import { topics, resources, parseInquiry } from "@/lib/inquiry";
 
 const subscribe = () => () => {};
 
-export default function InquiryForm({ enabled: resendEnabled }: { enabled: boolean }) {
+export default function InquiryForm({ enabled: resendEnabled, shortlist = false }: { enabled: boolean; shortlist?: boolean }) {
   // Only the public browser form identifier belongs here.
   const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim();
   const enabled = Boolean(accessKey) || resendEnabled;
   const ready = useSyncExternalStore(subscribe, () => true, () => false);
   const params = useSearchParams();
   const type =
-    topics.find(([id]) => id === params.get("type"))?.[0] ?? "biotech";
+    shortlist ? "shortlist" : topics.find(([id]) => id === params.get("type"))?.[0] ?? "biotech";
   const resource = resources[Number(params.get("resource") ?? -1)];
   const initial =
     type === "toolkit" && resource
@@ -32,6 +32,12 @@ export default function InquiryForm({ enabled: resendEnabled }: { enabled: boole
     event.preventDefault();
     if (busy) return;
     const data = Object.fromEntries(new FormData(event.currentTarget));
+    if (shortlist) {
+      const fields = [["modality", "Therapeutic modality"], ["stage", "Development stage"], ["scope", "Required service scope"], ["region", "Preferred geography"], ["timeline", "Target start window"], ["capacity", "Estimated requirements"], ["budget", "Budget range"], ["companies", "Companies of interest"]];
+      data.type = "shortlist";
+      data.message = fields.map(([key, label]) => label + ": " + (String(data[key] ?? "").trim() || "Not specified")).join("\n") + "\nAdditional non-confidential details: " + String(data.message ?? "").trim();
+      for (const [key] of fields) delete data[key];
+    }
     if (!enabled) {
       const topic = topics.find(([id]) => id === data.type)?.[1];
       const draft = [topic, String(data.message).trim()].join("\n\n");
@@ -130,7 +136,7 @@ export default function InquiryForm({ enabled: resendEnabled }: { enabled: boole
       }}
       className="min-w-0 rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-7"
     >
-      <h2 className="mb-2 text-xl font-bold text-slate-950">{enabled ? "Send an inquiry" : "Prepare a draft"}</h2>
+      <h2 className="mb-2 text-xl font-bold text-slate-950">{enabled ? (shortlist ? "Request a CDMO shortlist" : "Send an inquiry") : "Prepare a draft"}</h2>
       <p className="mb-5 text-sm leading-6 text-slate-700">
         {enabled ? "The editorial team will use your email address to reply." : "Online submissions are closed for now. You can copy a draft to your device and return later to send it. This page does not save drafts."}
       </p>
@@ -139,7 +145,7 @@ export default function InquiryForm({ enabled: resendEnabled }: { enabled: boole
         disabled={!ready || busy}
         className="space-y-5 font-semibold text-slate-800"
       >
-        <label className="block">
+        {shortlist ? <input type="hidden" name="type" value="shortlist"/> : <label className="block">
           Inquiry type
           <select name="type" className={field} defaultValue={type}>
             {topics.map(([v, l]) => (
@@ -148,7 +154,7 @@ export default function InquiryForm({ enabled: resendEnabled }: { enabled: boole
               </option>
             ))}
           </select>
-        </label>
+        </label>}
         {enabled && <>
         <div className="grid gap-5 sm:grid-cols-2">
           <label>
@@ -191,15 +197,27 @@ export default function InquiryForm({ enabled: resendEnabled }: { enabled: boole
           className="hidden"
         />
         </>}
+        {shortlist && <div className="grid gap-4 sm:grid-cols-2">
+          {[
+            {name:"modality",label:"Therapeutic modality",options:["Ex vivo cell therapy","In vivo cell therapy","Gene therapy","Other / undecided"]},
+            {name:"stage",label:"Development stage",options:["Preclinical","Early clinical","Pivotal / late clinical","Commercial","Undecided"]},
+            {name:"scope",label:"Required service scope",options:["Process development","GMP manufacturing","Analytical / testing","End-to-end services","Other / undecided"]},
+            {name:"region",label:"Preferred geography",options:["United States","Europe / UK","Asia","No preference","Other"]},
+          ].map(f => <label key={f.name} className="block">{f.label}<select name={f.name} className={field} required defaultValue=""><option value="" disabled>Select an option</option>{f.options.map(o => <option key={o}>{o}</option>)}</select></label>)}
+          <label>Target start window<input name="timeline" className={field} maxLength={100} required placeholder="e.g. Q3 2027"/></label>
+          <label>Estimated requirements (optional)<input name="capacity" className={field} maxLength={150} placeholder="High-level scope only"/></label>
+          <label>Budget range (optional)<input name="budget" className={field} maxLength={100}/></label>
+          <label>Companies of interest (optional)<input name="companies" className={field} maxLength={500} defaultValue={(params.get("companies") ?? "").slice(0,500)}/></label>
+        </div>}
         <label className="block">
-          What would you like to discuss?
+          {shortlist ? "Additional non-confidential details (optional)" : "What would you like to discuss?"}
           <textarea
             name="message"
             className={field}
-            required
-            rows={6}
-            maxLength={3000}
-            defaultValue={initial}
+            required={!shortlist}
+            rows={shortlist ? 4 : 6}
+            maxLength={shortlist ? 1200 : 3000}
+            defaultValue={shortlist ? "" : initial}
             placeholder="Share your question and the next step you have in mind."
           />
         </label>
@@ -216,7 +234,7 @@ export default function InquiryForm({ enabled: resendEnabled }: { enabled: boole
           type="submit"
           className="w-full cursor-pointer rounded-lg bg-teal-800 px-6 py-3 text-base text-white hover:bg-teal-900 disabled:opacity-60 sm:w-auto"
         >
-          {busy ? "Sending…" : enabled ? "Send inquiry" : "Copy draft"}
+          {busy ? "Sending…" : enabled ? (shortlist ? "Send shortlist request" : "Send inquiry") : "Copy draft"}
         </button>
       </fieldset>
       <p className="mt-3 text-sm text-slate-800" role="status" aria-live="polite">
