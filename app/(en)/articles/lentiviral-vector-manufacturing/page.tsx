@@ -887,7 +887,7 @@ export default function Page() {
               <Link href="/tools" className="underline">
                 LVV manufacturing tools
               </Link>
-              <Link href="/directory/lentiviral-vector-cdmo" className="underline">Global LVV CDMO directory</Link>
+              <Link href="/directory/lentiviral-vector-cdmo" className="underline">Global lentivirus CDMO directory</Link>
               <Link href="/tools/lvv-cogs-calculator" className="underline">LVV cost calculator</Link>
               <Link href="/glossary" className="underline">Technical glossary</Link>
               <Link href="/collaborate" className="underline">

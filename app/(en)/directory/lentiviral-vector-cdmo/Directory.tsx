@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import data from "@/lib/cdmo-directory.json";
+import { capabilityFor, capabilityHeaders, capabilityValues, emptyCapabilityFilters, matchesCapability } from "@/lib/cdmo-capabilities";
+import { CapabilityDetails, CapabilityFilterBar } from "@/components/CDMOCapability";
 
 const labels: Record<string, string> = {
   Site: "Commercial sites", Institution: "Institutions", Network: "Network only",
@@ -22,9 +24,10 @@ function websiteLinks(sources: string[]) {
 }
 
 function download(records: typeof rows) {
+  const maxSources=Math.max(0,...records.map(r=>new Set([...r.sources,...(capabilityFor("us-"+r.id).sources??[])]).size));
   const values = [
-    ["Reviewed","Group","Organization","Location","States","Related names","Support","Evidence","Source 1","Source 2","Source 3"],
-    ...records.map(r => [data.as_of,labels[r.category],r.organization,r.location,r.states.join(" / "),r.aliases,r.support,r.evidence,...r.sources,...Array(3-r.sources.length).fill("")]),
+    ["Reviewed","Group","Organization","Location","States","Related names","Support","Evidence",...capabilityHeaders,...Array.from({length:maxSources},(_,i)=>"Source "+(i+1))],
+    ...records.map(r => {const c=capabilityFor("us-"+r.id),sources=[...new Set([...r.sources,...(c.sources??[])])];return [data.as_of,labels[r.category],r.organization,r.location,r.states.join(" / "),r.aliases,r.support,r.evidence,...capabilityValues(c),...sources,...Array(maxSources-sources.length).fill("")]}),
   ];
   const csv = values.map(row => row.map(v => '"' + String(v).replaceAll('"','""') + '"').join(",")).join("\r\n");
   const a = document.createElement("a");
@@ -45,7 +48,8 @@ export default function Directory() {
   const toggle = (id:string)=>{setChosen(prev=>prev.includes(id)?prev.filter(x=>x!==id):prev.length<3?[...prev,id]:prev)};
   const shortlist = "/collaborate?type=shortlist"+(selected.length?"&companies="+encodeURIComponent(selected.map(r=>r.organization).join(", ")):"");
   const evidenceTypes = [...new Set(rows.map(r=>r.support))].sort();
-  const matches = rows.filter(r =>
+  const [capFilters,setCapFilters]=useState(emptyCapabilityFilters);
+  const matches = rows.filter(r => matchesCapability(capabilityFor("us-"+r.id),capFilters) &&
     (!state || r.states.includes(state)) && (!support || r.support===support) &&
     [r.organization,r.aliases,r.location,...r.states,r.evidence,r.support].join(" ").toLowerCase().includes(query.trim().toLowerCase())
   );
@@ -66,15 +70,16 @@ export default function Directory() {
         <option value="">All states</option>{states.map(s=><option key={s}>{s}</option>)}
       </select>
       <select aria-label="Evidence classification" className="max-w-full rounded-lg border border-slate-300 p-3" value={support} onChange={e=>setSupport(e.target.value)}><option value="">All evidence types</option>{evidenceTypes.map(v=><option key={v}>{v}</option>)}</select>
-      <button className="cursor-pointer p-2 text-teal-800 underline" onClick={()=>{setQuery("");setState("");setSupport("");setGroup("Site")}}>Reset</button>
+      <button className="cursor-pointer p-2 text-teal-800 underline" onClick={()=>{setQuery("");setState("");setSupport("");setGroup("Site");setCapFilters(emptyCapabilityFilters)}}>Reset</button>
       <button className="cursor-pointer rounded-lg bg-slate-900 px-4 py-3 text-white disabled:opacity-40" disabled={!visible.length} onClick={()=>download(visible)}>Export CSV</button>
       <a href={shortlist} className="rounded-lg border border-teal-700 px-4 py-3 font-semibold text-teal-900 hover:bg-teal-50">Request shortlist</a>
     </div>
+    <CapabilityFilterBar filters={capFilters} onChange={setCapFilters}/>
     <p className="mt-3 text-sm font-semibold" aria-live="polite">{visible.length} of {rows.length} records{!visible.length && " · Try All records or reset filters."} · {selected.length}/3 selected for comparison</p>
     </div>
-    <p className="mb-4 text-sm text-slate-600">Select up to three organizations for a side-by-side public evidence comparison. Public snapshots are not vendor-verified or independently qualified; manufacturing platform and GMP-stage fields remain unclassified because evidence is incomplete. The CSV includes all source pages.</p>
+    <p className="mb-4 text-sm text-slate-600">Select up to three organizations for a side-by-side public evidence comparison. Public snapshots are not vendor-verified or independently qualified; capability fields describe public offerings and are not independently audited. Unknowns are excluded from positive filters. The CSV includes all source pages.</p>
     <div className="divide-y divide-slate-200 border-y border-slate-200">
-      {visible.map(r=><article key={r.organization} className="grid gap-4 py-6 md:grid-cols-[3fr_5fr_2fr]">
+      {visible.map(r=><article id={"us-"+r.id} key={r.organization} className="grid gap-4 py-6 md:grid-cols-[3fr_5fr_2fr]">
         <div><h2 className="text-lg font-bold"><a className="text-teal-800 underline underline-offset-4" href={"/companies/"+r.slug}>{r.organization}</a></h2>
           <p className="mt-1 text-sm font-medium text-teal-800">{[r.location,...r.states].join(", ")}</p>
           <div className="mt-2 flex flex-wrap items-center gap-2"><span title="Public evidence; no direct vendor confirmation" className="rounded bg-slate-100 px-2 py-1 text-xs font-semibold text-slate-700">Public Snapshot</span><a className="text-xs font-semibold text-teal-800 underline" href={"/collaborate?type=directory&company="+encodeURIComponent(r.organization)}>Claim / update listing</a></div>
@@ -82,7 +87,7 @@ export default function Directory() {
           {r.aliases!==r.organization && <p className="mt-2 text-sm text-slate-500">{r.aliases}</p>}
         </div>
         <div><span className="inline-block rounded bg-slate-100 px-2 py-1 text-xs font-semibold text-slate-700">{r.category==="Site"?r.support:labels[r.category]}</span>
-          <p className="mt-2 leading-6 text-slate-700">{r.evidence}</p>
+          <p className="mt-2 leading-6 text-slate-700">{r.evidence}</p><CapabilityDetails capability={capabilityFor("us-"+r.id)} reviewed={data.as_of}/>
         </div>
         <div className="flex flex-col gap-2 text-sm">
           {websiteLinks(r.sources).map(([host,url]) =>

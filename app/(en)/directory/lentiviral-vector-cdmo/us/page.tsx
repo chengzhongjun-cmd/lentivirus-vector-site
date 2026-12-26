@@ -2,6 +2,7 @@ import { Breadcrumbs } from "@/components/SeoMarkup";
 import Link from "next/link";
 import Directory from "../Directory";
 import RegionNav from "../RegionNav";
+import { DirectoryItemList } from "../DirectorySeo";
 import data from "@/lib/cdmo-directory.json";
 
 export const metadata = {
@@ -12,7 +13,8 @@ export const metadata = {
 
 export default function Page() {
   return <main className="mx-auto max-w-7xl px-5 py-10 text-slate-900 md:py-14">
-    <Breadcrumbs items={[{"name": "LVV supplier directory", "path": "/directory/suppliers"}, {"name": "Global LVV CDMO directory", "path": "/directory/lentiviral-vector-cdmo"}, {"name": "United States", "path": "/directory/lentiviral-vector-cdmo/us"}]} />
+    <Breadcrumbs items={[{"name": "LVV supplier directory", "path": "/directory/suppliers"}, {"name": "CDMO Directory", "path": "/directory/lentiviral-vector-cdmo"}, {"name": "United States", "path": "/directory/lentiviral-vector-cdmo/us"}]} />
+    <DirectoryItemList region="United States"/>
     <RegionNav region="us" />
     <p className="text-xs font-bold uppercase tracking-widest text-teal-800">Industry directory · Reviewed <time dateTime={data.as_of}>December 21, 2026</time></p>
     <h1 className="mt-4 text-4xl font-bold tracking-tight md:text-5xl">U.S. lentiviral vector CDMO directory</h1>

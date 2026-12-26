@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import data from "@/lib/cdmo-directory-europe.json";
 import RegionNav from "../RegionNav";
+import { DirectoryItemList } from "../DirectorySeo";
 import EuropeDirectory from "./EuropeDirectory";
 
 const path = "/directory/lentiviral-vector-cdmo/europe";
@@ -22,7 +23,8 @@ export default function Page() {
   const core = data.records.filter(r => ["listed", "emerging"].includes(r.status));
   const countries = data.scope.filter(c => core.some(r => r.countries.includes(c)));
   return <main className="mx-auto max-w-7xl px-5 py-10 text-slate-900 md:py-14">
-    <Breadcrumbs items={[{"name": "LVV supplier directory", "path": "/directory/suppliers"}, {"name": "Global LVV CDMO directory", "path": "/directory/lentiviral-vector-cdmo"}, {"name": "Europe & UK", "path": "/directory/lentiviral-vector-cdmo/europe"}]} />
+    <Breadcrumbs items={[{"name": "LVV supplier directory", "path": "/directory/suppliers"}, {"name": "CDMO Directory", "path": "/directory/lentiviral-vector-cdmo"}, {"name": "Europe & UK", "path": "/directory/lentiviral-vector-cdmo/europe"}]} />
+    <DirectoryItemList region="Europe & UK"/>
     <RegionNav region="europe" />
     <p className="text-xs font-bold uppercase tracking-widest text-teal-800">Industry directory · Reviewed <time dateTime={data.as_of}>December 25, 2026</time></p>
     <h1 className="mt-4 text-4xl font-bold tracking-tight md:text-5xl">Europe &amp; UK lentiviral vector CDMO directory</h1>
@@ -39,6 +41,7 @@ export default function Page() {
       <p className="mt-3">{data.methodology}</p>
       <p className="mt-2">Contact providers directly for current license scope, audit status, site-specific batch capacity, lead times, tLVV experience and regulatory requirements. Countries without an identified provider are not necessarily without capacity.</p>
     </details>
+    <p className="my-4 text-sm"><Link href="/directory/lentiviral-vector-cdmo#cdmo-results" className="font-semibold text-teal-800 underline">Compare all regions by LVV platform, bioreactor scale, GMP stage and integrated services →</Link></p>
     <EuropeDirectory />
     <aside className="mt-8 rounded-xl border border-teal-200 bg-teal-50 p-5 sm:p-6">
       <h2 className="text-xl font-bold text-teal-950">Update your organization’s listing</h2>

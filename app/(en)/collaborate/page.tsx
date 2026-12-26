@@ -40,7 +40,7 @@ export default async function Page() {
             <p>Include the article link or organization name, the proposed change and a public source we can check.</p>
           </section>
           <nav aria-label="Related resources" className="flex flex-col items-start gap-3 border-t border-slate-200 pt-5 font-semibold text-teal-800 underline underline-offset-4">
-            <Link href="/directory/lentiviral-vector-cdmo">U.S. CDMO directory</Link>
+            <Link href="/directory/lentiviral-vector-cdmo">Global lentivirus CDMO directory</Link>
             <Link href="/#toolbox">Educational resources</Link>
             <Link href="/about">Editorial policy</Link>
           </nav>
