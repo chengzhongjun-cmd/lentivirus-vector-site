@@ -1,5 +1,7 @@
 "use client";
 
+import { csvCell, publicValue, regionalStatusLabels, methodologyPath } from "@/lib/editorial";
+
 import { useState } from "react";
 import { capabilityFor, capabilityHeaders, capabilityValues, emptyCapabilityFilters, matchesCapability } from "@/lib/cdmo-capabilities";
 import { CapabilityDetails, CapabilityFilterBar } from "@/components/CDMOCapability";
@@ -28,14 +30,14 @@ const rows: Row[] = [
 ].sort((a, b) => a.name.localeCompare(b.name, "en"));
 
 const labels: Record<string, string> = {
-  core: "Listed + emerging", listed: "Documented providers", emerging: "Emerging provider",
-  watchlist: "Watchlist / excluded", all: "All records",
+  core: "Listed + emerging", listed: "Publicly documented offerings", emerging: regionalStatusLabels.emerging,
+  watchlist: regionalStatusLabels.watchlist, all: "All records",
 };
 const descriptions: Record<string, string> = {
   core: "Publicly documented services and emerging providers. Emerging entries do not establish a completed GMP LVV batch.",
   listed: "Public evidence describes third-party GMP LVV services and local manufacturing infrastructure, not independent regulatory certification.",
   emerging: "A local facility and named LVV contract have been announced. Completed GMP LVV batch release has not been established.",
-  watchlist: "Not counted as established or emerging providers: historical, research-only, overseas or insufficiently verified local GMP LVV offerings.",
+  watchlist: "Historical, research-only, overseas or records requiring more local LVV evidence; outside the current core directory count.",
   all: "All reviewed organizations, including entries not eligible for the core directory.",
 };
 const regionLabel = (region: string) => region === "China mainland" ? "Mainland China" : region;
@@ -47,10 +49,10 @@ const allSources = (r:Row) => [...new Set([...r.sources,...(capability(r).source
 function download(records: Row[]) {
   const sourceCount = Math.max(0, ...records.map(r => allSources(r).length));
   const values = [
-    ["Reviewed", "Status", "Organization", "Local name", "Region", "Manufacturing location", "Reported scale", "Evidence confidence", "Evidence", "Verification needed", "Website", ...capabilityHeaders, ...Array.from({length: sourceCount}, (_, i) => "Source " + (i + 1))],
-    ...records.map(r => [r.reviewed, labels[r.status], r.name, r.localName, regionLabel(r.region), r.location, r.scale, r.confidence, r.evidence, r.verification, r.website, ...capabilityValues(capability(r)), ...allSources(r), ...Array(sourceCount - allSources(r).length).fill("")]),
+    ["Reviewed", "Editorial classification", "Organization", "Local name", "Region", "Manufacturing location", "Reported scale", "Evidence confidence", "Evidence", "Verification needed", "Website", ...capabilityHeaders, ...Array.from({length: sourceCount}, (_, i) => "Source " + (i + 1))],
+    ...records.map(r => [r.reviewed, regionalStatusLabels[r.status], r.name, r.localName, regionLabel(r.region), r.location, publicValue(r.scale), r.confidence, r.evidence, r.verification, r.website, ...capabilityValues(capability(r)), ...allSources(r), ...Array(sourceCount - allSources(r).length).fill("")]),
   ];
-  const csv = values.map(row => row.map(v => '"' + String(v ?? "").replaceAll('"', '""') + '"').join(",")).join("\r\n");
+  const csv = values.map(row => row.map(csvCell).join(",")).join("\r\n");
   const a = document.createElement("a");
   const url = URL.createObjectURL(new Blob(["\uFEFF", csv], {type: "text/csv;charset=utf-8"}));
   a.href = url;
@@ -74,7 +76,7 @@ export default function AsiaDirectory() {
         {label} · {matches.filter(r => inGroup(r, key)).length}
       </button>)}
     </div>
-    <p className="my-4 text-sm leading-6 text-slate-600">{descriptions[group]}</p>
+    <p className="my-4 text-sm leading-6 text-slate-600">{descriptions[group]} <a href={methodologyPath} className="underline">Editorial methodology</a>.</p>
     <div className="flex flex-wrap items-center gap-3">
       <input type="search" aria-label="Search Asia directory" placeholder="Search names, cities or capabilities" className="min-w-0 basis-72 grow rounded-lg border border-slate-300 p-3" value={query} onChange={e => setQuery(e.target.value)} />
       <select aria-label="Region" className="max-w-full rounded-lg border border-slate-300 p-3" value={region} onChange={e => setRegion(e.target.value)}>
@@ -89,13 +91,13 @@ export default function AsiaDirectory() {
       {visible.map(r => <article key={r.id} className="grid gap-4 py-6 md:grid-cols-[minmax(0,3fr)_minmax(0,5fr)_minmax(0,2fr)]">
         <div className="min-w-0">
           <h2 className="text-lg font-bold">{r.website ? <a href={r.website} target="_blank" rel="noopener noreferrer" className="text-teal-800 underline underline-offset-4">{r.name} ↗</a> : r.name}</h2>
-          <div className="mt-2 flex flex-wrap gap-2"><span title="Public evidence; no direct vendor confirmation" className="rounded bg-slate-100 px-2 py-1 text-xs font-semibold text-slate-700">Public Snapshot</span><a href={"/collaborate?type=directory&company="+encodeURIComponent(r.name)} className="text-xs font-semibold text-teal-800 underline">Claim / update listing</a></div>
+          <div className="mt-2 flex flex-wrap gap-2"><span title="Public evidence; no direct vendor confirmation" className="rounded bg-slate-100 px-2 py-1 text-xs font-semibold text-slate-700">Public-source record</span><a href={"/collaborate?type=directory&company="+encodeURIComponent(r.name)} className="text-xs font-semibold text-teal-800 underline">Claim / suggest correction</a></div>
           {r.localName && <p className="mt-1 text-sm text-slate-600">{r.localName}</p>}
           <p className="mt-2 text-sm font-medium text-teal-800">{regionLabel(r.region)}{r.location ? " · " + r.location : ""}</p>
         </div>
         <div className="min-w-0">
-          <span className={"inline-block rounded px-2 py-1 text-xs font-semibold " + (r.status === "listed" ? "bg-teal-50 text-teal-900" : "bg-amber-50 text-amber-900")}>{r.status === "listed" ? "Documented offering" : r.status === "emerging" ? "Emerging · batch release unverified" : "Watchlist / excluded"}</span>
-          {r.status !== "watchlist" && <p className="mt-2 text-sm font-semibold text-slate-800">Reported scale: {r.scale ?? "Not publicly disclosed"}</p>}
+          <span className={"inline-block rounded px-2 py-1 text-xs font-semibold " + (r.status === "listed" ? "bg-teal-50 text-teal-900" : "bg-amber-50 text-amber-900")}>{regionalStatusLabels[r.status]}</span>
+          {r.status !== "watchlist" && <p className="mt-2 text-sm font-semibold text-slate-800">Reported scale: {publicValue(r.scale)}</p>}
           <p className="mt-2 leading-6 text-slate-700">{r.evidence}</p>
           {r.verification && <p className="mt-2 text-sm leading-6 text-slate-600"><strong>Verify:</strong> {r.verification}</p>}
           <CapabilityDetails capability={capability(r)} reviewed={r.reviewed}/>

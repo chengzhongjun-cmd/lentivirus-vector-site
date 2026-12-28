@@ -1,3 +1,4 @@
+import { csvCell } from "./editorial";
 export const criteria = [
   { name: "LVV platform experience", weight: 15, evidence: "Relevant vector platforms, project history and manufacturing stage." },
   { name: "cGMP and regulatory track record", weight: 15, evidence: "GMP scope, regulatory inspection history and relevant submissions." },
@@ -16,6 +17,7 @@ export function defaultAssessment() {
     count: 5,
     names: ["CDMO A", "CDMO B", "CDMO C", "CDMO D", "CDMO E"],
     weights: criteria.map(c => c.weight),
+    illustrative: [true,true,true,true,true],
     scores: [
       [5,5,4,5,4,3,4,5,3,4],
       [4,5,5,4,5,3,5,5,4,3],
@@ -28,10 +30,16 @@ export function defaultAssessment() {
 
 export type Assessment = ReturnType<typeof defaultAssessment>;
 
+/** A changed identity must not inherit prior ratings, including fictional examples. */
+export function renameCandidate(a:Assessment,i:number,value:string):Assessment {
+  if(a.names[i]===value) return a;
+  return {...a,names:a.names.map((n,j)=>j===i?value:n),scores:a.scores.map((row,j)=>j===i||a.illustrative[j]?row.map(()=>0):row),illustrative:a.illustrative.map(()=>false)};
+}
+
 // Zero represents pending (not a rating); zero-weight criteria may remain pending.
 export function blankAssessment(): Assessment {
   const a = defaultAssessment();
-  return { ...a, count: 3, scores: a.scores.map(row => row.map(() => 0)) };
+  return { ...a, count: 3, illustrative:a.illustrative.map(()=>false), scores: a.scores.map(row => row.map(() => 0)) };
 }
 
 export function scoreAssessment(a: Assessment) {
@@ -46,20 +54,14 @@ export function scoreAssessment(a: Assessment) {
   return { totalWeight, results, ranking };
 }
 
-function csvCell(value: string | number) {
-  // Escape quotes and protect user-entered names from spreadsheet formula execution.
-  let s = String(value);
-  if (/^[\s]*[=+\-@]|^[\t\r\n]/.test(s)) s = "'" + s;
-  return '"' + s.replaceAll('"', '""') + '"';
-}
-
 export function assessmentCsv(a: Assessment) {
   const { results, totalWeight } = scoreAssessment(a);
   const rows: (string | number)[][] = [
-    ["CDMO assessment (verify all scores; pending is not a rating)"],
+    ["User-controlled assessment; fictional examples or user-entered ratings, not an editorial supplier ranking. Pending is not a negative rating or a qualification finding.","",...Array<string>(a.count).fill("")],
+    ["Rating basis","",...a.illustrative.slice(0,a.count).map(v=>v?"Fictional example":"User-entered; not independently verified")],
     ["Criterion", "Weight", ...a.names.slice(0, a.count)],
     ...criteria.map((c, i) => [c.name, a.weights[i], ...a.scores.slice(0, a.count).map(s => s[i] || "Pending")]),
-    ["Total score / 100", totalWeight, ...results.map(r => r.score === null ? "Not calculated" : r.score.toFixed(1))],
+    ["User assessment score / 100", totalWeight, ...results.map(r => r.score === null ? "Not calculated" : r.score.toFixed(1))],
   ];
   return rows.map(row => row.map(csvCell).join(",")).join("\r\n");
 }

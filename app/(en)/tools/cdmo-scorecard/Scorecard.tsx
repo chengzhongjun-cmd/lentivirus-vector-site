@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { assessmentCsv, blankAssessment, criteria, defaultAssessment, scoreAssessment } from "@/lib/cdmo-scorecard";
+import { assessmentCsv, blankAssessment, criteria, defaultAssessment, renameCandidate, scoreAssessment } from "@/lib/cdmo-scorecard";
 
-const levels = ["Does not meet", "Significant gaps", "Acceptable with limitations", "Fully meets", "Exceeds"];
+const levels = ["Does not meet project criterion (evidence required)", "Documented project-fit gaps", "Acceptable with documented limitations", "Meets project criterion", "Exceeds project criterion"];
 const field = "rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-950 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-100";
 const secondary = "rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50";
 
@@ -40,22 +40,23 @@ export default function Scorecard({ blank = false }: { blank?: boolean }) {
           </fieldset>
           <div className="grid gap-3 sm:grid-cols-2">
             {visible.map((value, i) => <label key={i} className="min-w-0 text-sm font-semibold text-slate-700">Company {i+1}
-              <input className={field + " mt-1 block w-full"} value={value} maxLength={100} onChange={e => setA(p => ({...p, names: p.names.map((v,j) => j === i ? e.target.value : v)}))} />
+              <input className={field + " mt-1 block w-full"} value={value} maxLength={100} onChange={e => setA(p => renameCandidate(p,i,e.target.value))} />
+              <span className="mt-1 block text-xs font-normal text-slate-500">{a.illustrative[i]?"Fictional example ratings":"Project assessment; not independently verified"}</span>
             </label>)}
           </div>
           <div className="flex flex-wrap gap-2">
             <button type="button" onClick={() => setA(blank ? blankAssessment() : defaultAssessment())} className={secondary}>Reset</button>
             <button type="button" onClick={download} className="rounded-lg bg-teal-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal-900">Download CSV</button>
-            <button type="button" onClick={() => setA(p => ({ ...p, scores: p.scores.map(row => row.map(() => 0)) }))} className={secondary}>Clear ratings</button>
+            <button type="button" onClick={() => setA(p => ({ ...p, scores: p.scores.map(row => row.map(() => 0)), illustrative:p.illustrative.map(()=>false) }))} className={secondary}>Clear ratings</button>
           </div>
-          <p className="text-xs leading-5 text-slate-500">Your entries stay in this browser session. Export to save a record; no data is submitted or stored by this scorecard.</p>
+          <p className="text-xs leading-5 text-slate-500">Changing a company name clears its ratings and any remaining fictional example ratings. Your entries stay in this browser session. Export to save a record; no data is submitted or stored by this scorecard.</p>
         </div>
         <div aria-live="polite" className="min-w-0 overflow-hidden rounded-xl border border-slate-200">
           <div className="bg-slate-950 p-5 text-white sm:p-6">
-            <p className="text-sm font-semibold text-teal-200">{leaders.length > 1 ? "Joint highest weighted score" : "Highest weighted score"}</p>
-            <p className="mt-2 break-words text-xl font-bold">{leaders.length ? leaders.map(r => name(r.i)).join(" · ") : totalWeight === 0 ? "Set at least one positive weight" : "Awaiting verified ratings"}</p>
+            <p className="text-sm font-semibold text-teal-200">{leaders.length > 1 ? "Joint highest entered score" : "Highest entered score"}</p>
+            <p className="mt-2 break-words text-xl font-bold">{leaders.length ? leaders.map(r => name(r.i)).join(" · ") : totalWeight === 0 ? "Set at least one positive weight" : "Awaiting complete user ratings"}</p>
             <p className="mt-2 text-4xl font-bold tabular-nums">{first?.score == null ? "—" : first.score.toFixed(1)} <span className="text-lg font-medium text-slate-300">/ 100</span></p>
-            <p className="mt-2 text-xs text-slate-300">Numerical ranking only — not a qualification decision.</p>
+            <p className="mt-2 text-xs text-slate-300">Fictional or user-entered ratings only; not an editorial ranking, quality finding or qualification decision.</p>
           </div>
           <div className="space-y-4 p-5 sm:p-6">
             {ranking.map((r, idx) => {
@@ -76,7 +77,7 @@ export default function Scorecard({ blank = false }: { blank?: boolean }) {
     <section className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-7" aria-labelledby="comparison-title">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div><h2 id="comparison-title" className="text-xl font-bold">Editable comparison matrix</h2>
-          <p className="mt-1 text-sm text-slate-600">Rate each company from 1–5 or leave a criterion pending. Assign weights from 0–100; complete candidates are ranked.</p>
+          <p className="mt-1 text-sm text-slate-600">Rate project fit from 1–5 based on evidence, or leave a criterion pending. Unknown does not mean poor performance. Assign weights from 0–100; complete candidates are ranked.</p>
         </div>
         <span className={"rounded-lg px-3 py-2 text-sm font-semibold " + (totalWeight === 100 ? "bg-teal-50 text-teal-900" : "bg-amber-50 text-amber-900")}>Total weight: {totalWeight}%</span>
       </div>
@@ -98,10 +99,10 @@ export default function Scorecard({ blank = false }: { blank?: boolean }) {
             {visible.map((_,i) => <td key={i} className="p-2 text-center"><select aria-label={name(i) + " — " + criterion.name} className={field + " w-full max-w-28 text-center font-semibold tabular-nums " + (a.scores[i][j] >= 4 ? "border-teal-300 bg-teal-50" : a.scores[i][j] > 0 && a.scores[i][j] <= 2 ? "border-amber-300 bg-amber-50" : "")} value={a.scores[i][j]} onChange={e => {
               const score = Number(e.target.value);
               setA(p => ({...p, scores: p.scores.map((s,k) => k === i ? s.map((v,l) => l === j ? score : v) : s)}));
-            }}><option value={0}>Pending</option>{levels.map((label,k) => <option key={label} value={k+1}>{k+1}</option>)}</select></td>)}
+            }}><option value={0}>Pending evidence</option>{levels.map((label,k) => <option key={label} value={k+1} title={label}>{k+1}</option>)}</select></td>)}
           </tr>)}</tbody>
           <tfoot><tr className="border-t-2 border-slate-300 bg-slate-100 font-bold">
-            <th scope="row" className="sticky left-0 bg-slate-100 p-3">Weighted score / 100</th>
+            <th scope="row" className="sticky left-0 bg-slate-100 p-3">User assessment score / 100</th>
             <td className="p-3 text-center">{totalWeight}%</td>
             {results.map(r => <td key={r.i} className="p-3 text-center tabular-nums">{r.score === null ? "—" : r.score.toFixed(1)}</td>)}
           </tr></tfoot>

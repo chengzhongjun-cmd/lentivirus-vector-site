@@ -19,7 +19,7 @@ export default function Intelligence() {
     </nav>
     <section id="changes" className="my-10 rounded-xl bg-teal-50 p-6">
       <h2 className="text-2xl font-bold">Directory changes · {snapshot}</h2>
-      <p className="my-3">These entries reflect editorial reclassification since the previous snapshot. The dates of any underlying business changes may differ.</p>
+      <p className="my-3">These entries reflect editorial reclassification since the previous snapshot. The dates of any underlying business changes may differ. Classification reflects evidence coverage, not a judgment of company quality or current operating ability. <a href="/terms#editorial-methodology" className="underline">Editorial methodology</a>.</p>
       {changes.map(p => <p key={p.id} className="mt-2"><a href={"/companies/"+p.slug} className="font-bold text-teal-900 underline">{p.organization}</a> · {labels[p.previous_category]} → {labels[p.category]}</p>)}
     </section>
     <h2 id="profiles" className="text-2xl font-bold">Organization profiles</h2>

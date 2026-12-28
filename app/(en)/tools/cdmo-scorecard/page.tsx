@@ -14,7 +14,7 @@ export default function Page() {
     <Breadcrumbs items={[{"name": "LVV manufacturing tools", "path": "/tools"}, {"name": "CDMO selection scorecard", "path": "/tools/cdmo-scorecard"}]} />
     <h1 className="max-w-4xl text-4xl font-bold tracking-tight sm:text-5xl">LVV CDMO selection scorecard</h1>
     <p className="mt-4 max-w-3xl text-lg leading-8 text-slate-600">Compare two to five lentiviral vector manufacturing partners across ten technical, quality, operational and commercial criteria. Customize the weights and scores for your program.</p>
-    <p className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-950"><strong>Illustrative defaults:</strong> CDMO A–E are fictional profiles. Their ratings are examples only, not validated assessments of actual companies. Replace the names and every score with documented evidence before relying on the results.</p>
+    <p className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-950"><strong>Illustrative defaults:</strong> CDMO A–E are fictional profiles. Their ratings are examples only, not validated assessments of actual companies. Changing a company name clears its ratings and all remaining fictional example ratings. Enter project-specific evidence before scoring. User-entered scores are not independently verified by this website.</p>
     <Scorecard />
     <div className="mt-12 max-w-4xl space-y-9 leading-7 text-slate-700">
       <section><h2 className="mb-3 text-2xl font-bold text-slate-950">How to use the scorecard</h2>
@@ -28,7 +28,7 @@ export default function Page() {
       </section>
       <section><h2 className="mb-3 text-2xl font-bold text-slate-950">Scoring methodology</h2>
         <p className="rounded-xl border border-slate-200 bg-slate-50 p-4 font-semibold">Weighted score = 100 × Σ(score × weight) ÷ (5 × Σ weight)</p>
-        <p className="mt-3">Each criterion is rated from 1 (does not meet) to 5 (exceeds requirements). The maximum is 100; zero-weight criteria contribute nothing. Equal weighted totals share a rank. If all weights are zero, no score is calculated. The default weights sum to 100 and represent a suggested evaluation framework, not an industry benchmark.</p>
+        <p className="mt-3">Each criterion is rated from 1 (documented failure to meet a project-specific criterion) to 5 (exceeds the project-specific requirement). Unknown evidence remains pending, not a score of 1. The maximum is 100; zero-weight criteria contribute nothing. Equal weighted totals share a rank. If all weights are zero, no score is calculated. The default weights sum to 100 and represent a suggested evaluation framework, not an industry benchmark.</p>
       </section>
       <section><h2 className="mb-3 text-2xl font-bold text-slate-950">Mandatory qualification gates</h2>
         <p className="mb-3">Before final selection, independently confirm the following project-specific requirements. A high score cannot compensate for an unmet or unresolved mandatory requirement.</p>
@@ -39,7 +39,7 @@ export default function Page() {
           <li>Ability to meet product-specific quality attributes and release specifications.</li>
           <li>Acceptable quality agreement, intellectual property rights and commercial terms.</li>
         </ul>
-        <p className="mt-3 text-sm text-slate-600">This is an editorial decision-support template, not a regulatory qualification, audit or supplier recommendation. Mandatory gates are not included in the numerical ranking; verify them separately.</p>
+        <p className="mt-3 text-sm text-slate-600">This is an editorial decision-support template, not a regulatory qualification, audit, public supplier rating or recommendation. <Link href="/terms#editorial-methodology" className="underline">Editorial methodology</Link>. Mandatory gates are not included in the numerical ranking; verify them separately.</p>
       </section>
       <section className="rounded-xl border border-teal-200 bg-teal-50 p-5"><h2 className="mb-3 text-lg font-semibold text-teal-950">Related resources</h2>
         <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-teal-800">

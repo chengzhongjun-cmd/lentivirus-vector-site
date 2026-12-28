@@ -33,7 +33,7 @@ export default function Page() {
         <span className="mt-6 font-semibold text-teal-800 group-hover:underline">Browse directory →</span>
       </Link>)}
     </div>
-    <p className="mt-6 max-w-4xl text-sm leading-6 text-slate-600">Records may include emerging, institutional and watchlist entries. A supplier can appear in multiple regions or categories. Public documentation is not independent GMP qualification.</p>
+    <p className="mt-6 max-w-4xl text-sm leading-6 text-slate-600">Records may include emerging, institutional, historical and further-review entries. A supplier can appear in multiple regions or categories. Public documentation is not independent GMP qualification. <Link href="/terms#editorial-methodology" className="underline">Editorial methodology</Link>.</p>
     <aside className="mt-8 rounded-xl border border-teal-200 bg-teal-50 p-5 sm:p-6">
       <h2 className="text-xl font-bold text-teal-950">Update a supplier listing</h2>
       <p className="mt-2 text-slate-700">Share public evidence of manufacturing capabilities or suggest a correction.</p>

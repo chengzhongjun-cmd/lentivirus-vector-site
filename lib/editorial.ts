@@ -1,14 +1,23 @@
-export const SITE = "https://www.lentivirusvector.com";
-export const articles = [
- {"slug":"how-to-select-a-lentiviral-vector-cdmo","title":"How to Select a Lentiviral Vector CDMO: A Practical Guide for Cell and Gene Therapy Developers","zhTitle":"如何选择慢病毒载体 CDMO：细胞与基因治疗开发者实用指南","date":"2026-12-25","category":"CDMO & Manufacturing Strategy","summary":"A practical LVV CDMO selection framework covering technical fit, GMP readiness, technology transfer, manufacturing economics, capacity, a weighted scorecard and shortlist inquiries.","zhSummary":"本指南为细胞与基因治疗开发者提供慢病毒载体 CDMO 选型框架，涵盖项目需求、技术平台匹配、GMP 及质量体系、技术转移、知识产权、制造经济性与供应可靠性。通过交互式加权评分表比较两至五家候选企业，未核实的信息标为待验证，并将必要的资质门槛与数值评分分开。可提交非保密项目需求，发起候选 CDMO 名单咨询。"},
- {"slug":"fda-potency-assurance-in-vivo-car-t","title":"Implications of FDA’s 2026 Potency Assurance Guidance for Targeted Lentiviral Vector-Based In Vivo CAR-T","zhTitle":"FDA 2026 年效价保证指南对靶向慢病毒载体体内 CAR-T 的启示","date":"2026-12-25","category":"Analytical Development","summary":"How FDA’s November 2026 final guidance reshapes target-cell potency assays, functional titer interpretation, tLVV manufacturing controls, comparability and clinical development.","zhSummary":"FDA 于 2026 年 11 月发布细胞与基因治疗产品效价保证最终指南，强调基于风险的全生命周期控制策略。对于直接给药的靶向慢病毒载体，应关注目标细胞转导、CAR 表达、载体及基因组完整性，以及生成的 CAR-T 细胞的功能。常规功能滴度不一定能代表目标细胞中的生物活性。本文提出分层分析方法框架，讨论上游、下游、制剂、储存及临床药效之间的联系，并强调具体放行项目和限度应基于产品风险及数据。本文为科学解读，并非 FDA 对所有产品规定的检测清单。"},
- {"slug":"anito-cel-vs-carvykti","title":"Anito-cel vs. Carvykti: FDA Approval, Clinical Evidence and Sales Outlook","zhTitle":"Anito-cel 与 Carvykti：FDA 批准依据、临床证据与销售前景","date":"2026-12-22","category":"Clinical Intelligence","summary":"What supported FDA accelerated approval of Zenddmya? Compare the myeloma trials, neurological safety signals and treatment volumes behind a $2–4 billion annual sales scenario.","zhSummary":"美国 FDA 于 2026 年 12 月 21 日加速批准 Zenddmya（anito-cel），用于已接受至少三线治疗且使用过蛋白酶体抑制剂、免疫调节剂和抗 CD38 抗体的复发或难治性多发性骨髓瘤成人患者。FDA 分析的 113 例患者中，客观缓解率为 95%，中位缓解持续时间为 25.6 个月。ASH 更新分析纳入 117 例患者，18 个月无进展生存率估计为 69%。两项分析的人群及随访时间不同。Carvykti 有更长期的随访及随机对照生存数据。Anito-cel 的神经系统安全性信号值得关注，但尚无头对头研究证实优势。若假设每例净收入为 50 万美元，年治疗 4,000 至 8,000 人对应年销售额 20 亿至 40 亿美元。该情景取决于适应证扩展、支付水平与实际交付能力。"},
- {"slug":"lentiviral-vector-manufacturing","title":"Lentiviral Vector Manufacturing: A Comprehensive Guide for Cell and Gene Therapy Professionals","zhTitle":"慢病毒载体制造：细胞与基因治疗专业人士综合指南","date":"2026-12-20","category":"Manufacturing Intelligence","summary":"Explore lentiviral vector manufacturing, CMC strategy, regulatory expectations, manufacturing costs and the emerging in vivo CAR-T landscape.","zhSummary":"慢病毒载体制造关系到临床供应、产品质量和商业化成本。本文比较体外与体内 CAR-T 的供应模式，分析自建产能与委托生产的取舍，并讨论技术转移、监管要求以及人工智能在知识管理中的作用。评估制造能力时，应结合数据来源、产品开发阶段与长期供应表现，谨慎解读单项指标。"},
- {"slug":"lvv-downstream-purification-platforms","title":"Lentiviral Vector Downstream Purification: From Conventional Capture to Next-Generation Platforms","zhTitle":"慢病毒载体下游纯化：从传统捕获到新一代纯化平台","date":"2026-12-20","category":"LVV manufacturing · DSP","summary":"An evidence-based comparison of conventional and emerging LVV purification platforms, functional recovery, impurity clearance and in vivo CAR-T quality considerations.","zhSummary":"本文基于公开文献比较强/弱阴离子交换膜、整体柱、纳米纤维、亲和层析、空间排阻层析及抛光技术的优势、局限和证据成熟度。重点讨论功能回收率、工艺相关杂质、细胞外囊泡与不完整颗粒的区分，以及体内 CAR-T 对载体纯度、功能特异性和分析表征提出的新要求。不同研究的载体、原料及检测方法不同，回收率不可直接横向排名。"},
- {slug:"lvv-upstream-manufacturing",title:"Lentiviral Vector Upstream Manufacturing in the Era of In Vivo CAR-T",zhTitle:"体内 CAR-T 时代慢病毒载体上游制造的演进",date:"2026-12-13",category:"LVV manufacturing · USP",summary:"A literature-based perspective on production platforms and the transition toward quality-driven manufacturing.",zhSummary:"文章基于公开文献梳理慢病毒载体上游制造从贴壁向悬浮、稳定生产细胞以及工艺强化的演进。对于体内 CAR-T，评价不能局限于功能滴度，还应关注载体质量、上下游相互影响及制造可扩展性。"},
- {slug:"beyond-functional-titer",title:"Beyond Functional Titer: Linking Targeted LVV Quality to Tissue-Level Pharmacodynamics and Clinical Outcomes",zhTitle:"超越功能滴度：连接靶向 LVV 质量、组织药效与临床结局",date:"2026-12-11",category:"CMC strategy",summary:"A scientific perspective on vector quality, tissue pharmacodynamics and clinical outcomes.",zhSummary:"功能滴度是重要的载体质量指标，但无法独立解释体内 CAR-T 细胞生成、组织药效和临床结局。文章探讨将载体质量、细胞药理和组织层面证据相结合的转化效力框架，并提示肿瘤与自身免疫疾病之间的差异。"},
- {slug:"in-vivo-car-t-clinical-results-2026",title:"In Vivo CAR-T Clinical Update 2026: CD19/CD20 and BCMA Results",zhTitle:"2026 体内 CAR-T 临床进展：CD19/CD20 与 BCMA",date:"2026-11-25",category:"Clinical intelligence",summary:"Early clinical disclosures and their implications for vector CMC.",zhSummary:"文章对 Legend、CARsgen、Kelonia 及 EsoBiotec 的早期临床披露进行比较，重点讨论剂量、缓解持续性及慢病毒载体效力的 CMC 启示。不同项目的滴度方法、剂量单位、受试人群和随访时间不同，不能据此直接判断疗效优劣。"},
- {slug:"tech-transfer-destroys-car-t-startups",title:"The Cost of Failure: How Poor Tech Transfer Destroys CAR-T Startups",zhTitle:"失败的成本：技术转移如何影响 CAR-T 创业公司",date:null,category:"Technology transfer",summary:"Why tacit knowledge and receiving-site readiness matter for CAR-T transfer.",zhSummary:"早期工艺常依赖研发团队积累的隐性知识，而技术转移需要将这种知识转化为接收方可执行、可审查的流程。文章分析知识传递、设备匹配、质量体系和治理等风险，强调技术转移是产业化准备度的检验，而非简单的文档交接。"},
- {slug:"qbd-vs-speed",title:"QbD vs. Speed: Finding the Phase I/II CMC Sweet Spot",zhTitle:"QbD 与速度：I/II 期 CMC 的最佳平衡点",date:null,category:"CMC strategy",summary:"Phase-appropriate process knowledge and risk-based prioritization.",zhSummary:"早期临床开发并非在 QbD 与速度之间二选一。文章提出基于风险和开发阶段进行取舍：优先解决影响产品质量、可比性及临床进程的关键不确定性，并为后续工艺理解和控制策略留出发展空间。"},
-] as const;
-export function findArticle(slug:string){return articles.find(a=>a.slug===slug);}
+/** Shared editorial language for public-source directories and exports. */
+export const publicUnknown = "Not established in reviewed public sources";
+export const publicEvidenceBasis = "Public-source review; not supplier-confirmed or independently audited";
+export const publicEvidenceNotice = "Public-source listings are screening evidence, not a supplier endorsement, regulatory qualification, quality audit or confirmation of current manufacturing availability. Missing evidence does not establish absence of a capability.";
+export const methodologyPath = "/terms#editorial-methodology";
+export const usCategoryLabels: Record<string,string> = {
+  Site:"U.S. manufacturing-linked record", Network:"Network offering; local site unconfirmed", Institution:"Institutional record",
+  Research:"Research record", Historical:"Historical record; current scope unconfirmed", Review:"Pending further review"
+};
+export const regionalStatusLabels: Record<string,string> = {
+  listed:"Publicly documented offering", documented:"Publicly documented offering", emerging:"Announced / emerging offering",
+  institutional:"Institutional record", watchlist:"Historical / further review"
+};
+export const trackRecordLabel = (v?:string) => v==="GMP production" ? "Reported GMP production experience" :
+  v==="Named clinical program" ? "Reported named clinical program" :
+  v==="Commercial supply" ? "Reported commercial supply experience" : publicUnknown;
+export const stageLabel = (v?:string[]) => v?.length ? v.map(s=>s==="Clinical"?"Clinical service reported":"Commercial service reported").join(" / ") : publicUnknown;
+export const publicValue = (value?:string|null) => !value || value==="Not established" || value==="Not publicly disclosed" ? publicUnknown : value;
+export function csvCell(value: unknown) {
+  let s=String(value??"");
+  if (/^[\s]*[=+\-@]|^[\t\r\n]/.test(s)) s="'"+s;
+  return '"'+s.replaceAll('"','""')+'"';
+}

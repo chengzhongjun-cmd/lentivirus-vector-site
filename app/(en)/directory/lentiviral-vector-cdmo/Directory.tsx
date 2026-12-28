@@ -1,14 +1,13 @@
 "use client";
 
+import { csvCell, usCategoryLabels, methodologyPath } from "@/lib/editorial";
+
 import { useState } from "react";
 import data from "@/lib/cdmo-directory.json";
 import { capabilityFor, capabilityHeaders, capabilityValues, emptyCapabilityFilters, matchesCapability } from "@/lib/cdmo-capabilities";
 import { CapabilityDetails, CapabilityFilterBar } from "@/components/CDMOCapability";
 
-const labels: Record<string, string> = {
-  Site: "Commercial sites", Institution: "Institutions", Network: "Network only",
-  Research: "Research", Historical: "Historical", All: "All records",
-};
+const labels: Record<string, string> = { Site:usCategoryLabels.Site, Institution:usCategoryLabels.Institution, Network:usCategoryLabels.Network, Research:usCategoryLabels.Research, Historical:usCategoryLabels.Historical, All:"All records" };
 const descriptions: Record<string, string> = {...data.definitions, All: "Includes institutions, research groups and historical entries outside the commercial count."};
 const states = [...new Set(data.records.flatMap(r => r.states))].sort();
 const rows = [...data.records].sort((a,b) => a.organization.localeCompare(b.organization, "en"));
@@ -26,10 +25,10 @@ function websiteLinks(sources: string[]) {
 function download(records: typeof rows) {
   const maxSources=Math.max(0,...records.map(r=>new Set([...r.sources,...(capabilityFor("us-"+r.id).sources??[])]).size));
   const values = [
-    ["Reviewed","Group","Organization","Location","States","Related names","Support","Evidence",...capabilityHeaders,...Array.from({length:maxSources},(_,i)=>"Source "+(i+1))],
+    ["Reviewed","Editorial classification","Organization","Location","States","Related names","Support","Evidence",...capabilityHeaders,...Array.from({length:maxSources},(_,i)=>"Source "+(i+1))],
     ...records.map(r => {const c=capabilityFor("us-"+r.id),sources=[...new Set([...r.sources,...(c.sources??[])])];return [data.as_of,labels[r.category],r.organization,r.location,r.states.join(" / "),r.aliases,r.support,r.evidence,...capabilityValues(c),...sources,...Array(maxSources-sources.length).fill("")]}),
   ];
-  const csv = values.map(row => row.map(v => '"' + String(v).replaceAll('"','""') + '"').join(",")).join("\r\n");
+  const csv = values.map(row => row.map(csvCell).join(",")).join("\r\n");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob(["\uFEFF",csv], {type:"text/csv;charset=utf-8"}));
   a.download = "US-LVV-CDMO-" + data.as_of + ".csv";
@@ -77,12 +76,12 @@ export default function Directory() {
     <CapabilityFilterBar filters={capFilters} onChange={setCapFilters}/>
     <p className="mt-3 text-sm font-semibold" aria-live="polite">{visible.length} of {rows.length} records{!visible.length && " · Try All records or reset filters."} · {selected.length}/3 selected for comparison</p>
     </div>
-    <p className="mb-4 text-sm text-slate-600">Select up to three organizations for a side-by-side public evidence comparison. Public snapshots are not vendor-verified or independently qualified; capability fields describe public offerings and are not independently audited. Unknowns are excluded from positive filters. The CSV includes all source pages.</p>
+    <p className="mb-4 text-sm text-slate-600">Select up to three organizations for a side-by-side public evidence comparison. Public records are not independently qualified. Unknowns are excluded from positive filters, not treated as absent. The CSV includes supporting source pages. <a href={methodologyPath} className="underline">Editorial methodology</a>.</p>
     <div className="divide-y divide-slate-200 border-y border-slate-200">
       {visible.map(r=><article id={"us-"+r.id} key={r.organization} className="grid gap-4 py-6 md:grid-cols-[3fr_5fr_2fr]">
         <div><h2 className="text-lg font-bold"><a className="text-teal-800 underline underline-offset-4" href={"/companies/"+r.slug}>{r.organization}</a></h2>
           <p className="mt-1 text-sm font-medium text-teal-800">{[r.location,...r.states].join(", ")}</p>
-          <div className="mt-2 flex flex-wrap items-center gap-2"><span title="Public evidence; no direct vendor confirmation" className="rounded bg-slate-100 px-2 py-1 text-xs font-semibold text-slate-700">Public Snapshot</span><a className="text-xs font-semibold text-teal-800 underline" href={"/collaborate?type=directory&company="+encodeURIComponent(r.organization)}>Claim / update listing</a></div>
+          <div className="mt-2 flex flex-wrap items-center gap-2"><span title="Public evidence; no direct vendor confirmation" className="rounded bg-slate-100 px-2 py-1 text-xs font-semibold text-slate-700">Public-source record</span><a className="text-xs font-semibold text-teal-800 underline" href={"/collaborate?type=directory&company="+encodeURIComponent(r.organization)}>Claim / suggest correction</a></div>
           <label className="mt-3 flex items-center gap-2 text-sm font-medium text-teal-900"><input type="checkbox" checked={chosen.includes(r.id)} disabled={!chosen.includes(r.id)&&chosen.length>=3} onChange={()=>toggle(r.id)}/> Compare</label>
           {r.aliases!==r.organization && <p className="mt-2 text-sm text-slate-500">{r.aliases}</p>}
         </div>
