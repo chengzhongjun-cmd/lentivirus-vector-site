@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { capabilityFor, capabilityHeaders, capabilityValues, emptyCapabilityFilters, matchesCapability } from "@/lib/cdmo-capabilities";
+import { CapabilityDetails, CapabilityFilterBar } from "@/components/CDMOCapability";
 import data from "@/lib/cdmo-directory-europe.json";
 
 type Row = (typeof data.records)[number];
@@ -21,11 +23,14 @@ const descriptions: Record<string, string> = {
 const inGroup = (row: Row, group: string) => group === "all" || (group === "core" ? ["listed", "emerging"].includes(row.status) : row.status === group);
 const statusLabel: Record<string, string> = { listed: "Documented offering", emerging: "Emerging · batch release unverified", institutional: "Institutional / nonprofit", watchlist: "Watchlist / excluded" };
 
+const capability = (r:Row) => capabilityFor("eu-"+r.id);
+const allSources = (r:Row) => [...new Set([...r.sources,...(capability(r).sources??[])])];
+
 function download(records: Row[]) {
-  const sourceCount = Math.max(0, ...records.map(r => r.sources.length));
+  const sourceCount = Math.max(0, ...records.map(r => allSources(r).length));
   const values = [
-    ["Reviewed", "Status", "Organization", "Country / countries", "Manufacturing location", "Reported scale", "Evidence confidence", "Evidence", "Verification needed", "Website", ...Array.from({length: sourceCount}, (_, i) => "Source " + (i + 1))],
-    ...records.map(r => [r.reviewed, labels[r.status], r.name, r.countries.join("; "), r.location, r.scale, r.confidence, r.evidence, r.verification, r.website, ...r.sources, ...Array(sourceCount - r.sources.length).fill("")]),
+    ["Reviewed", "Status", "Organization", "Country / countries", "Manufacturing location", "Reported scale", "Evidence confidence", "Evidence", "Verification needed", "Website", ...capabilityHeaders, ...Array.from({length: sourceCount}, (_, i) => "Source " + (i + 1))],
+    ...records.map(r => [r.reviewed, labels[r.status], r.name, r.countries.join("; "), r.location, r.scale, r.confidence, r.evidence, r.verification, r.website, ...capabilityValues(capability(r)), ...allSources(r), ...Array(sourceCount - allSources(r).length).fill("")]),
   ];
   const csv = values.map(row => row.map(v => '"' + String(v ?? "").replaceAll('"', '""') + '"').join(",")).join("\r\n");
   const a = document.createElement("a");
@@ -40,8 +45,9 @@ export default function EuropeDirectory() {
   const [group, setGroup] = useState("core");
   const [query, setQuery] = useState("");
   const [region, setRegion] = useState("");
-  const matches = rows.filter(r => (!region || r.countries.includes(region)) &&
-    [r.name, r.location, ...r.countries, r.scale, r.evidence, r.verification].join(" ").toLowerCase().includes(query.trim().toLowerCase()));
+  const [capFilters,setCapFilters]=useState(emptyCapabilityFilters);
+  const matches = rows.filter(r => matchesCapability(capability(r),capFilters) && (!region || r.countries.includes(region)) &&
+    [r.name, r.location, ...r.countries, r.scale, r.evidence, r.verification,...capabilityValues(capability(r))].join(" ").toLowerCase().includes(query.trim().toLowerCase()));
   const visible = matches.filter(r => inGroup(r, group));
   return <section aria-label="Europe and UK directory results">
     <div className="flex flex-wrap gap-2">
@@ -56,9 +62,10 @@ export default function EuropeDirectory() {
       <select aria-label="Country" className="max-w-full rounded-lg border border-slate-300 p-3" value={region} onChange={e => setRegion(e.target.value)}>
         <option value="">All countries</option>{data.scope.map(r => <option key={r} value={r}>{r}</option>)}
       </select>
-      <button type="button" className="cursor-pointer p-2 text-teal-800 underline" onClick={() => {setGroup("core"); setQuery(""); setRegion("");}}>Reset</button>
+      <button type="button" className="cursor-pointer p-2 text-teal-800 underline" onClick={() => {setGroup("core"); setQuery(""); setRegion("");setCapFilters(emptyCapabilityFilters);}}>Reset</button>
       <button type="button" className="cursor-pointer rounded-lg bg-slate-900 px-4 py-3 text-white disabled:opacity-40" disabled={!visible.length} onClick={() => download(visible)}>Export CSV</button><a href="/request-cdmo-shortlist" className="rounded-lg border border-teal-700 px-4 py-3 font-semibold text-teal-900 hover:bg-teal-50">Request shortlist</a>
     </div>
+    <CapabilityFilterBar filters={capFilters} onChange={setCapFilters}/>
     <p className="my-4 text-sm font-semibold" aria-live="polite">{visible.length} of {rows.length} reviewed records{!visible.length && " · Try All records or reset filters."}</p>
     <div className="divide-y divide-slate-200 border-y border-slate-200">
       {visible.map(r => <article key={r.id} className="grid gap-4 py-6 md:grid-cols-[minmax(0,3fr)_minmax(0,5fr)_minmax(0,2fr)]">
@@ -72,6 +79,7 @@ export default function EuropeDirectory() {
           {r.status !== "watchlist" && <p className="mt-2 text-sm font-semibold text-slate-800">Reported scale: {r.scale ?? "Not publicly disclosed"}</p>}
           <p className="mt-2 leading-6 text-slate-700">{r.evidence}</p>
           {r.verification && <p className="mt-2 text-sm leading-6 text-slate-600"><strong>Verify:</strong> {r.verification}</p>}
+          <CapabilityDetails capability={capability(r)} reviewed={r.reviewed}/>
           {r.confidence && <p className="mt-2 text-xs text-slate-500">Public evidence confidence: {r.confidence}</p>}
         </div>
         <div className="min-w-0 flex flex-col gap-2 text-sm">

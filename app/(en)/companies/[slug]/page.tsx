@@ -1,4 +1,6 @@
 import { Breadcrumbs } from "@/components/SeoMarkup";
+import { CapabilityDetails } from "@/components/CDMOCapability";
+import { capabilityFor } from "@/lib/cdmo-capabilities";
 import { notFound } from "next/navigation";
 import { profiles, snapshot, labels, indexable, catalog } from "@/lib/profiles";
 
@@ -40,6 +42,8 @@ export default async function Profile(props: Props) {
         <p className="my-3 text-sm font-semibold text-teal-800">{p.support}</p>
         <p className="leading-7">{p.evidence}</p>
         {p.category !== p.previous_category && <p className="mt-4">Editorial change · {labels[p.previous_category]} → {labels[p.category]}</p>}
+        <h2 className="mt-6 text-xl font-bold">Manufacturing capabilities and GMP intelligence</h2>
+        <CapabilityDetails capability={capabilityFor("us-"+p.id)} reviewed={snapshot}/>
         <p className="mt-4 text-sm leading-6 text-slate-600">Public disclosures alone cannot confirm current availability or regulatory status.</p>
       </div>
       <aside className="min-w-0 rounded-xl bg-slate-50 p-5">

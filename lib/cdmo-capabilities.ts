@@ -13,6 +13,12 @@ export type Capability = {
   update?: string;
   sources?: string[];
   checked?: string;
+  processServices?: string;
+  annualCapacity?: string;
+  facilityCapacity?: string;
+  experience?: string;
+  experienceLevel?: "GMP production" | "Named clinical program" | "Commercial supply";
+  intelligenceChecked?: string;
 };
 const checked = "2026-12-25";
 export const capabilities: Record<string, Capability> = {
@@ -50,18 +56,263 @@ export const capabilities: Record<string, Capability> = {
   "eu-kcl": {stages:["Clinical"]},
   "eu-creatio": {stages:["Clinical"]},
 };
-export function capabilityFor(id: string): Capability { return capabilities[id] ?? {}; }
+/** Public intelligence reviewed 2026-12-28. Capacity is an advertised ceiling, not available slots.
+ * Track record is provider-reported; scope is explicit and may be network-wide.
+ */
+const intelligence: Record<string, Capability> = {
+  "us-org-1001": {
+    "stages": [
+      "Clinical"
+    ],
+    "processServices": "LVV Curator platform, process and analytical development, technology transfer; clinical-stage GMP offering.",
+    "facilityCapacity": "16 modular cGMP suites across vector modalities (Columbus).",
+    "experience": "500+ clinical batches company-wide across modalities; LVV-specific count and commercial releases not established.",
+    "scaleNote": "Columbus facility offers up to 2,000 L across modalities; LVV-specific maximum not established.",
+    "sources": [
+      "https://www.andelynbio.com/news-media/andelyn-biosciences-launches-lvv-curator-platform",
+      "https://www.andelynbio.com/facilities/andelyn-corporate-center"
+    ]
+  },
+  "us-org-1002": {
+    "processServices": "Process development, technology transfer, in-house analytical development and QC.",
+    "experience": "Company reports GMP LVV manufacturing experience; team experience totals 40+ cumulative years across viral vectors. Batch count not disclosed.",
+    "experienceLevel": "GMP production",
+    "sources": [
+      "https://artisbiosolutions.com/lvv-delivery/"
+    ]
+  },
+  "us-org-1005": {
+    "platform": [
+      "Suspension"
+    ],
+    "stages": [
+      "Clinical"
+    ],
+    "processServices": "LentiPeak platform, process development, technology transfer, analytical development and QC release services.",
+    "experience": "Company advertises GMP-ready LVV platform; completed GMP LVV batch count and commercial supply not disclosed.",
+    "sources": [
+      "https://elevate.bio/lentiviral-vector-manufacturing/"
+    ]
+  },
+  "us-org-1006": {
+    "platform": [
+      "Suspension",
+      "Adherent",
+      "Stable producer"
+    ],
+    "lvvScaleL": 200,
+    "scaleNote": "Alameda provider advertises GMP LVV manufacturing up to 200 L; completed batch scale not disclosed.",
+    "stages": [
+      "Clinical",
+      "Commercial"
+    ],
+    "stageNote": "Clinical and commercial services advertised; released commercial LVV lots not established.",
+    "fillFinish": true,
+    "processServices": "Process/analytical development, technology transfer, formulation, fill-finish and QC release.",
+    "facilityCapacity": "Seven GMP cleanroom suites for the Alameda facility; allocation not disclosed.",
+    "sources": [
+      "https://www.genefab.com/in-vivo-lentiviral-manufacturing/",
+      "https://www.genefab.com/expertise-lentiviral-vector.html"
+    ]
+  },
+  "us-org-1008": {
+    "processServices": "Process development, technology transfer, analytical services, GMP manufacturing.",
+    "experienceLevel": "Commercial supply",
+    "experience": "Provider reports 150–200 clinical/commercial LVV cGMP batches manufactured annually; Houston has commercial manufacturing approval. Product names and site-specific LVV breakdown not disclosed.",
+    "facilityCapacity": "Houston expanded footprint is designed for more than 200 viral-vector cGMP batches/year across modalities; not dedicated LVV capacity.",
+    "sources": [
+      "https://www.lonza.com/specialized-modalities/cell-and-gene/viral-vectors/lentiviral-vector",
+      "https://www.lonza.com/about-us/our-locations/houston-tx-usa"
+    ]
+  },
+  "us-org-1009": {
+    "processServices": "GMP manufacturing and drug-substance release/stability testing; clinical supply offering.",
+    "stages": [
+      "Clinical"
+    ],
+    "facilityCapacity": "45,000 sq ft College Station multi-modality vector facility.",
+    "sources": [
+      "https://www.maticabio.com/services/gmp-production/"
+    ]
+  },
+  "us-org-1011": {
+    "stages": [
+      "Clinical",
+      "Commercial"
+    ],
+    "stageNote": "Provider identifies itself as commercial LVV supplier for TECELRA.",
+    "scaleNote": "4–200 L disclosed for preclinical LVV only; GMP maximum not established.",
+    "processServices": "Process characterization, regulatory support, preclinical and clinical/commercial manufacturing.",
+    "experienceLevel": "Commercial supply",
+    "experience": "Named TECELRA commercial LVV supplier. Provider reports 99% GMP batch success through 2025 (denominator not disclosed) and production of more than 100 GMP batches/year on its vector platform; site-specific throughput not stated.",
+    "facilityCapacity": "Gaithersburg facility: 143,500 sq ft, including LVV manufacturing and fill rooms.",
+    "sources": [
+      "https://www.miltenyibioindustry.com/en/our-services/lentiviral-vector-services.html",
+      "https://www.miltenyibioindustry.com/en/miltenyis-experience/speed-to-commercial-readiness-in-cgt.html",
+      "https://www.miltenyibioindustry.com/en/global-facilities.html"
+    ]
+  },
+  "us-org-1012": {
+    "processServices": "Vector development, GMP manufacturing, testing, release and fill-finish at Philadelphia campus.",
+    "experience": "7,500+ GMP batches across global CGT network; not LVV-specific or Philadelphia-specific.",
+    "facilityCapacity": "60+ GMP cleanrooms across global network; Philadelphia campus includes vector and cell therapy production and testing.",
+    "sources": [
+      "https://minaris.com/global-footprint-for-local-manufacture/"
+    ]
+  },
+  "us-org-1013": {
+    "experience": "Group reports 340+ released LVV GMP batches; not US-site-specific. BMS agreement identifies Durham and Oxford with commencement subject to relevant approvals.",
+    "stages": [
+      "Clinical",
+      "Commercial"
+    ],
+    "stageNote": "Group clinical and commercial offering; US commercial releases not established.",
+    "scaleNote": "Group LVV service advertises 50–1,000 L; US-specific maximum not established.",
+    "sources": [
+      "https://oxb.com/viral-vectors/lentivirus/",
+      "https://oxb.com/news/oxb-signs-new-multi-year-commercial-supply-agreement-with-bristol-myers-squibb/"
+    ]
+  },
+  "us-org-1015": {
+    "stages": [
+      "Clinical",
+      "Commercial"
+    ],
+    "stageNote": "Group advertises clinical and commercial LVV supply; completed LVV commercial releases not established.",
+    "plasmid": true,
+    "integrationNote": "GMP pDNA offered at Keele, UK; not co-located with Rockville LVV manufacturing.",
+    "processServices": "Process and analytical development, GMP vector manufacturing and QC.",
+    "facilityCapacity": "Rockville: eight production suites, including four GMP viral-vector suites; shared across modalities.",
+    "sources": [
+      "https://rosebiosolutions.com/cdmo",
+      "https://rosebiosolutions.com/capabilities/viral-vector-manufacturing-services"
+    ]
+  },
+  "us-org-1016": {
+    "platform": [
+      "Suspension",
+      "Adherent",
+      "Fixed-bed"
+    ],
+    "stages": [
+      "Clinical",
+      "Commercial"
+    ],
+    "stageNote": "Provider network reports experience with two commercially approved LVV products; Plainville-specific releases not disclosed.",
+    "scaleNote": "Network LVV service advertises 50–2,000 L; Plainville-specific maximum not confirmed.",
+    "processServices": "Process development, analytical testing, aseptic GMP processing and regulatory support.",
+    "experience": "Network LVV service reports 590+ GMP batches, including 70+ clinical and 510+ commercial/PPQ; two approved LVV products. Do not treat figures as Plainville-specific.",
+    "experienceLevel": "Commercial supply",
+    "sources": [
+      "https://www.patheon.com/us/en/our-capabilities/advanced-therapies/viral-vector-manufacturing-services/lentiviral.html"
+    ]
+  },
+  "us-org-1019": {
+    "platform": [
+      "Suspension"
+    ],
+    "stages": [
+      "Clinical",
+      "Commercial"
+    ],
+    "stageNote": "Clinical-grade and commercial-grade GMP vector services advertised; distinct released-batch evidence unavailable.",
+    "processServices": "Analytical development, GMP manufacturing, regulatory support.",
+    "sources": [
+      "https://vectorbiomed.com/services/"
+    ]
+  },
+  "asia-probio": {
+    "experienceLevel": "GMP production",
+    "experience": "Company's China LVV service reports over 100 clinical GMP LVV batches and over 40 IND clearances; site allocation and release counts not disclosed.",
+    "processServices": "LVV process development, GMP production and regulatory support.",
+    "sources": [
+      "https://www.probiocdmo.cn/gct-clinical-gmp-lentiviralvector.html"
+    ]
+  },
+  "asia-porton": {
+    "annualCapacity": "100 LVV batches/year advertised; not demonstrated output or open slots.",
+    "experience": "Provider reports support for more than seven IND clearances; GMP release count not disclosed.",
+    "processServices": "Process development, analytical testing, comparability, GMP supply, fill-finish and regulatory support.",
+    "sources": [
+      "https://www.portonadvanced.com/cdmo-solutions/lentivirus",
+      "https://www.portonadvanced.com/cdmo-solutions/lentivirus/"
+    ]
+  },
+  "asia-vectorbuilder": {
+    "experienceLevel": "Named clinical program",
+    "experience": "Company reports multiple GMP LVV batches and release testing for UC101, with US IND clearance in January 2025; exact count not disclosed.",
+    "processServices": "Process development, analytical method development, GMP production, stability testing and QC release.",
+    "sources": [
+      "https://www.vectorbuilder.cn/about-us/newsroom/news-one-hundred-and-forty-three.html"
+    ]
+  },
+  "asia-xiji": {
+    "platform": [
+      "Suspension"
+    ],
+    "experienceLevel": "GMP production",
+    "experience": "Provider reports 70+ GMP-grade LVV batches cumulatively; release status and time period unspecified.",
+    "sources": [
+      "https://cgtcdmo.com/scpt/cat14/cat79/cat80/"
+    ]
+  },
+  "eu-oxb": {
+    "experienceLevel": "Commercial supply",
+    "experience": "OXB reports 340+ released GMP LVV batches and manufacturing for two commercial programs across its network; no Oxford/Lyon split.",
+    "scaleNote": "50 and 200 L LVV platform/transfer evidence; group LVV service advertises 50–1,000 L, without individual site allocation.",
+    "processServices": "Process development, analytical testing, technology transfer and GMP manufacturing.",
+    "sources": [
+      "https://oxb.com/viral-vectors/lentivirus/"
+    ]
+  },
+  "eu-virocell": {
+    "experienceLevel": "Named clinical program",
+    "experience": "Named UCL collaboration: one GMP LVV batch delivered in 2024 subsequently used for two clinical trials, per August 2026 release.",
+    "sources": [
+      "https://www.virocell.com/press-releases-blog/virocell-biologics-and-university-college-london-announce-second-clinical-trial-with-a-single-batch-of-lentiviral-vector-produced-by-virocell"
+    ]
+  },
+  "eu-agc": {
+    "experience": "Milan reports 400 viral-vector batches across modalities; clinical/commercial LVV release counts not disclosed.",
+    "fillFinish": true,
+    "processServices": "Process and analytical development, GMP manufacture, in-house release testing and site fill-finish.",
+    "sources": [
+      "https://www.agcbio.com/facilities/milan-cell-and-gene-cdmo-services",
+      "https://www.agcbio.com/cell-and-gene-therapy-contract-development-manufacturing-cdmo"
+    ]
+  },
+  "eu-vive": {
+    "annualCapacity": "Up to 60 LVV reactor batches/year advertised; not demonstrated annual output or open slots.",
+    "facilityCapacity": "Seven GMP cleanrooms and 3,000 m² dedicated to LVV.",
+    "experienceLevel": "GMP production",
+    "experience": "Provider reports GMP certification since 2017, clinical trial use and QP release for ex vivo and in vivo LVV; exact released GMP batch count not disclosed.",
+    "fillFinish": true,
+    "processServices": "Technology transfer, process development, GMP batches, fill-finish, stability studies and regulatory support.",
+    "sources": [
+      "https://www.vivebiotech.com/en/frequently-asked-questions-faqs/",
+      "https://www.vivebiotech.com/en/services/"
+    ]
+  }
+};
+export function capabilityFor(id: string): Capability {
+  const base=capabilities[id] ?? {};
+  const extra=intelligence[id];
+  if(!extra) return base;
+  return {...base,...extra,sources:[...new Set([...(base.sources??[]),...(extra.sources??[])])],intelligenceChecked:"2026-12-28"};
+}
 export const unknown = "Not established";
 export function capabilityValues(c:Capability) {
-  return [c.platform?.join(" / ") || unknown,c.lvvScaleL ? c.lvvScaleL+" L" : unknown,c.stages?.join(" / ") || unknown,c.plasmid?"Offered":unknown,c.fillFinish?"Offered":unknown,c.update || unknown,c.scaleNote || "",c.stageNote || "",c.integrationNote || "",c.checked || ""];
+  return [c.platform?.join(" / ") || unknown,c.lvvScaleL ? c.lvvScaleL+" L" : unknown,c.stages?.join(" / ") || unknown,c.plasmid?"Offered":unknown,c.fillFinish?"Offered":unknown,c.update || unknown,c.scaleNote || "",c.stageNote || "",c.integrationNote || "",c.checked || "",c.processServices || unknown,c.facilityCapacity || unknown,c.annualCapacity || unknown,c.experienceLevel || unknown,c.experience || unknown,c.intelligenceChecked || ""];
 }
-export type CapabilityFilters = {platform:string;scale:string;stage:string;integration:string;update:string};
-export const emptyCapabilityFilters:CapabilityFilters = {platform:"",scale:"",stage:"",integration:"",update:""};
+export type CapabilityFilters = {platform:string;scale:string;stage:string;integration:string;update:string;experience?:string;annualCapacity?:string};
+export const emptyCapabilityFilters:CapabilityFilters = {platform:"",scale:"",stage:"",integration:"",update:"",experience:"",annualCapacity:""};
 export function matchesCapability(c:Capability,f:CapabilityFilters) {
   return (!f.platform || (f.platform==="unknown" ? !c.platform?.length : c.platform?.includes(f.platform as NonNullable<Capability["platform"]>[number]))) &&
     (!f.scale || (f.scale==="unknown" ? !c.lvvScaleL : !!c.lvvScaleL && c.lvvScaleL>=Number(f.scale))) &&
     (!f.stage || (f.stage==="unknown" ? !c.stages?.length : c.stages?.includes(f.stage as NonNullable<Capability["stages"]>[number]))) &&
     (!f.integration || (f.integration==="plasmid" ? c.plasmid : f.integration==="fill" ? c.fillFinish : f.integration==="both" ? c.plasmid && c.fillFinish : !c.plasmid && !c.fillFinish)) &&
-    (!f.update || !!c.update);
+    (!f.update || !!c.update) &&
+    (!f.experience || (f.experience==="unknown" ? !c.experienceLevel : c.experienceLevel===f.experience)) &&
+    (!f.annualCapacity || (f.annualCapacity==="yes" ? !!c.annualCapacity : !c.annualCapacity));
 }
-export const capabilityHeaders = ["LVV platform","Largest reported LVV scale (L)","GMP service stage","GMP plasmid offering","Fill-finish offering","Capacity / regulatory update","Scale evidence notes","Stage evidence notes","Integration notes","Last checked (field-specific)"];
+export const capabilityHeaders = ["LVV platform","Largest reported LVV scale (L)","GMP service stage","GMP plasmid offering","Fill-finish offering","Capacity / regulatory update","Scale evidence notes","Stage evidence notes","Integration notes","Last checked (field-specific)","Process and analytical services","Reported facility infrastructure","Advertised annual LVV capacity (not availability)","Public LVV track-record category (may be network-wide)","Public GMP experience with scope","Intelligence checked"];
