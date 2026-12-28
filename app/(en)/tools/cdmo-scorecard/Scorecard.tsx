@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { assessmentCsv, blankAssessment, criteria, defaultAssessment, renameCandidate, scoreAssessment } from "@/lib/cdmo-scorecard";
+import { assessmentCsv, blankAssessment, criteria, defaultAssessment, renameCandidate, scoreAssessment, setCandidateRating } from "@/lib/cdmo-scorecard";
 
 const levels = ["Does not meet project criterion (evidence required)", "Documented project-fit gaps", "Acceptable with documented limitations", "Meets project criterion", "Exceeds project criterion"];
 const field = "rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-950 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-100";
@@ -49,7 +49,7 @@ export default function Scorecard({ blank = false }: { blank?: boolean }) {
             <button type="button" onClick={download} className="rounded-lg bg-teal-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal-900">Download CSV</button>
             <button type="button" onClick={() => setA(p => ({ ...p, scores: p.scores.map(row => row.map(() => 0)), illustrative:p.illustrative.map(()=>false) }))} className={secondary}>Clear ratings</button>
           </div>
-          <p className="text-xs leading-5 text-slate-500">Changing a company name clears its ratings and any remaining fictional example ratings. Your entries stay in this browser session. Export to save a record; no data is submitted or stored by this scorecard.</p>
+          <p className="text-xs leading-5 text-slate-500">Editing an example rating starts an empty user assessment with your new rating. Renaming a company clears only its ratings and any remaining fictional examples. Your entries stay in this browser session. Export to save a record; no data is submitted or stored by this scorecard.</p>
         </div>
         <div aria-live="polite" className="min-w-0 overflow-hidden rounded-xl border border-slate-200">
           <div className="bg-slate-950 p-5 text-white sm:p-6">
@@ -98,7 +98,7 @@ export default function Scorecard({ blank = false }: { blank?: boolean }) {
             }}/></td>
             {visible.map((_,i) => <td key={i} className="p-2 text-center"><select aria-label={name(i) + " — " + criterion.name} className={field + " w-full max-w-28 text-center font-semibold tabular-nums " + (a.scores[i][j] >= 4 ? "border-teal-300 bg-teal-50" : a.scores[i][j] > 0 && a.scores[i][j] <= 2 ? "border-amber-300 bg-amber-50" : "")} value={a.scores[i][j]} onChange={e => {
               const score = Number(e.target.value);
-              setA(p => ({...p, scores: p.scores.map((s,k) => k === i ? s.map((v,l) => l === j ? score : v) : s)}));
+              setA(p => setCandidateRating(p,i,j,score));
             }}><option value={0}>Pending evidence</option>{levels.map((label,k) => <option key={label} value={k+1} title={label}>{k+1}</option>)}</select></td>)}
           </tr>)}</tbody>
           <tfoot><tr className="border-t-2 border-slate-300 bg-slate-100 font-bold">

@@ -14,7 +14,7 @@ export default function Page() {
     <Breadcrumbs items={[{"name": "LVV manufacturing tools", "path": "/tools"}, {"name": "CDMO selection scorecard", "path": "/tools/cdmo-scorecard"}]} />
     <h1 className="max-w-4xl text-4xl font-bold tracking-tight sm:text-5xl">LVV CDMO selection scorecard</h1>
     <p className="mt-4 max-w-3xl text-lg leading-8 text-slate-600">Compare two to five lentiviral vector manufacturing partners across ten technical, quality, operational and commercial criteria. Customize the weights and scores for your program.</p>
-    <p className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-950"><strong>Illustrative defaults:</strong> CDMO A–E are fictional profiles. Their ratings are examples only, not validated assessments of actual companies. Changing a company name clears its ratings and all remaining fictional example ratings. Enter project-specific evidence before scoring. User-entered scores are not independently verified by this website.</p>
+    <p className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-950"><strong>Illustrative defaults:</strong> CDMO A–E are fictional profiles. Their ratings are examples only, not validated assessments of actual companies. Changing a company name clears its ratings and remaining fictional examples. Editing an example rating starts a user assessment, preserving subsequent ratings you enter. Enter project-specific evidence before scoring. User-entered scores are not independently verified by this website.</p>
     <Scorecard />
     <div className="mt-12 max-w-4xl space-y-9 leading-7 text-slate-700">
       <section><h2 className="mb-3 text-2xl font-bold text-slate-950">How to use the scorecard</h2>

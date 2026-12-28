@@ -36,6 +36,14 @@ export function renameCandidate(a:Assessment,i:number,value:string):Assessment {
   return {...a,names:a.names.map((n,j)=>j===i?value:n),scores:a.scores.map((row,j)=>j===i||a.illustrative[j]?row.map(()=>0):row),illustrative:a.illustrative.map(()=>false)};
 }
 
+/** Starting a user rating clears example-only rows, preserving unrelated user-entered ratings. */
+export function setCandidateRating(a:Assessment,i:number,j:number,value:number):Assessment {
+  const score=Math.max(0,Math.min(5,Math.round(Number(value)||0)));
+  const scores=a.scores.map((row,k)=>a.illustrative[k]?row.map(()=>0):[...row]);
+  scores[i][j]=score;
+  return {...a,scores,illustrative:a.illustrative.map(()=>false)};
+}
+
 // Zero represents pending (not a rating); zero-weight criteria may remain pending.
 export function blankAssessment(): Assessment {
   const a = defaultAssessment();
