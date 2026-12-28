@@ -242,7 +242,7 @@
       "evidence_confidence": "high for contract; completion not confirmed",
       "reported_scale": null,
       "evidence_summary": "Opened GMP site March 2026; announced GMP LVV development, manufacturing and analytical contract with Caarlogic Biomed August 2026.",
-      "verification_needed": "No public proof of a completed released GMP LVV batch located; confirm before marking established.",
+      "verification_needed": "Supporting public evidence of a completed and released GMP LVV batch was not identified during this review; confirm directly.",
       "website": "https://tbmcbio.com/",
       "sources": [
         "https://tbmcbio.com/tbmc-and-caarlogic-biomed-initiate-lentiviral-vector-collaboration-bridging-taiwans-advanced-therapy-rd-and-manufacturing/",
@@ -322,7 +322,7 @@
       "region": "China mainland",
       "location": "Shenzhen / Zhongshan",
       "status": "not_in_core_directory",
-      "reason": "Offers LVV customization but industrial GMP evidence specifically describes retroviral vector (RVV); no equivalent LVV GMP evidence located.",
+      "reason": "Offers LVV customization but industrial GMP evidence specifically describes retroviral vector (RVV); supporting LVV-specific GMP evidence was not identified in reviewed public sources.",
       "website": "https://www.sz-cell.com/",
       "sources": [
         "https://www.sz-cell.com/class1/394.html",
@@ -396,7 +396,7 @@
       "region": "China mainland",
       "location": null,
       "status": "not_in_core_directory",
-      "reason": "Viral vector gene therapy CDMO GMP manufacturing stated to be in Liverpool, UK; no China LVV site verified.",
+      "reason": "Viral vector gene therapy CDMO GMP manufacturing stated to be in Liverpool, UK; a China-based LVV manufacturing site was not established in reviewed public sources.",
       "website": "https://www.pharmaron.cn/",
       "sources": [
         "https://www.pharmaron.cn/services/biologics-cgt/gene-therapy-cdmo/gmp-manufacture-and-qp-release"

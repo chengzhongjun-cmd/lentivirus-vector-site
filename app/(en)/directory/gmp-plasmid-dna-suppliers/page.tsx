@@ -16,7 +16,7 @@ export default function Page() {
     ["documented", "Documented GMP offerings"],
     ["emerging", "Emerging providers"],
     ["institutional", "Institutional suppliers"],
-    ["watchlist", "Watchlist"],
+    ["watchlist", "Historical / further review"],
   ];
   return <main className="mx-auto max-w-7xl px-5 py-10 text-slate-900 md:py-14">
     <Breadcrumbs items={[{"name": "LVV supplier directory", "path": "/directory/suppliers"}, {"name": "GMP plasmid DNA suppliers", "path": "/directory/gmp-plasmid-dna-suppliers"}]} />

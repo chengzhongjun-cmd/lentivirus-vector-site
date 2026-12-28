@@ -1,5 +1,7 @@
 "use client";
 
+import { csvCell, publicValue, publicEvidenceBasis, regionalStatusLabels, methodologyPath } from "@/lib/supplier-editorial";
+
 import { useState } from "react";
 import data from "@/lib/plasmid-supplier-directory.json";
 
@@ -8,7 +10,7 @@ const rows = [...data.records].sort((a,b) => a.name.localeCompare(b.name,"en") |
 const regions = [["","All regions"],["US","United States"],["Asia","Asia"],["Europe & UK","Europe & UK"]];
 const labels: Record<string,string> = {
   core: "Documented + emerging", documented: "Documented", emerging: "Emerging",
-  institutional: "Institutional", watchlist: "Watchlist", all: "All records",
+  institutional: "Institutional", watchlist: regionalStatusLabels.watchlist, all: "All records",
 };
 const descriptions: Record<string,string> = {
   core: "Commercial GMP offerings and emerging providers. Public-source evidence is not an independent qualification.",
@@ -16,7 +18,7 @@ const descriptions: Record<string,string> = {
   emerging: "Announced or newly opened offerings, or incomplete evidence of site or release capability.",
   institutional: "Academic or public external suppliers; confirm access and intended use.",
   watchlist: "Unresolved grade, site, status or adjacent/outsourced services. Not counted as documented or emerging GMP providers.",
-  all: "All regional records, including institutional suppliers and the watchlist.",
+  all: "All regional records, including institutional, historical and further-review records.",
 };
 const inGroup = (r: Row, group: string) => group === "all" || (group === "core" ? ["documented","emerging"].includes(r.status) : r.status === group);
 const countries = (r: Row) => r.country.split(";").map(c => c.trim());
@@ -25,10 +27,10 @@ const control = "min-w-0 w-full rounded-lg border border-slate-300 bg-white p-3 
 function download(records: Row[]) {
   const count = Math.max(0,...records.map(r => r.sources.length));
   const values = [
-    ["Supplier","Region","Country","Manufacturing location","Status","Quality grade","Reported scale","Catalog LVV plasmids","Evidence","Last reviewed",...Array.from({length:count},(_,i) => "Source " + (i+1))],
-    ...records.map(r => [r.name,r.region,r.country,r.location,labels[r.status],r.quality_grade,r.reported_scale,r.catalog_lvv_plasmids,r.evidence_summary,r.last_reviewed,...r.sources,...Array(count-r.sources.length).fill("")]),
+    ["Supplier","Region","Country","Manufacturing location","Editorial classification","Reported quality designation","Reported scale","Catalog LVV plasmids","Evidence","Public source reviewed","Evidence basis",...Array.from({length:count},(_,i) => "Source " + (i+1))],
+    ...records.map(r => [r.name,r.region,r.country,r.location,regionalStatusLabels[r.status],publicValue(r.quality_grade),publicValue(r.reported_scale),publicValue(r.catalog_lvv_plasmids),r.evidence_summary,r.last_reviewed,publicEvidenceBasis,...r.sources,...Array(count-r.sources.length).fill("")]),
   ];
-  const csv = values.map(row => row.map(v => '"' + String(v ?? "").replaceAll('"','""') + '"').join(",")).join("\r\n");
+  const csv = values.map(row => row.map(csvCell).join(",")).join("\r\n");
   const a = document.createElement("a");
   const url = URL.createObjectURL(new Blob(["\uFEFF",csv],{type:"text/csv;charset=utf-8"}));
   a.href = url;
@@ -74,7 +76,7 @@ export default function PlasmidDirectory() {
         {label} · {matches.filter(r => inGroup(r,key)).length}
       </button>)}
     </div>
-    <p className="my-4 text-sm leading-6 text-slate-600">{descriptions[group]}</p>
+    <p className="my-4 text-sm leading-6 text-slate-600">{descriptions[group]} <a href={methodologyPath} className="underline">Editorial methodology</a>.</p>
     <div className="my-4 flex flex-wrap items-center justify-between gap-3">
       <p className="text-sm font-semibold" aria-live="polite">{visible.length} of {rows.length} regional records{!visible.length && " · Try All records or reset filters."}</p>
       <button type="button" className="cursor-pointer rounded-lg bg-slate-900 px-4 py-3 font-semibold text-white disabled:opacity-40" disabled={!visible.length} onClick={() => download(visible)}>Export results (CSV)</button>
@@ -84,12 +86,12 @@ export default function PlasmidDirectory() {
         <div className="min-w-0">
           <h2 className="text-lg font-bold text-teal-900">{r.name}</h2>
           <p className="mt-2 text-sm font-medium text-teal-800">{r.country} · {r.location}</p>
-          <span className={"mt-3 inline-block rounded px-2 py-1 text-xs font-semibold " + (r.status === "documented" ? "bg-teal-50 text-teal-900" : r.status === "institutional" ? "bg-blue-50 text-blue-900" : "bg-amber-50 text-amber-900")}>{labels[r.status]}</span>
+          <span className={"mt-3 inline-block rounded px-2 py-1 text-xs font-semibold " + (r.status === "documented" ? "bg-teal-50 text-teal-900" : r.status === "institutional" ? "bg-blue-50 text-blue-900" : "bg-amber-50 text-amber-900")}>{regionalStatusLabels[r.status]}</span>
         </div>
         <div className="min-w-0 space-y-2 text-sm leading-6 text-slate-700">
-          <p><strong>Quality grade:</strong> {r.quality_grade}</p>
-          <p><strong>Reported scale:</strong> {r.reported_scale}</p>
-          <p><strong>Catalog LVV plasmids:</strong> {r.catalog_lvv_plasmids}</p>
+          <p><strong>Reported quality designation:</strong> {publicValue(r.quality_grade)}</p>
+          <p><strong>Reported scale:</strong> {publicValue(r.reported_scale)}</p>
+          <p><strong>Catalog LVV plasmids:</strong> {publicValue(r.catalog_lvv_plasmids)}</p>
           <p>{r.evidence_summary}</p>
         </div>
         <div className="min-w-0">

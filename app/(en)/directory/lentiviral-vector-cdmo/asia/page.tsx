@@ -32,7 +32,7 @@ export default function Page() {
     </div>
     <details className="my-6 max-w-4xl rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-6">
       <summary className="cursor-pointer font-semibold text-teal-900">How we reviewed {data.companies.length + data.watchlist.length} organizations</summary>
-      <p className="mt-3">{listed} documented providers, {emerging} emerging provider and {data.watchlist.length} watchlist entries.</p>
+      <p className="mt-3">{listed} documented providers, {emerging} emerging provider and {data.watchlist.length} historical / further-review entries.</p>
       <p className="mt-2">{data.methodology}</p>
       <p className="mt-2">The scope is East Asia; other Asian markets are not covered in this edition. Contact suppliers directly for audit status, site-specific batch capacity, delivery timelines and regulatory requirements.</p>
     </details>

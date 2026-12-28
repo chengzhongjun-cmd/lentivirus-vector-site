@@ -92,7 +92,7 @@ export default function Page() {
       <section className={section}><h2 id="cdmo-selection-scorecard" className={heading}>7. Compare candidates using the CDMO selection scorecard</h2>
         <p>Compare two to five candidates using the same ten criteria as our standalone <Link href="/tools/cdmo-scorecard" className={link}>CDMO Selection Scorecard</Link>. The suggested weights are an editorial starting point, not an industry benchmark. Customize them for the program.</p>
         <ComparisonTable rows={criteria.map(c=>[c.name,String(c.weight)+"% — "+c.evidence])} first="Evaluation criterion" second="Default weight and evidence"/>
-        <p className="text-sm">Rate each criterion from 1 (does not meet) to 5 (exceeds requirements). Leave unverified criteria pending. Numerical ranking is available only after all positive-weight criteria for that candidate are rated. Mandatory qualification gates remain separate from scoring.</p>
+        <p className="text-sm">Rate documented project fit from 1 (does not meet the specific requirement) to 5 (exceeds the specific requirement). Leave unconfirmed criteria pending; do not equate unavailable information with poor performance. The user-entered comparison is calculated only after all positive-weight criteria for that candidate are rated; it is not a public supplier rating. Mandatory qualification gates remain separate from scoring.</p>
         <div className="not-prose"><Scorecard blank /></div>
       </section>
       <section className={section}><h2 id="workflow" className={heading}>8. Follow a structured selection workflow</h2>

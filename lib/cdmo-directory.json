@@ -3,10 +3,10 @@
   "title": "U.S. lentiviral vector CDMO catalog",
   "scope": "U.S. operating footprint, regardless of parent domicile. Locations refer to the evidence reviewed and may include announced activity. One entry per organization, not per plant. Only Site is counted in the main commercial total.",
   "definitions": {
-    "Site": "Named U.S. site linked to commercial LVV work. Includes 15 site or service disclosures and 4 entries supported by team experience, announced scope or transfer evidence. Counted once per organization.",
+    "Site": "Publicly reported U.S. site association with LVV services or experience. Includes 15 site or service disclosures and 4 entries supported by team experience, announced scope or transfer evidence. Counted once per organization.",
     "Network": "LVV service and U.S. presence documented. The specific U.S. production location remains unconfirmed.",
     "Institution": "Academic or nonprofit center with a clinical or manufacturing role. External access varies.",
-    "Research": "Research core with no verified clinical contract offering in this review.",
+    "Research": "Research core; clinical contract services were not established from public sources reviewed.",
     "Historical": "Earlier listing affected by a sale, closure, strategy change or transaction issue."
   },
   "method": "The directory excludes organizations with unresolved evidence of U.S. third-party LVV production from the former review queue. Company disclosures describe reported activities. They do not confirm current production, capacity, regulatory standing or acceptance of new work. No company confirmed its listing directly.",
@@ -404,10 +404,9 @@
         "MA"
       ],
       "aliases": "iVexSol",
-      "evidence": "A local ecosystem profile documents the location. PitchBook lists the company as out of business. Legal status was not independently checked.",
+      "evidence": "A local ecosystem profile documents the location. The earlier listing is retained for historical reference. Current operations and legal entity status require confirmation from primary sources.",
       "sources": [
-        "https://mbi.bio/company/ivexsol/",
-        "https://pitchbook.com/profiles/company/315322-21"
+        "https://mbi.bio/company/ivexsol/"
       ],
       "previous_category": "Historical",
       "support": "Outside site count"
@@ -577,7 +576,7 @@
         "MA"
       ],
       "aliases": "Viral Core",
-      "evidence": "Custom production for investigators. Commercial clinical services were not established.",
+      "evidence": "Custom production for investigators. External clinical contract services were not established in reviewed public sources.",
       "sources": [
         "https://research.childrenshospital.org/resources/cores/viral-core/services"
       ],
@@ -594,7 +593,7 @@
         "WA"
       ],
       "aliases": "Fred Hutch Vector Core",
-      "evidence": "Research group describes vector production for investigators. External clinical manufacturing was not established.",
+      "evidence": "Research group describes vector production for investigators. External clinical manufacturing was not established in reviewed public sources.",
       "sources": [
         "https://research.fredhutch.org/kiem/en/research.html"
       ],
@@ -611,7 +610,7 @@
         "CA"
       ],
       "aliases": "University of California, Davis / Vector Core",
-      "evidence": "The core lists lentivirus work. Clinical contract manufacturing was not established.",
+      "evidence": "The core lists lentivirus work. Clinical contract manufacturing was not established in reviewed public sources.",
       "sources": [
         "https://health.ucdavis.edu/stemcellresearch/cores/vector_core.html"
       ],

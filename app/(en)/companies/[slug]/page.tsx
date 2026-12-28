@@ -1,3 +1,4 @@
+import { publicEvidenceNotice, methodologyPath } from "@/lib/supplier-editorial";
 import { Breadcrumbs } from "@/components/SeoMarkup";
 import { CapabilityDetails } from "@/components/CDMOCapability";
 import { capabilityFor } from "@/lib/cdmo-capabilities";
@@ -35,7 +36,7 @@ export default async function Profile(props: Props) {
       <p>{[p.location,...p.states].filter(Boolean).join(" · ")}</p>
       {p.aliases && p.aliases !== p.organization && <p className="mt-3 text-sm text-slate-300">Related names · {p.aliases}</p>}
     </header>
-    {!indexable(p) && <p className="mb-6 rounded-lg bg-amber-50 p-4 font-semibold">This record is historical or pending review. Current activity is unconfirmed.</p>}
+    {!indexable(p) && <p className="mb-6 rounded-lg bg-amber-50 p-4 font-semibold">This record is historical or pending review. Current activity was not independently confirmed in this review.</p>}
     <section className="grid gap-7 md:grid-cols-[2fr_1fr]">
       <div>
         <h2 className="text-2xl font-bold">Directory evidence</h2>
@@ -44,13 +45,14 @@ export default async function Profile(props: Props) {
         {p.category !== p.previous_category && <p className="mt-4">Editorial change · {labels[p.previous_category]} → {labels[p.category]}</p>}
         <h2 className="mt-6 text-xl font-bold">Manufacturing capabilities and GMP intelligence</h2>
         <CapabilityDetails capability={capabilityFor("us-"+p.id)} reviewed={snapshot}/>
-        <p className="mt-4 text-sm leading-6 text-slate-600">Public disclosures alone cannot confirm current availability or regulatory status.</p>
+        <p className="mt-4 text-sm leading-6 text-slate-600">{publicEvidenceNotice} <a href={methodologyPath} className="underline">Editorial methodology</a>.</p>
       </div>
       <aside className="min-w-0 rounded-xl bg-slate-50 p-5">
         <h2 className="font-bold">Directory sources</h2>
         {p.sources.map((url,i) => <a key={url} href={url} className="mt-3 block break-words text-sm text-teal-800 underline">{i+1}. {new URL(url).hostname} ↗</a>)}
       </aside>
     </section>
+    <div className="my-5"><a className="font-semibold text-teal-800 underline" href={"/collaborate?type=directory&company="+encodeURIComponent(p.organization)}>Suggest a correction or submit supporting evidence</a></div>
     <a className="mt-6 inline-block font-bold text-teal-800" href="/intelligence">Corporate intelligence →</a>
   </main>;
 }

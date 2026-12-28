@@ -286,7 +286,7 @@
       "status": "watchlist",
       "confidence": null,
       "scale": null,
-      "evidence": "Historical LVV CDMO; judicial liquidation ordered January 30, 2025. Flash BioSolutions was a commercial brand of the same entity. No verified active successor GMP service.",
+      "evidence": "Historical LVV CDMO; Public reporting and company records describe a judicial liquidation order dated January 30, 2025. Flash BioSolutions was a commercial brand of the same entity. An active successor GMP LVV service was not established in reviewed public sources.",
       "verification": "Exclude from active provider count unless a successor's operating status is documented.",
       "website": "https://flashbiosolutions.com/",
       "sources": [
@@ -306,7 +306,7 @@
       "status": "watchlist",
       "confidence": null,
       "scale": null,
-      "evidence": "Former viral-vector CDMO; Walloon Parliament confirms bankruptcy in summer 2025; Belgian company records report bankruptcy proceedings opened August 26, 2025. Historical GMP documentation does not establish a currently operating LVV service.",
+      "evidence": "Former viral-vector CDMO; Walloon Parliament records describe bankruptcy in summer 2025; cited Belgian company records list proceedings opened August 26, 2025. Current successor status has not been independently confirmed. Historical GMP documentation does not establish a currently operating LVV service.",
       "verification": "Verify any asset purchaser or successor before consideration.",
       "website": null,
       "sources": [
@@ -365,7 +365,7 @@
       "status": "watchlist",
       "confidence": null,
       "scale": null,
-      "evidence": "Global Charles River LVV services are explicit; Keele is described as a plasmid DNA center. No local GMP LVV production was established.",
+      "evidence": "Global Charles River LVV services are explicit; Keele is described as a plasmid DNA center. Local GMP LVV production was not established in reviewed public sources.",
       "verification": "Confirm additional European LVV sites before counting.",
       "website": "https://www.criver.com/",
       "sources": [
@@ -477,7 +477,7 @@
       "status": "watchlist",
       "confidence": null,
       "scale": null,
-      "evidence": "LVV design/platform technology company; announced GMP manufacturing collaboration with ViroCell. No separate local GMP LVV manufacturing site established.",
+      "evidence": "LVV design/platform technology company; announced GMP manufacturing collaboration with ViroCell. A separate local GMP LVV manufacturing site was not established in reviewed public sources.",
       "verification": "Partner capacity is counted under ViroCell; do not double-count.",
       "website": "https://lentitek.com/",
       "sources": [

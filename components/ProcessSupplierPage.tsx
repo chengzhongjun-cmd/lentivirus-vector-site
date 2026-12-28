@@ -24,7 +24,7 @@ export default function ProcessSupplierPage({ direction }: { direction: "upstrea
       <p className="mt-2"><strong>LVV-specific</strong> denotes supplier-reported LVV application; <strong>General bioprocess</strong> denotes a relevant product without explicit LVV-specific evidence in the cited source; <strong>Research / adjacent</strong> denotes development or adjacent offerings without established clinical manufacturing suitability.</p>
       <p className="mt-2">Public quality designations are supplier-reported, not independent qualification. Confirm exact SKU, manufacturing site, quality documentation, intended application and qualification requirements directly with the supplier. Equipment is not inherently GMP-certified. Listings are non-exhaustive and do not imply interchangeable products or endorsed performance.</p>
     </details>
-    <ProcessSupplierDirectory records={records} direction={direction}/>
+    <ProcessSupplierDirectory records={records} direction={direction} reviewed={data.as_of}/>
     <aside className="mt-8 rounded-xl border border-teal-200 bg-teal-50 p-5 sm:p-6">
       <h2 className="text-xl font-bold text-teal-950">Suggest a supplier or correction</h2>
       <p className="mt-2 text-slate-700">Share public product documentation or supplier evidence for review.</p>

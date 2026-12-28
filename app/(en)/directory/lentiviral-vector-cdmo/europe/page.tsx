@@ -9,7 +9,7 @@ import EuropeDirectory from "./EuropeDirectory";
 const path = "/directory/lentiviral-vector-cdmo/europe";
 export const metadata: Metadata = {
   title: "Europe & UK Lentiviral Vector CDMO Directory | GMP LVV Manufacturing",
-  description: "Compare European and UK lentiviral vector CDMOs, GMP manufacturing sites, reported scale, public evidence, institutional facilities and screening watchlist. Search, filter and export CSV.",
+  description: "Compare European and UK lentiviral vector CDMOs, GMP manufacturing sites, reported scale, public evidence, institutional facilities and records requiring further review. Search, filter and export CSV.",
   alternates: { canonical: path },
 };
 
@@ -18,7 +18,7 @@ export default function Page() {
     { status: "listed", label: "Documented providers" },
     { status: "emerging", label: "Emerging providers" },
     { status: "institutional", label: "Institutional / nonprofit" },
-    { status: "watchlist", label: "Watchlist / excluded" },
+    { status: "watchlist", label: "Historical / further review" },
   ];
   const core = data.records.filter(r => ["listed", "emerging"].includes(r.status));
   const countries = data.scope.filter(c => core.some(r => r.countries.includes(c)));
@@ -35,7 +35,7 @@ export default function Page() {
         <p className="mt-1 text-3xl font-bold text-teal-900">{data.records.filter(r=>r.status===g.status).length}</p>
       </div>)}
     </div>
-    <p className="text-sm leading-6 text-slate-700"><strong>Commercial footprint:</strong> {countries.map(c => c + " (" + core.filter(r=>r.countries.includes(c)).length + ")").join(" · ")}. OXB operates in both the UK and France and is counted only once in the total.</p>
+    <p className="text-sm leading-6 text-slate-700"><strong>Publicly documented regional footprint:</strong> {countries.map(c => c + " (" + core.filter(r=>r.countries.includes(c)).length + ")").join(" · ")}. OXB operates in both the UK and France and is counted only once in the total.</p>
     <details className="my-6 max-w-4xl rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-6">
       <summary className="cursor-pointer font-semibold text-teal-900">How we reviewed {data.records.length} organizations</summary>
       <p className="mt-3">{data.methodology}</p>
