@@ -51,7 +51,7 @@ export default function Directory() {
   const [capFilters,setCapFilters]=useState(emptyCapabilityFilters);
   const matches = rows.filter(r => matchesCapability(capabilityFor("us-"+r.id),capFilters) &&
     (!state || r.states.includes(state)) && (!support || r.support===support) &&
-    [r.organization,r.aliases,r.location,...r.states,r.evidence,r.support].join(" ").toLowerCase().includes(query.trim().toLowerCase())
+    [r.organization,r.aliases,r.location,...r.states,r.evidence,r.support,...capabilityValues(capabilityFor("us-"+r.id))].join(" ").toLowerCase().includes(query.trim().toLowerCase())
   );
   const visible = matches.filter(r => group === "All" || r.category === group);
   return <section aria-label="Directory results" className={selected.length?"pb-36":""}>
