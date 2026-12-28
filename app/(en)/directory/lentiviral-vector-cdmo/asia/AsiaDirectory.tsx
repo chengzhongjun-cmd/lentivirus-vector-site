@@ -1,6 +1,6 @@
 "use client";
 
-import { csvCell, publicValue, regionalStatusLabels, methodologyPath } from "@/lib/editorial";
+import { csvCell, publicValue, regionalStatusLabels, methodologyPath } from "@/lib/supplier-editorial";
 
 import { useState } from "react";
 import { capabilityFor, capabilityHeaders, capabilityValues, emptyCapabilityFilters, matchesCapability } from "@/lib/cdmo-capabilities";

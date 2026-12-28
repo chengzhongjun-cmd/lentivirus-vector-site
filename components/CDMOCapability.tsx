@@ -1,4 +1,4 @@
-import { stageLabel, trackRecordLabel, methodologyPath } from "@/lib/editorial";
+import { stageLabel, trackRecordLabel, methodologyPath } from "@/lib/supplier-editorial";
 import type { Capability, CapabilityFilters } from "@/lib/cdmo-capabilities";
 import { unknown } from "@/lib/cdmo-capabilities";
 

@@ -1,4 +1,4 @@
-import { csvCell } from "./editorial";
+import { csvCell } from "./supplier-editorial";
 export const criteria = [
   { name: "LVV platform experience", weight: 15, evidence: "Relevant vector platforms, project history and manufacturing stage." },
   { name: "cGMP and regulatory track record", weight: 15, evidence: "GMP scope, regulatory inspection history and relevant submissions." },

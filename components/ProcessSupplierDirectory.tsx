@@ -1,6 +1,6 @@
 "use client";
 
-import { csvCell, publicEvidenceBasis, methodologyPath } from "@/lib/editorial";
+import { csvCell, publicEvidenceBasis, methodologyPath } from "@/lib/supplier-editorial";
 
 import { useMemo, useState } from "react";
 

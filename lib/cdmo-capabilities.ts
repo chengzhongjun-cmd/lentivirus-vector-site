@@ -1,4 +1,4 @@
-import { publicUnknown, publicEvidenceBasis, stageLabel, trackRecordLabel } from "./editorial";
+import { publicUnknown, publicEvidenceBasis, stageLabel, trackRecordLabel } from "./supplier-editorial";
 /** Curated, public-source capabilities. No inference from generic viral-vector equipment.
  *  "Offered" and "clinical/commercial service" do not establish a released batch or site availability.
  */

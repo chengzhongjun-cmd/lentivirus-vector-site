@@ -1,4 +1,4 @@
-import { usCategoryLabels } from "./editorial";
+import { usCategoryLabels } from "./supplier-editorial";
 import directory from "./cdmo-directory.json";
 import events from "./corporate-events.json";
 

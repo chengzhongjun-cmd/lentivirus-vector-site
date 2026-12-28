@@ -1,4 +1,4 @@
-import { publicEvidenceNotice, methodologyPath } from "@/lib/editorial";
+import { publicEvidenceNotice, methodologyPath } from "@/lib/supplier-editorial";
 import { Breadcrumbs } from "@/components/SeoMarkup";
 import { CapabilityDetails } from "@/components/CDMOCapability";
 import { capabilityFor } from "@/lib/cdmo-capabilities";

@@ -1,4 +1,4 @@
-import { usCategoryLabels, regionalStatusLabels } from "@/lib/editorial";
+import { usCategoryLabels, regionalStatusLabels } from "@/lib/supplier-editorial";
 import us from "@/lib/cdmo-directory.json";
 import asia from "@/lib/cdmo-directory-asia.json";
 import europe from "@/lib/cdmo-directory-europe.json";

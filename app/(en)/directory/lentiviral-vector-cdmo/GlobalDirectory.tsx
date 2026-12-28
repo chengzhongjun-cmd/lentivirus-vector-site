@@ -1,6 +1,6 @@
 "use client";
 
-import { csvCell, publicValue, methodologyPath } from "@/lib/editorial";
+import { csvCell, publicValue, methodologyPath } from "@/lib/supplier-editorial";
 
 import { useState } from "react";
 import { rows, type Row } from "@/lib/global-cdmo";

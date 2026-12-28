@@ -1,6 +1,6 @@
 "use client";
 
-import { csvCell, publicValue, publicEvidenceBasis, regionalStatusLabels, methodologyPath } from "@/lib/editorial";
+import { csvCell, publicValue, publicEvidenceBasis, regionalStatusLabels, methodologyPath } from "@/lib/supplier-editorial";
 
 import { useState } from "react";
 import data from "@/lib/plasmid-supplier-directory.json";

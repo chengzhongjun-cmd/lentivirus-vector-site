@@ -1,6 +1,6 @@
 "use client";
 
-import { csvCell, usCategoryLabels, methodologyPath } from "@/lib/editorial";
+import { csvCell, usCategoryLabels, methodologyPath } from "@/lib/supplier-editorial";
 
 import { useState } from "react";
 import data from "@/lib/cdmo-directory.json";
