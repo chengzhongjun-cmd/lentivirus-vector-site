@@ -39,9 +39,24 @@ export default function Page() {
           privacy policy
         </a>
         . Advertising personalization and Google signals are disabled in our tag
-        configuration. You may decline analytics or change your choice at any
-        time using Analytics preferences in the footer. Withdrawal stops future
-        site analytics collection; it does not automatically delete previously
+        configuration.
+      </p>
+      <p>
+        With your permission, we also use Vercel Web Analytics to measure
+        visitors, page views, traffic sources and approximate location and device
+        information. Vercel describes this service as cookieless and storing
+        anonymized analytics data. We remove query strings and fragments from
+        page-view URLs and do not send form contents or conversion events to
+        Vercel Web Analytics. See Vercel&apos;s{" "}
+        <a className="underline" href="https://vercel.com/docs/analytics/privacy-policy">
+          analytics privacy information
+        </a>
+        .
+      </p>
+      <p>
+        You may decline analytics or change your choice at any time using
+        Analytics preferences in the footer. Withdrawal stops future site
+        analytics collection; it does not automatically delete previously
         collected data.
       </p>
       <p>

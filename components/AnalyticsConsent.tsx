@@ -1,10 +1,12 @@
 "use client";
 
 import Script from "next/script";
+import { Analytics, type BeforeSendEvent } from "@vercel/analytics/next";
 import { useState, useSyncExternalStore } from "react";
 
 const GA_ID = "G-MZMSDEFC7E";
-const KEY = "lvv-analytics-consent-v1";
+const KEY = "lvv-analytics-consent-v2";
+const LEGACY_KEY = "lvv-analytics-consent-v1";
 const CHANGE = "lvv-analytics-consent-change";
 type Choice = "granted" | "denied";
 let fallback: Choice | null = null;
@@ -12,7 +14,9 @@ let fallback: Choice | null = null;
 function readChoice(): Choice | null {
   try {
     const stored = localStorage.getItem(KEY);
-    return stored === "granted" || stored === "denied" ? stored : null;
+    if (stored === "granted" || stored === "denied") return stored;
+    // Preserve prior refusals; request fresh permission for the additional provider.
+    return localStorage.getItem(LEGACY_KEY) === "denied" ? "denied" : null;
   } catch {
     return fallback;
   }
@@ -25,7 +29,7 @@ function subscribe(callback: () => void) {
     if (readChoice() !== "granted") {
       Object.assign(window, { ["ga-disable-" + GA_ID]: true });
       clearAnalyticsCookies();
-      if (document.getElementById("lvv-ga-config")) window.location.reload();
+      if (document.getElementById("lvv-ga-config") || window.vai) window.location.reload();
     }
     callback();
   };
@@ -34,6 +38,19 @@ function subscribe(callback: () => void) {
     window.removeEventListener(CHANGE, callback);
     window.removeEventListener("storage", syncStorage);
   };
+}
+
+// Check current consent at send time, including withdrawal in another tab.
+function filterVercelAnalytics(event: BeforeSendEvent): BeforeSendEvent | null {
+  if (readChoice() !== "granted" || event.type !== "pageview") return null;
+  try {
+    const url = new URL(event.url, window.location.origin);
+    url.search = "";
+    url.hash = "";
+    return { ...event, url: url.toString() };
+  } catch {
+    return null;
+  }
 }
 
 function serverChoice() { return null; }
@@ -78,6 +95,7 @@ export default function AnalyticsConsent({ zh }: { zh: boolean }) {
 
   return <>
     {choice === "granted" && <>
+      <Analytics beforeSend={filterVercelAnalytics} />
       <Script id="lvv-ga-config" strategy="afterInteractive">
         {`window['ga-disable-${GA_ID}'] = false;
           window.dataLayer = window.dataLayer || [];
@@ -94,7 +112,7 @@ export default function AnalyticsConsent({ zh }: { zh: boolean }) {
     {showPanel && <section aria-label={zh ? "网站分析偏好" : "Website analytics preferences"} className="fixed inset-x-3 bottom-3 z-[60] mx-auto max-w-2xl rounded-xl border border-slate-200 bg-white p-4 text-slate-900 shadow-lg sm:p-5">
       <p className="font-semibold">{zh ? "帮助我们改进网站" : "Help us improve the website"}</p>
       <p className="mt-1 text-sm leading-relaxed text-slate-600">
-        {zh ? "您可以选择允许 Google Analytics 统计访问量和文章阅读情况，也可以拒绝。网站功能不受影响。我们不启用个性化广告。" : "Optional Google Analytics helps us measure visits and article engagement. You can decline without affecting site access. Personalized advertising is disabled."}
+        {zh ? "您可以选择允许 Google Analytics 和无 Cookie 的 Vercel Web Analytics 统计访问量和文章阅读情况，也可以拒绝。网站功能不受影响。我们不启用个性化广告。" : "Optional Google Analytics and cookieless Vercel Web Analytics help us measure visits and article engagement. You can decline without affecting site access. Personalized advertising is disabled."}
         {" "}<a href="/privacy" className="underline">{zh ? "隐私说明（英文）" : "Privacy notice"}</a>
       </p>
       <div className="mt-3 flex flex-wrap gap-2">
