@@ -17,7 +17,8 @@
     "durability": "One patient remained in remission without further lymphoma treatment at cutoff (16.5 months of follow-up, last assessment at month 12). One relapsed at month 6 and died of progressive disease at month 9. The third relapsed at month 3 and achieved a second remission after other therapies. That second remission is excluded from the JY231 outcome.",
     "safety": "All three had grade 1 CRS and grade 3 or higher hematologic events. One had transient grade 4 hypokalemia. No ICANS or dose-limiting toxicity was reported in this small cohort.",
     "history": "",
-    "otherSource": ""
+    "otherSource": "",
+    "category": "Oncology"
   },
   {
     "program": "IASO208",
@@ -37,7 +38,8 @@
     "durability": "Median follow-up 4.5 months. Longest CR exceeded 8 months.",
     "safety": "CRS 8/11, all grade 1–2. No ICANS, dose-limiting toxicity or treatment-related deaths reported.",
     "history": "",
-    "otherSource": "https://www.apexonco.com/ash-2026-vivo-car-t-takes-lymphoma?page=1"
+    "otherSource": "https://www.apexonco.com/ash-2026-vivo-car-t-takes-lymphoma?page=1",
+    "category": "Oncology"
   },
   {
     "program": "LB2501",
@@ -57,7 +59,8 @@
     "durability": "Median follow-up 5.7 months. Median PFS and response duration not reached. At DL2, 9/9 achieved CR and 5/6 evaluable at six months remained in CR.",
     "safety": "CRS 18/23. Two related serious events occurred, one grade 4 CRS and one grade 2 IEC-HS. Both resolved. No ICANS reported.",
     "history": "June 28 cutoff · ASH abstract reported 11/19 responses, all complete, and only grade 1–2 CRS. These patients overlap the expanded series.",
-    "otherSource": "https://onlineprogram.hematology.org/paper-details.aspx?pid=691701"
+    "otherSource": "https://onlineprogram.hematology.org/paper-details.aspx?pid=691701",
+    "category": "Oncology"
   },
   {
     "program": "UB-VV400",
@@ -77,7 +80,8 @@
     "durability": "DL3 with rapamycin only · 5/6 responded and four CRs were confirmed at six months. One later progression on day 211.",
     "safety": "Grade 1 CRS in 3/12. No ICANS. One grade 4 infusion reaction was dose limiting.",
     "history": "Earlier ASH abstract · 11 treated, 9 evaluable, 4 responses including 2 CRs. Serious events included a grade 4 platelet count decrease and an infusion reaction.",
-    "otherSource": "https://onlineprogram.hematology.org/paper-details.aspx?pid=692104"
+    "otherSource": "https://onlineprogram.hematology.org/paper-details.aspx?pid=692104",
+    "category": "Oncology"
   },
   {
     "program": "SNC116",
@@ -97,7 +101,8 @@
     "durability": "Median follow-up 5.2 months. Median PFS and response duration not reached.",
     "safety": "Grade 1 CRS in 2/6. No ICANS or related serious adverse events reported.",
     "history": "",
-    "otherSource": ""
+    "otherSource": "",
+    "category": "Oncology"
   },
   {
     "program": "CT1182",
@@ -117,7 +122,8 @@
     "durability": "Median follow-up about 3.2 months. All five responses ongoing at cutoff.",
     "safety": "Only grade 1 CRS reported. No ICANS. Grade 3 leukopenia in one patient, with uncertain attribution.",
     "history": "",
-    "otherSource": ""
+    "otherSource": "",
+    "category": "Oncology"
   },
   {
     "program": "QI-019A",
@@ -137,7 +143,8 @@
     "durability": "Updated follow-up unverified. August abstract reported 2 months median follow-up.",
     "safety": "August abstract only · grade 1 CRS in 7/9, no ICANS. Grade 3–4 cytopenias occurred.",
     "history": "August abstract · 7 of 8 evaluable patients had a response including one minimal response. This definition differs from ORR. All evaluable patients followed for at least a month were marrow MRD negative.",
-    "otherSource": "https://onlineprogram.hematology.org/paper-details.aspx?pid=685038"
+    "otherSource": "https://onlineprogram.hematology.org/paper-details.aspx?pid=685038",
+    "category": "Oncology"
   },
   {
     "program": "TPST-4903",
@@ -157,7 +164,8 @@
     "durability": "Median follow-up 97 days. Median PFS and response duration not reached. DL3 only · 1 CR and 2 very good partial responses. All three cleared marrow MRD.",
     "safety": "CRS 7/13, all grade 1–2. No ICANS or dose-limiting events reported.",
     "history": "",
-    "otherSource": ""
+    "otherSource": "",
+    "category": "Oncology"
   },
   {
     "program": "KLN-1010",
@@ -177,7 +185,8 @@
     "durability": "Marrow MRD negative in 14/14 evaluable at 10⁻⁵. Among six followed for at least four months, 67% attained sCR.",
     "safety": "No grade 3 or higher CRS. Two ICANS cases, including one grade 3. One severe infusion reaction reported.",
     "history": "",
-    "otherSource": ""
+    "otherSource": "",
+    "category": "Oncology"
   },
   {
     "program": "ESO-T01",
@@ -197,7 +206,8 @@
     "durability": "Median PFS 4 months. One sCR lasted 15 months. Three patients progressed and subsequently died during follow-up.",
     "safety": "All four had grade 1–3 CRS and grade 3 or worse hematotoxicity. One grade 1 ICANS.",
     "history": "Extension of the original four-patient series followed for up to three months. The five-patient study has a different registration.",
-    "otherSource": ""
+    "otherSource": "",
+    "category": "Oncology"
   },
   {
     "program": "ESO-T01",
@@ -217,6 +227,112 @@
     "durability": "Median follow-up 6 months. Four evaluable responders were MRD negative by day 60 at 10⁻⁵. Enrollment stopped early in 2025.",
     "safety": "CRS 4/5, including three grade 3 cases. All five had grade ≥3 adverse events. One patient with grade 1 neurotoxicity died from spinal cord compression related to extramedullary disease.",
     "history": "",
-    "otherSource": ""
+    "otherSource": "",
+    "category": "Oncology"
+  },
+  {
+    "program": "TPST-4903",
+    "sponsor": "Tempest Therapeutics",
+    "target": "BCMA/GPRC5D",
+    "disease": "Multiple myeloma",
+    "trial": "NCT07586709",
+    "phase": "Phase 1 · CD3-enhanced version",
+    "platform": "Lentiviral vector",
+    "date": "2026-12-16",
+    "cutoff": "Unverified",
+    "evidence": "Sponsor release",
+    "source": "https://www.globenewswire.com/news-release/2026/12/16/3422515/0/en/tempest-therapeutics-reports-new-positive-clinical-data-for-two-phase-1-dual-targeting-in-vivo-car-t-programs-tpst-4903-in-multiple-myeloma-and-tpst-1617-in-b-cell-malignancies.html",
+    "n": 7,
+    "dose": "Not disclosed in this report",
+    "response": "ORR 6/6 evaluable · 7 treated",
+    "durability": "Median time to response 30 days (20–45). Four of seven had extramedullary disease. Response duration, PFS and OS not reached; follow-up ongoing.",
+    "safety": "Sponsor reported grade 1 CRS in available safety assessments for the two updated datasets and no ICANS; program-specific event denominators were not disclosed.",
+    "history": "The December 1 disclosure is listed separately. The December 16 cohort uses a CD3-enhanced version; do not pool reports or infer comparative superiority.",
+    "otherSource": "https://ir.tempesttx.com/node/11706/pdf",
+    "category": "Oncology"
+  },
+  {
+    "program": "TPST-1617",
+    "sponsor": "Tempest Therapeutics",
+    "target": "CD19/CD20",
+    "disease": "B-cell malignancies",
+    "trial": "NCT07775508",
+    "phase": "Phase 1 · RESTORE-1",
+    "platform": "Lentiviral vector",
+    "date": "2026-12-16",
+    "cutoff": "Unverified",
+    "evidence": "Sponsor release",
+    "source": "https://www.globenewswire.com/news-release/2026/12/16/3422515/0/en/tempest-therapeutics-reports-new-positive-clinical-data-for-two-phase-1-dual-targeting-in-vivo-car-t-programs-tpst-4903-in-multiple-myeloma-and-tpst-1617-in-b-cell-malignancies.html",
+    "n": 3,
+    "dose": "Not disclosed in this report",
+    "response": "CR in 1/1 evaluable (B-ALL) · 3 treated",
+    "durability": "One B-ALL patient achieved CR at day 31. Two patients with DLBCL had not reached response evaluation. CAR-T cells remained detectable at day 30 in blood and marrow; follow-up ongoing.",
+    "safety": "Sponsor reported grade 1 CRS in available safety assessments for the two updated datasets and no ICANS; program-specific event denominators were not disclosed.",
+    "history": "",
+    "otherSource": "",
+    "category": "Oncology"
+  },
+  {
+    "program": "UB-VV410",
+    "sponsor": "Umoja Biopharma",
+    "target": "CD22",
+    "disease": "Systemic lupus erythematosus / lupus nephritis",
+    "trial": "NCT07109986",
+    "phase": "Phase 1 · dose level 1",
+    "platform": "VivoVec · lentiviral vector",
+    "date": "2026-12-13",
+    "cutoff": "Unverified",
+    "evidence": "ASH abstract",
+    "source": "https://onlineprogram.hematology.org/paper-details.aspx?pid=694138",
+    "n": 3,
+    "dose": "DL1; numeric dose not disclosed",
+    "response": "CAR-T expansion and sustained B-cell depletion in 3/3; proteinuria improved",
+    "durability": "All three had lupus nephritis. Proteinuria improvement reported through day 180; additional lupus therapies were used in one patient, limiting causal attribution.",
+    "safety": "One patient experienced a lupus flare with grade 4 acute cardiac insufficiency and grade 3 peritonitis (both DLTs), with worsening renal function. Events resolved following additional lupus therapy and CAR-T expansion. Protocol was amended to shorten immunosuppressant washout.",
+    "history": "",
+    "otherSource": "",
+    "category": "Autoimmune"
+  },
+  {
+    "program": "IASO206",
+    "sponsor": "IASO Bio",
+    "target": "BCMA",
+    "disease": "Multiple myeloma",
+    "trial": "Unverified",
+    "phase": "Phase 1 · investigator-initiated trial",
+    "platform": "Lentiviral vector (InTelliCAR platform)",
+    "date": "2026-09-26",
+    "cutoff": "2026-09-26",
+    "evidence": "Sponsor release",
+    "source": "https://en.iasobio.com/info.php?id=324",
+    "n": 10,
+    "dose": "1, 3 or 9 × 10⁸ TU",
+    "response": "ORR 9/10 · sCR 3/10 · MRD negative 9/10",
+    "durability": "Vector copy signal detectable up to six months; this is not evidence of six-month response duration. Longer clinical follow-up needed.",
+    "safety": "Grade 1–2 CRS 8/10. Two grade ≥3 viral infections resolved. No DLT, ICANS or treatment-related death reported.",
+    "history": "",
+    "otherSource": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13834235/",
+    "category": "Oncology"
+  },
+  {
+    "program": "JY231",
+    "sponsor": "Shenzhen Genocury / Wuhan No. 1 Hospital",
+    "target": "CD19",
+    "disease": "Refractory systemic sclerosis",
+    "trial": "Unverified",
+    "phase": "Exploratory human study · ACR abstract 0223",
+    "platform": "Lentiviral vector",
+    "date": "2026-11-08",
+    "cutoff": "Unverified",
+    "evidence": "ACR abstract",
+    "source": "https://acrabstracts.org/abstract/preliminary-safety-and-efficacy-of-a-cd19-targeted-in-vivo-car-t-cell-therapy-in-patients-with-refractory-systemic-sclerosis/",
+    "n": 3,
+    "dose": "Not disclosed in this report",
+    "response": "Clinical improvement in 3/3; mean mRSS decrease 7.7 points at month 6",
+    "durability": "All three followed for at least six months. Mean percent-predicted FVC improvement 9.1% as reported; radiographic pulmonary fibrosis improved in all three. B-cell reconstitution observed at month two. No controlled comparator.",
+    "safety": "Late CRS in all three (two grade 1, one grade 2). Grade 3 lymphocytopenia in one and transaminase elevation in two. No ICANS or grade ≥4 adverse events reported.",
+    "history": "",
+    "otherSource": "",
+    "category": "Autoimmune"
   }
 ]

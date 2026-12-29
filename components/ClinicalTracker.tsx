@@ -15,17 +15,18 @@ function download(data: Study[]) {
   link.href = URL.createObjectURL(
     new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" }),
   );
-  link.download = "in-vivo-car-t-reports-2026-12-22.csv";
+  link.download = "in-vivo-car-t-reports-2026-12-29.csv";
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 }
-const options = ["target", "disease", "evidence"] as const;
+const options = ["category", "target", "disease", "evidence"] as const;
 const control =
   "block mt-1 w-full rounded-lg border border-slate-300 bg-white p-2.5 font-normal text-slate-900";
 const max = Math.max(...rows.map((r) => r.n));
 export default function Tracker() {
   const [query, setQuery] = useState("");
   const [filters, setFilters] = useState({
+    category: "",
     target: "",
     disease: "",
     evidence: "",
@@ -54,7 +55,7 @@ export default function Tracker() {
       className="mt-8 text-sm text-slate-800"
     >
       <div className="rounded-2xl bg-slate-100 p-5">
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5 font-semibold">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6 font-semibold">
           <label>
             Search
             <input
@@ -67,7 +68,9 @@ export default function Tracker() {
           </label>
           {options.map((k) => (
             <label key={k}>
-              {k === "target"
+              {k === "category"
+                ? "Therapeutic area"
+                : k === "target"
                 ? "Target combination"
                 : k === "disease"
                   ? "Indication"
@@ -110,7 +113,7 @@ export default function Tracker() {
             className="underline"
             onClick={() => {
               setQuery("");
-              setFilters({ target: "", disease: "", evidence: "" });
+              setFilters({ category: "", target: "", disease: "", evidence: "" });
               setSort("Newest");
             }}
           >
@@ -129,10 +132,10 @@ export default function Tracker() {
       <p className="my-5 leading-6">
         Bars show reported cohort size on a fixed 0–{max} scale. Response
         denominators may be smaller. Differences in eligibility, dose units,
-        response criteria and follow-up prevent head-to-head comparisons.
+        response criteria and follow-up prevent head-to-head comparisons. Autoimmune endpoints are not oncology response rates. Reports may contain overlapping cohorts; do not sum patient counts.
       </p>
       <div className="hidden lg:grid grid-cols-[1.3fr_1.1fr_.8fr_1.6fr_1fr] gap-4 px-5 py-3 text-xs uppercase tracking-wide text-slate-600 font-semibold">
-        {["Program", "Target", "Cohort", "Response", "Disclosure"].map((h) => (
+        {["Program", "Target", "Cohort", "Reported outcomes", "Disclosure"].map((h) => (
           <span key={h}>{h}</span>
         ))}
       </div>
@@ -141,7 +144,7 @@ export default function Tracker() {
       )}
       {data.map((r) => (
         <details
-          key={r.trial + r.program}
+          key={[r.program, r.trial, r.date, r.disease].join("|")}
           className="group mb-3 rounded-xl border border-slate-200 open:border-teal-700"
         >
           <summary className="grid cursor-pointer list-none grid-cols-2 items-center gap-4 p-5 lg:grid-cols-[1.3fr_1.1fr_.8fr_1.6fr_1fr] hover:bg-slate-50">
@@ -154,6 +157,7 @@ export default function Tracker() {
             <span>
               <strong className="block">{r.target}</strong>
               {r.disease}
+              <span className="block text-xs text-slate-500">{r.category}</span>
             </span>
             <span className="font-semibold">
               n = {r.n}
@@ -205,7 +209,7 @@ export default function Tracker() {
               </a>
               {r.otherSource && (
                 <a href={r.otherSource} target="_blank" rel="noreferrer">
-                  {r.history ? "Earlier abstract" : "Platform coverage"} ↗
+                  Additional source ↗
                 </a>
               )}
               {r.trial.split("; ").filter(id => /^NCT\d{8}$/.test(id)).map(id => (

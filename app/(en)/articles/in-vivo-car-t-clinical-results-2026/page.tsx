@@ -37,11 +37,26 @@ export default function ArticlePage() {
     <p className="mt-8 text-sm font-semibold uppercase tracking-wider text-teal-700">Clinical landscape · CMC insights</p>
     <h1 className="mt-4 text-4xl md:text-6xl font-bold tracking-tight text-slate-950">In Vivo CAR-T Clinical Update 2026: CD19/CD20 and BCMA Results</h1>
     
-    <ArticleIntro slug="in-vivo-car-t-clinical-results-2026" sections={[{"id": "section-1", "title": "Clinical landscape"}, {"id": "section-2", "title": "CD19/CD20: Legend Biotech and CARsgen"}, {"id": "section-3", "title": "BCMA: Kelonia and EsoBiotec"}, {"id": "section-4", "title": "Can vector doses be compared across platforms?"}, {"id": "section-5", "title": "Implications for lentiviral vector CMC"}, {"id": "section-6", "title": "Conclusion"}, {"id": "section-7", "title": "References"}]} />
+    <ArticleIntro slug="in-vivo-car-t-clinical-results-2026" sections={[{"id": "december-update", "title": "December 29 update"}, {"id": "section-1", "title": "Historical clinical landscape"}, {"id": "section-2", "title": "CD19/CD20: Legend Biotech and CARsgen"}, {"id": "section-3", "title": "BCMA: Kelonia and EsoBiotec"}, {"id": "section-4", "title": "Can vector doses be compared across platforms?"}, {"id": "section-5", "title": "Implications for lentiviral vector CMC"}, {"id": "section-6", "title": "Conclusion"}, {"id": "section-7", "title": "References"}]} />
 <article className="space-y-6 text-lg leading-8 text-slate-800">
       <p className="text-xl text-slate-600">From clinical proof of concept to therapeutic optimization: what early clinical data reveal about targeted lentiviral vector dose, functional potency and durable response.</p>
       <p>In vivo CAR-T uses targeted gene delivery to generate therapeutic cells inside patients, potentially avoiding individualized cell manufacturing and conventional lymphodepletion. Four early programs offer encouraging signals across lymphoma and multiple myeloma, but dose optimization and long-term disease control remain unresolved.</p>
-      <h2 id="section-1" className={heading}>Clinical landscape</h2>
+      <section id="december-update" className="rounded-2xl border border-teal-200 bg-teal-50 p-6">
+        <h2 className="text-2xl font-bold text-teal-900">December 29, 2026 evidence update</h2>
+        <p className="mt-3">The expanded clinical landscape includes additional lymphoma and myeloma programs and early autoimmune studies. These are preliminary observations, not comparative efficacy evidence.</p>
+        <ul className="mt-3 list-disc space-y-2 pl-6 text-base">
+          <li><strong>Legend LB2501:</strong> expanded September 8 cutoff, 15/23 responses and 13/23 CRs; one grade 4 CRS and one grade 2 IEC-HS resolved. Median follow-up 5.7 months.</li>
+          <li><strong>Tempest TPST-4903:</strong> December 16 CD3-enhanced cohort, 6/6 evaluable responses (7 treated). The earlier December 1 disclosure is retained separately.</li>
+          <li><strong>Tempest TPST-1617:</strong> one B-ALL patient achieved CR among one evaluable patient; three treated overall.</li>
+          <li><strong>IASO206:</strong> 9/10 responses, 3/10 sCRs and 9/10 MRD-negative patients at the September IMS disclosure.</li>
+          <li><strong>Umoja UB-VV410:</strong> three patients with lupus nephritis showed B-cell depletion and improved proteinuria; serious dose-limiting events occurred in one patient.</li>
+          <li><strong>JY231:</strong> three systemic sclerosis patients showed clinical improvements at six months; late grade 1–2 CRS occurred in all three. Separately, the December lymphoma publication reported initial complete metabolic responses in three patients, two of whom subsequently relapsed.</li>
+        </ul>
+        <p className="mt-3 text-base">The results reinforce the importance of follow-up, consistent response denominators, and clinically relevant safety evidence. Autoimmune disease measures cannot be compared with cancer ORR. Vector dose units remain assay-dependent.</p>
+        <Link href="/tracker" className="mt-4 inline-block font-semibold text-teal-900 underline">View the updated in vivo CAR-T clinical tracker, full safety details and original disclosures →</Link>
+      </section>
+      <h2 id="section-1" className={heading}>Historical clinical landscape</h2>
+      <p className="text-sm text-slate-600">The following tables and figures retain the original November 25 analysis and earlier data cutoffs; they are not the latest results. See the December update and tracker above.</p>
       <DataTable headers={["Program","Target","Patients","ORR","CR / sCR"]} rows={cohorts}/>
       <p className="text-sm text-slate-600">Selected early-stage cohorts; response criteria, disease, follow-up and patient populations differ. ORR = overall response rate; CR = complete response; sCR = stringent complete response.</p>
       <figure className="rounded-2xl border bg-slate-50 p-5">
@@ -51,7 +66,7 @@ export default function ArticlePage() {
       </figure>
       <h2 id="section-2" className={heading}>CD19/CD20: Legend Biotech and CARsgen</h2>
       <h3 className="text-2xl font-semibold">Legend LB2501</h3>
-      <p>The ASH 2026 abstract describes 19 treated lymphoma patients at the June 28 cutoff, with median follow-up of 4.8 months. Eleven achieved CR. CRS occurred in 15 patients (grades 1–2), infusion reactions in 16 (grades 1–2), and one patient experienced grade 2 IEC-HS. No ICANS was reported. Hematologic adverse events included grade 3–4 events.</p>
+      <p>The earlier ASH 2026 abstract describes 19 treated lymphoma patients at the June 28 cutoff, with median follow-up of 4.8 months. Eleven achieved CR. CRS occurred in 15 patients (grades 1–2), infusion reactions in 16 (grades 1–2), and one patient experienced grade 2 IEC-HS. No ICANS was reported. Hematologic adverse events included grade 3–4 events.</p>
       <DataTable headers={["Dose level","Patients","ORR / CR","Median peak copies/µg gDNA"]} rows={[["DL1","6","0%","1,068"],["DL2","8","100%","96,565"],["DL3","5","60%","23,802"]]}/>
       <p>The middle cohort had the highest median transgene signal and response rate. CAR-T cells remained detectable for up to 179 days in one patient. These data support exploration of an optimal biological dose, not a conclusion that dose escalation is detrimental.</p>
       <h3 className="text-2xl font-semibold">CARsgen CT1182</h3>
