@@ -1,3 +1,4 @@
+import { MemberDownload } from "@/components/MemberActions";
 import styles from "./report.module.css";
 import { ArticleEnd } from "@/components/ArticleExtras";
 import { findArticle } from "@/lib/editorial";
@@ -68,6 +69,7 @@ export default function Comparison() {
         <tbody>{[2000,4000,6000,8000,10000].map(n=><tr key={n}><th scope="row">{n.toLocaleString("en-US")}</th><td>${(n*0.0004).toFixed(1)}B</td><td>${(n*0.0005).toFixed(1)}B</td></tr>)}</tbody>
       </table>
       </div>
+      <div className="my-4 rounded-lg border border-teal-200 bg-teal-50 p-4"><p className="font-semibold">2027–2030 anito-cel and cilta-cel sales forecast workbook</p><p className="text-sm">Editable scenario model for educational research. Assumptions are not company guidance or investment advice.</p><MemberDownload dataset="sales-model" label="Download Excel model · Free account"/></div>
       <p>The $2–4 billion scenario requires <strong>4,000–8,000 annual infusions</strong> at the higher assumed net price. These are editorial scenarios. Neither actual net revenue per patient nor future demand is established.</p>
       <p>Supply matters too. <a href="https://investors.gilead.com/news/news-details/2026/FDA-Approves-ZENDDMYA-anitocabtagene-autoleucel-or-anito-cel-a-Single-Infusion-CAR-T-Cell-Therapy-for-Relapsed-or-Refractory-Multiple-Myeloma/default.aspx">Gilead reported</a> 98% first-pass manufacturing success across clinical studies. That figure alone cannot predict how many referred patients will receive an infusion. Commercial turnaround times, treatment slots and the fraction of patients who reach infusion will help test the sales assumptions.</p>
       <p className={styles.outlook}><strong>What to watch next</strong> The phase 3 <a href="https://clinicaltrials.gov/study/NCT06413498">iMMagine-3 trial</a> compares anito-cel with standard care after one to three prior lines. A positive result followed by a broader indication could bring the two therapies into competition much earlier in the treatment course.</p>

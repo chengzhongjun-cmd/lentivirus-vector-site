@@ -1,6 +1,7 @@
 "use client";
+import { MemberDownload } from "@/components/MemberActions";
 
-import { csvCell, publicValue, publicEvidenceBasis, regionalStatusLabels, methodologyPath } from "@/lib/supplier-editorial";
+import { publicValue, regionalStatusLabels, methodologyPath } from "@/lib/supplier-editorial";
 
 import { useState } from "react";
 import data from "@/lib/plasmid-supplier-directory.json";
@@ -24,20 +25,7 @@ const inGroup = (r: Row, group: string) => group === "all" || (group === "core" 
 const countries = (r: Row) => r.country.split(";").map(c => c.trim());
 const control = "min-w-0 w-full rounded-lg border border-slate-300 bg-white p-3 text-sm text-slate-900";
 
-function download(records: Row[]) {
-  const count = Math.max(0,...records.map(r => r.sources.length));
-  const values = [
-    ["Supplier","Region","Country","Manufacturing location","Editorial classification","Reported quality designation","Reported scale","Catalog LVV plasmids","Evidence","Public source reviewed","Evidence basis",...Array.from({length:count},(_,i) => "Source " + (i+1))],
-    ...records.map(r => [r.name,r.region,r.country,r.location,regionalStatusLabels[r.status],publicValue(r.quality_grade),publicValue(r.reported_scale),publicValue(r.catalog_lvv_plasmids),r.evidence_summary,r.last_reviewed,publicEvidenceBasis,...r.sources,...Array(count-r.sources.length).fill("")]),
-  ];
-  const csv = values.map(row => row.map(csvCell).join(",")).join("\r\n");
-  const a = document.createElement("a");
-  const url = URL.createObjectURL(new Blob(["\uFEFF",csv],{type:"text/csv;charset=utf-8"}));
-  a.href = url;
-  a.download = "GMP-plasmid-DNA-suppliers-" + data.as_of + ".csv";
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url),3000);
-}
+
 
 export default function PlasmidDirectory() {
   const [group,setGroup] = useState("core");
@@ -79,7 +67,7 @@ export default function PlasmidDirectory() {
     <p className="my-4 text-sm leading-6 text-slate-600">{descriptions[group]} <a href={methodologyPath} className="underline">Editorial methodology</a>.</p>
     <div className="my-4 flex flex-wrap items-center justify-between gap-3">
       <p className="text-sm font-semibold" aria-live="polite">{visible.length} of {rows.length} regional records{!visible.length && " · Try All records or reset filters."}</p>
-      <button type="button" className="cursor-pointer rounded-lg bg-slate-900 px-4 py-3 font-semibold text-white disabled:opacity-40" disabled={!visible.length} onClick={() => download(visible)}>Export results (CSV)</button>
+      <MemberDownload dataset="plasmid" />
     </div>
     <div className="divide-y divide-slate-200 border-y border-slate-200">
       {visible.map(r => <article key={r.region + ":" + r.name} className="grid gap-4 py-6 md:grid-cols-[minmax(0,3fr)_minmax(0,5fr)_minmax(0,2fr)]">

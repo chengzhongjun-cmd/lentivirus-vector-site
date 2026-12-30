@@ -1,9 +1,10 @@
 "use client";
+import { MemberDownload } from "@/components/MemberActions";
 
-import { csvCell, publicValue, regionalStatusLabels, methodologyPath } from "@/lib/supplier-editorial";
+import { publicValue, regionalStatusLabels, methodologyPath } from "@/lib/supplier-editorial";
 
 import { useState } from "react";
-import { capabilityFor, capabilityHeaders, capabilityValues, emptyCapabilityFilters, matchesCapability } from "@/lib/cdmo-capabilities";
+import { capabilityFor, capabilityValues, emptyCapabilityFilters, matchesCapability } from "@/lib/cdmo-capabilities";
 import { CapabilityDetails, CapabilityFilterBar } from "@/components/CDMOCapability";
 import data from "@/lib/cdmo-directory-europe.json";
 
@@ -26,22 +27,8 @@ const inGroup = (row: Row, group: string) => group === "all" || (group === "core
 const statusLabel = regionalStatusLabels;
 
 const capability = (r:Row) => capabilityFor("eu-"+r.id);
-const allSources = (r:Row) => [...new Set([...r.sources,...(capability(r).sources??[])])];
 
-function download(records: Row[]) {
-  const sourceCount = Math.max(0, ...records.map(r => allSources(r).length));
-  const values = [
-    ["Reviewed", "Editorial classification", "Organization", "Country / countries", "Manufacturing location", "Reported scale", "Evidence confidence", "Evidence", "Verification needed", "Website", ...capabilityHeaders, ...Array.from({length: sourceCount}, (_, i) => "Source " + (i + 1))],
-    ...records.map(r => [r.reviewed, regionalStatusLabels[r.status], r.name, r.countries.join("; "), r.location, publicValue(r.scale), r.confidence, r.evidence, r.verification, r.website, ...capabilityValues(capability(r)), ...allSources(r), ...Array(sourceCount - allSources(r).length).fill("")]),
-  ];
-  const csv = values.map(row => row.map(csvCell).join(",")).join("\r\n");
-  const a = document.createElement("a");
-  const url = URL.createObjectURL(new Blob(["\uFEFF", csv], {type: "text/csv;charset=utf-8"}));
-  a.href = url;
-  a.download = "Europe-UK-LVV-CDMO-" + data.as_of + ".csv";
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 3000);
-}
+
 
 export default function EuropeDirectory() {
   const [group, setGroup] = useState("core");
@@ -65,7 +52,7 @@ export default function EuropeDirectory() {
         <option value="">All countries</option>{data.scope.map(r => <option key={r} value={r}>{r}</option>)}
       </select>
       <button type="button" className="cursor-pointer p-2 text-teal-800 underline" onClick={() => {setGroup("core"); setQuery(""); setRegion("");setCapFilters(emptyCapabilityFilters);}}>Reset</button>
-      <button type="button" className="cursor-pointer rounded-lg bg-slate-900 px-4 py-3 text-white disabled:opacity-40" disabled={!visible.length} onClick={() => download(visible)}>Export CSV</button><a href="/request-cdmo-shortlist" className="rounded-lg border border-teal-700 px-4 py-3 font-semibold text-teal-900 hover:bg-teal-50">Request shortlist</a>
+      <MemberDownload dataset="europe" /><a href="/request-cdmo-shortlist" className="rounded-lg border border-teal-700 px-4 py-3 font-semibold text-teal-900 hover:bg-teal-50">Request shortlist</a>
     </div>
     <CapabilityFilterBar filters={capFilters} onChange={setCapFilters}/>
     <p className="my-4 text-sm font-semibold" aria-live="polite">{visible.length} of {rows.length} reviewed records{!visible.length && " · Try All records or reset filters."}</p>

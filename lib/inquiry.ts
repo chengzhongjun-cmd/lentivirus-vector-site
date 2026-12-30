@@ -42,6 +42,7 @@ export function parseInquiry(value: unknown) {
   )
     return null;
   return {
+    type: data.type,
     email,
     subject: "LentivirusVector.com inquiry | " + topic,
     text: [

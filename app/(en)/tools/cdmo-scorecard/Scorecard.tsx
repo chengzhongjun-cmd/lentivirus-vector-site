@@ -1,30 +1,21 @@
 "use client";
 
+import { DownloadAssessment, SaveMemberItem } from "@/components/MemberActions";
+import type { Assessment } from "@/lib/cdmo-scorecard";
 import { useState } from "react";
-import { assessmentCsv, blankAssessment, criteria, defaultAssessment, renameCandidate, scoreAssessment, setCandidateRating } from "@/lib/cdmo-scorecard";
+import { blankAssessment, criteria, defaultAssessment, renameCandidate, scoreAssessment, setCandidateRating } from "@/lib/cdmo-scorecard";
 
 const levels = ["Does not meet project criterion (evidence required)", "Documented project-fit gaps", "Acceptable with documented limitations", "Meets project criterion", "Exceeds project criterion"];
 const field = "rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-950 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-100";
 const secondary = "rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50";
 
-export default function Scorecard({ blank = false }: { blank?: boolean }) {
-  const [a, setA] = useState(blank ? blankAssessment : defaultAssessment);
+export default function Scorecard({ blank = false, initialAssessment }: { blank?: boolean; initialAssessment?: Assessment }) {
+  const [a, setA] = useState(()=>initialAssessment ?? (blank ? blankAssessment() : defaultAssessment()));
   const { totalWeight, results, ranking } = scoreAssessment(a);
   const visible = a.names.slice(0, a.count);
   const name = (i: number) => a.names[i].trim() || "CDMO " + String.fromCharCode(65 + i);
   const first = ranking[0];
   const leaders = first ? ranking.filter(r => r.points === first.points) : [];
-
-  function download() {
-    const url = URL.createObjectURL(new Blob(["\uFEFF", assessmentCsv(a)], { type: "text/csv;charset=utf-8;" }));
-    const anchor = document.createElement("a");
-    anchor.href = url;
-    anchor.download = "lvv-cdmo-scorecard.csv";
-    document.body.appendChild(anchor);
-    anchor.click();
-    anchor.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }
 
   return <div className="mt-8 space-y-6">
     <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm" aria-label="Assessment setup and score ranking">
@@ -46,10 +37,11 @@ export default function Scorecard({ blank = false }: { blank?: boolean }) {
           </div>
           <div className="flex flex-wrap gap-2">
             <button type="button" onClick={() => setA(blank ? blankAssessment() : defaultAssessment())} className={secondary}>Reset</button>
-            <button type="button" onClick={download} className="rounded-lg bg-teal-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal-900">Download CSV</button>
+            <SaveMemberItem kind="comparison" title={a.names.slice(0,a.count).join(" vs ").slice(0,160) || "CDMO comparison"} payload={{assessment:a}} label="Save comparison · Free account"/>
+            <DownloadAssessment assessment={a}/>
             <button type="button" onClick={() => setA(p => ({ ...p, scores: p.scores.map(row => row.map(() => 0)), illustrative:p.illustrative.map(()=>false) }))} className={secondary}>Clear ratings</button>
           </div>
-          <p className="text-xs leading-5 text-slate-500">Editing an example rating starts an empty user assessment with your new rating. Renaming a company clears only its ratings and any remaining fictional examples. Your entries stay in this browser session. Export to save a record; no data is submitted or stored by this scorecard.</p>
+          <p className="text-xs leading-5 text-slate-500">Editing an example rating starts an empty user assessment with your new rating. Renaming a company clears only its ratings and any remaining fictional examples. Your entries stay in this browser session unless you save a comparison to your member account. Download your assessment with a free account. Do not enter confidential or patient information.</p>
         </div>
         <div aria-live="polite" className="min-w-0 overflow-hidden rounded-xl border border-slate-200">
           <div className="bg-slate-950 p-5 text-white sm:p-6">

@@ -1,6 +1,7 @@
 "use client";
+import { MemberDownload } from "@/components/MemberActions";
 
-import { csvCell, publicEvidenceBasis, methodologyPath } from "@/lib/supplier-editorial";
+import { methodologyPath } from "@/lib/supplier-editorial";
 
 import { useMemo, useState } from "react";
 
@@ -25,19 +26,11 @@ export default function ProcessSupplierDirectory({ records, direction, reviewed 
       [r.supplier, r.country, r.region, r.category, r.product, r.note, r.quality, r.scope].join(" ").toLowerCase().includes(term)))
   ), [records, query, category, region, scope, quality]);
   const reset = () => { setQuery(""); setCategory(""); setRegion(""); setScope(""); setQuality(""); };
-  const exportCSV = () => {
-    const rows = [["Supplier", "Product or product family", "Category", "Country / brand origin", "Region", "Evidence scope", "Reported quality designation", "Notes", "Public source reviewed", "Evidence basis", "Public sources"],
-      ...filtered.map(r => [r.supplier,r.product,r.category,r.country,regionLabel(r.region),r.scope,r.quality,r.note,reviewed,publicEvidenceBasis,r.sources.join(" | ")])];
-    const blob = new Blob(["\uFEFF" + rows.map(row => row.map(csvCell).join(",")).join("\r\n")], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a"); a.href = url; a.download = "lvv-" + direction + "-suppliers.csv";
-    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
-  };
   const select = (label: string, value: string, onChange: (v: string) => void, options: string[], format: (s: string) => string = s => s) =>
     <label className="block text-sm font-medium text-slate-700">{label}
       <select className={control + " mt-1"} value={value} onChange={e => onChange(e.target.value)}><option value="">All</option>{options.map(v => <option key={v} value={v}>{format(v)}</option>)}</select>
     </label>;
-  return <section aria-label={direction + " supplier listings"} className="mt-6"><p className="mb-3 text-sm text-slate-600">Product and quality claims are based on reviewed public sources, not independent qualification. <a className="underline" href={methodologyPath}>Editorial methodology</a>.</p>
+  return <section aria-label={direction + " supplier listings"} className="mt-6"><p className="mb-3 text-sm text-slate-600">Product and quality claims are based on reviewed public sources, not independent qualification. Last reviewed: {reviewed}. <a className="underline" href={methodologyPath}>Editorial methodology</a>.</p>
     <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-6">
       <label className="block text-sm font-medium text-slate-700">Search suppliers, products or keywords
         <input className={control + " mt-1"} type="search" placeholder="Search by company, product, country…" value={query} onChange={e => setQuery(e.target.value)} />
@@ -52,7 +45,7 @@ export default function ProcessSupplierDirectory({ records, direction, reviewed 
         <p aria-live="polite" className="text-sm font-semibold text-slate-700">{filtered.length} of {records.length} product records · {new Set(filtered.map(r => r.supplier)).size} supplier names</p>
         <div className="flex flex-wrap gap-2">
           <button type="button" onClick={reset} className="min-h-11 rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 hover:bg-slate-100">Reset filters</button>
-          <button type="button" disabled={!filtered.length} onClick={exportCSV} className="min-h-11 rounded-lg bg-teal-800 px-4 text-sm font-semibold text-white hover:bg-teal-900 disabled:cursor-not-allowed disabled:opacity-50">Export filtered CSV</button>
+          <MemberDownload dataset={direction}/>
         </div>
       </div>
     </div>
