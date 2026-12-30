@@ -8,12 +8,12 @@ const subscribe = () => () => {};
 
 export default function InquiryForm({ enabled: resendEnabled, shortlist = false }: { enabled: boolean; shortlist?: boolean }) {
   // Only the public browser form identifier belongs here.
-  const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim();
+  const accessKey = shortlist ? undefined : process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim();
   const enabled = Boolean(accessKey) || resendEnabled;
   const ready = useSyncExternalStore(subscribe, () => true, () => false);
   const params = useSearchParams();
   const type =
-    shortlist ? "shortlist" : topics.find(([id]) => id === params.get("type"))?.[0] ?? "biotech";
+    shortlist ? "shortlist" : topics.find(([id]) => id !== "shortlist" && id === params.get("type"))?.[0] ?? "biotech";
   const resource = resources[Number(params.get("resource") ?? -1)];
   const initial =
     type === "toolkit" && resource
@@ -84,6 +84,10 @@ export default function InquiryForm({ enabled: resendEnabled, shortlist = false 
         setSent(true);
         return;
       }
+      if (response.status === 401) {
+        setStatus("Your member session expired. Sign in again in your member account, then retry.");
+        return;
+      }
       if (response.status === 429) {
         setStatus("Too many attempts. Please try again later.");
         return;
@@ -148,7 +152,7 @@ export default function InquiryForm({ enabled: resendEnabled, shortlist = false 
         {shortlist ? <input type="hidden" name="type" value="shortlist"/> : <label className="block">
           Inquiry type
           <select name="type" className={field} defaultValue={type}>
-            {topics.map(([v, l]) => (
+            {topics.filter(([v])=>v!=="shortlist").map(([v, l]) => (
               <option value={v} key={v}>
                 {l}
               </option>

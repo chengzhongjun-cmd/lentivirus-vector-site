@@ -95,6 +95,7 @@ export default function PublicationChrome({ lang, children }: { lang: "en" | "zh
           </details>)}
         </nav>
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <a href="/members" onClick={close} className="rounded-lg px-2 py-2.5 text-xs font-semibold text-teal-900 hover:bg-teal-50 sm:px-3 sm:text-sm">{zh?"会员":"Account"}</a>
           {language("hidden rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100 sm:inline-block")}
           <a href={newsletterHref} onClick={close} className="rounded-lg bg-teal-800 px-2.5 py-3 text-xs font-semibold whitespace-nowrap text-white hover:bg-teal-900 sm:px-4 sm:text-sm">{zh?"订阅":"Subscribe"}</a>
           <details ref={mobile} className="lg:hidden">

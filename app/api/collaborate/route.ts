@@ -1,3 +1,4 @@
+import { getMember } from "@/lib/member-auth";
 import { createHash } from "node:crypto";
 import { parseInquiry } from "@/lib/inquiry";
 import { mailSettings } from "@/lib/inquiryDelivery";
@@ -52,6 +53,9 @@ export async function POST(request: Request) {
     return fail(400);
   }
   if (!inquiry) return fail(400);
+  if (inquiry.type === "shortlist") {
+    try { if (!await getMember()) return fail(401); } catch { return fail(503); }
+  }
   const { to, from, key } = settings;
   const body = JSON.stringify({
     from,

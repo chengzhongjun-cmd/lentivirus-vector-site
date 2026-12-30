@@ -51,3 +51,23 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 Run `npm ci`, `npm run build`, then `npm start`. Check English/Chinese pages, all article URLs, anchors, kit form behavior, and the configured collaboration inbox on a real deployment. Submit the sitemap at https://lentivirusvector.com/sitemap.xml in Search Console. Verify that www redirects permanently to the apex in hosting configuration and request indexing. Sitemap and canonicals do not guarantee indexing.
 
+
+## Free member accounts (deployment checklist)
+
+This change adds a free, passwordless account to the existing Next.js app. All articles, directory browsing, the clinical tracker, basic calculation and general contact forms stay public. Complete CSV downloads, scorecard storage/export, private supplier shortlists and the forecast workbook are member-only. The public datasets themselves remain public (including the repository and browser-visible listings); the export convenience is gated, not the underlying public information.
+
+1. Create a Supabase project for the site. In its SQL editor run `supabase/membership.sql`. It creates the per-member storage table with row-level security and the private workbook storage bucket. Do not run SQL against an unrelated project.
+2. Enable email authentication, email confirmation and new sign-ups. Change **both** Confirm sign up and Magic Link / OTP templates to show `{{ .Token }}` as a six-digit sign-in code. Configure a production transactional SMTP provider before opening registration; Supabase's default SMTP is not suitable for public sign-ups. Set the Site URL to the canonical production URL.
+3. In Vercel Production and a separate Preview environment, set server-only `SUPABASE_URL` (the project HTTPS URL ending in .supabase.co) and `SUPABASE_ANON_KEY` (the project's anon or publishable key). Use separate projects for production and test if possible. Never use a service-role or secret key, or add credentials to Git. No Supabase keys are sent to the browser by this implementation.
+4. Upload the actual existing `Anito_Cel_Cilta_Cel_2027_2030_Sales_Model.xlsx` to the private Storage bucket `member-downloads` using the exact filename at the root. Do not put the spreadsheet in the public Git repository or the Next.js public directory. The link returns a clear unavailable error until the file is uploaded.
+5. To accept editorial shortlist requests online, configure the site's existing server-only Resend inquiry settings. General Web3Forms inquiries remain available independently. The private shortlist builder works without Resend. Review membership privacy notice and provide a working deletion request workflow.
+6. Redeploy and run the smoke tests below before enabling public registration. Configure shared hosting rate limits for POST /api/member/auth and /api/member/items plus the provider's email OTP rate limits; consider CAPTCHA/bot protection before public launch. Use the hosting firewall to prevent repeated automated requests.
+
+Clinical alerts are intentionally in-dashboard notifications, based on changes in the published tracker JSON, including corrections and new disclosures. They do not monitor external sites or send email. Sign-in does not subscribe users to newsletters. Optional consented analytics track successful member sign-in, save and download only (not email, user ID, saved names or other payloads).
+
+### Verify before launch
+- Without membership settings, public pages must work; members page reports registration disabled and protected endpoints return 503 rather than exposing files.
+- With separate test settings and the migration applied, verify that an anonymous request to /api/member/download?dataset=global or /api/member/items returns 401, and all public content stays open.
+- Sign in with a real test inbox, confirm receipt of the six-digit OTP, verify successful authentication, and download each complete CSV and the privately uploaded workbook. Test invalid/expired OTP and logout.
+- Save, reopen and remove a comparison; create and remove a shortlist; follow a program and verify an update indicator after a change in a test tracker deployment. Verify a second account cannot read, modify, or delete the first account's saved rows via the API or direct Supabase REST.
+- Confirm all protected responses are private/no-store and that a cross-origin POST is denied. Test the public inquiry separately; do not send sensitive or real patient details.

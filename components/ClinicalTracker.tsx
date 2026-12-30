@@ -1,24 +1,8 @@
 "use client";
+import { MemberDownload, SaveMemberItem } from "@/components/MemberActions";
 import { useState } from "react";
 import rows from "@/lib/clinical-studies.json";
 
-type Study = (typeof rows)[number];
-function download(data: Study[]) {
-  const fields = Object.keys(rows[0]) as (keyof Study)[];
-  const quote = (value: string | number) =>
-    '"' + String(value).replaceAll('"', '""') + '"';
-  const csv = [
-    fields.join(","),
-    ...data.map((row) => fields.map((k) => quote(row[k])).join(",")),
-  ].join("\r\n");
-  const link = document.createElement("a");
-  link.href = URL.createObjectURL(
-    new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" }),
-  );
-  link.download = "in-vivo-car-t-reports-2026-12-29.csv";
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-}
 const options = ["category", "target", "disease", "evidence"] as const;
 const control =
   "block mt-1 w-full rounded-lg border border-slate-300 bg-white p-2.5 font-normal text-slate-900";
@@ -119,13 +103,7 @@ export default function Tracker() {
           >
             Reset
           </button>
-          <button
-            disabled={!data.length}
-            onClick={() => download(data)}
-            className="ml-auto rounded-lg bg-teal-800 px-4 py-2 font-semibold text-white disabled:opacity-50"
-          >
-            Export filtered CSV
-          </button>
+          <MemberDownload dataset="clinical"/><SaveMemberItem kind="alert" title="Clinical tracker updates" payload={{program:"all"}} label="Follow clinical updates" />
           <a href="/collaborate?type=clinical-intelligence" className="rounded-lg border border-teal-700 bg-white px-3 py-2 font-semibold text-teal-900 hover:bg-teal-50">Request clinical intelligence</a>
         </div>
       </div>

@@ -1,10 +1,11 @@
 "use client";
+import { MemberDownload, SaveMemberItem } from "@/components/MemberActions";
 
-import { csvCell, usCategoryLabels, methodologyPath } from "@/lib/supplier-editorial";
+import { usCategoryLabels, methodologyPath } from "@/lib/supplier-editorial";
 
 import { useState } from "react";
 import data from "@/lib/cdmo-directory.json";
-import { capabilityFor, capabilityHeaders, capabilityValues, emptyCapabilityFilters, matchesCapability } from "@/lib/cdmo-capabilities";
+import { capabilityFor, capabilityValues, emptyCapabilityFilters, matchesCapability } from "@/lib/cdmo-capabilities";
 import { CapabilityDetails, CapabilityFilterBar } from "@/components/CDMOCapability";
 
 const labels: Record<string, string> = { Site:usCategoryLabels.Site, Institution:usCategoryLabels.Institution, Network:usCategoryLabels.Network, Research:usCategoryLabels.Research, Historical:usCategoryLabels.Historical, All:"All records" };
@@ -22,19 +23,7 @@ function websiteLinks(sources: string[]) {
   return Array.from(links);
 }
 
-function download(records: typeof rows) {
-  const maxSources=Math.max(0,...records.map(r=>new Set([...r.sources,...(capabilityFor("us-"+r.id).sources??[])]).size));
-  const values = [
-    ["Reviewed","Editorial classification","Organization","Location","States","Related names","Support","Evidence",...capabilityHeaders,...Array.from({length:maxSources},(_,i)=>"Source "+(i+1))],
-    ...records.map(r => {const c=capabilityFor("us-"+r.id),sources=[...new Set([...r.sources,...(c.sources??[])])];return [data.as_of,labels[r.category],r.organization,r.location,r.states.join(" / "),r.aliases,r.support,r.evidence,...capabilityValues(c),...sources,...Array(maxSources-sources.length).fill("")]}),
-  ];
-  const csv = values.map(row => row.map(csvCell).join(",")).join("\r\n");
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob(["\uFEFF",csv], {type:"text/csv;charset=utf-8"}));
-  a.download = "US-LVV-CDMO-" + data.as_of + ".csv";
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 3000);
-}
+
 
 export default function Directory() {
   const [group,setGroup] = useState("Site");
@@ -70,7 +59,7 @@ export default function Directory() {
       </select>
       <select aria-label="Evidence classification" className="max-w-full rounded-lg border border-slate-300 p-3" value={support} onChange={e=>setSupport(e.target.value)}><option value="">All evidence types</option>{evidenceTypes.map(v=><option key={v}>{v}</option>)}</select>
       <button className="cursor-pointer p-2 text-teal-800 underline" onClick={()=>{setQuery("");setState("");setSupport("");setGroup("Site");setCapFilters(emptyCapabilityFilters)}}>Reset</button>
-      <button className="cursor-pointer rounded-lg bg-slate-900 px-4 py-3 text-white disabled:opacity-40" disabled={!visible.length} onClick={()=>download(visible)}>Export CSV</button>
+      <MemberDownload dataset="us" />
       <a href={shortlist} className="rounded-lg border border-teal-700 px-4 py-3 font-semibold text-teal-900 hover:bg-teal-50">Request shortlist</a>
     </div>
     <CapabilityFilterBar filters={capFilters} onChange={setCapFilters}/>
@@ -99,7 +88,7 @@ export default function Directory() {
       <div className="mx-auto max-w-7xl px-4 py-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div><p className="font-semibold text-slate-900">{selected.length} / 3 selected</p><p className="max-w-xl text-xs text-slate-600">{selected.map(r=>r.organization).join(" · ")}</p></div>
-          <div className="flex flex-wrap gap-2"><button type="button" onClick={()=>setExpanded(!expanded)} aria-expanded={expanded} aria-controls="cdmo-comparison" className="rounded-lg bg-teal-800 px-3 py-2 text-sm font-semibold text-white">{expanded?"Collapse comparison":"Compare selected"}</button><a href={shortlist} className="rounded-lg border border-teal-700 px-3 py-2 text-sm font-semibold text-teal-900">Request shortlist</a><button type="button" onClick={()=>{setChosen([]);setExpanded(false);}} className="px-2 text-sm text-slate-600 underline">Clear</button></div>
+          <div className="flex flex-wrap gap-2"><button type="button" onClick={()=>setExpanded(!expanded)} aria-expanded={expanded} aria-controls="cdmo-comparison" className="rounded-lg bg-teal-800 px-3 py-2 text-sm font-semibold text-white">{expanded?"Collapse comparison":"Compare selected"}</button><SaveMemberItem kind="shortlist" title="CDMO shortlist" payload={{names:selected.map(r=>r.organization)}} label="Save shortlist" /><a href={shortlist} className="rounded-lg border border-teal-700 px-3 py-2 text-sm font-semibold text-teal-900">Request shortlist</a><button type="button" onClick={()=>{setChosen([]);setExpanded(false);}} className="px-2 text-sm text-slate-600 underline">Clear</button></div>
         </div>
         {expanded&&<div id="cdmo-comparison" className="mt-3 max-h-[50vh] overflow-auto border-t border-slate-200 pt-3">
           <p className="mb-3 text-xs text-slate-600">Compare public evidence, not verified GMP capacity or performance. No scores are assigned to real companies.</p>
